@@ -7,3 +7,7 @@ runs/
 *.bak
 *.dwl
 *.dwl2
+
+# job-level build scratch and local previews
+job-level/build/
+job-level/milestones/*/previews/

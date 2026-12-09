@@ -1,0 +1,385 @@
+system,item,alternate,qty,unit,material_per_unit,labor_hours_per_unit,subcontract_per_unit,material,labor_hours,labor,subcontract,direct_cost
+Service and distribution,"Main switchboard MSB, 800 A, 208Y/120 V, 42 kA fully rated, LSI main with ERMS, fused switch for ATS-E, metering section",,1,EA,44500,56,0.0,44500,64.4,5688.5,0.0,50188.5
+Service and distribution,"Panelboard LP-1, 225 A, 42 circuits, 22 kA",,1,EA,4200,18,0.0,4200,20.7,1828.45,0.0,6028.45
+Service and distribution,"Panelboard PP-1, 225 A, 42 circuits, 22 kA",,1,EA,4200,18,0.0,4200,20.7,1828.45,0.0,6028.45
+Service and distribution,"Panelboard SP-1, 225 A, 42 circuits, 22 kA",,1,EA,4200,18,0.0,4200,20.7,1828.45,0.0,6028.45
+Service and distribution,"Panelboard EVP-1, 225 A, 42 circuits, 42 kA",,1,EA,5800,18,0.0,5800,20.7,1828.45,0.0,7628.45
+Service and distribution,"Panelboard EP-1, 100 A fusible, Class CF fuses, 18 circuits",,1,EA,6000,14,0.0,6000,16.1,1422.13,0.0,7422.13
+Service and distribution,"Panelboard FIP-1, 125 A, 18 circuits, NEMA 4X",,1,EA,3800,14,0.0,3800,16.1,1422.13,0.0,5222.13
+Service and distribution,"Surge protective device at the MSB, Type 1",,1,EA,3200,4,0.0,3200,4.6,406.32,0.0,3606.32
+Service and distribution,Surge protective device at EP-1 (700.8),,1,EA,1400,3,0.0,1400,3.45,304.74,0.0,1704.74
+Service and distribution,"Submeter, BMS-readable (EVP-1 and GEN-1 output)",,2,EA,1800,8,0.0,3600,18.4,1625.29,0.0,5225.29
+Service and distribution,"Service duct bank, 4 x 4 in. PVC, concrete-encased",,35.0,LF,0.0,0.0,85.0,0.0,0.0,0.0,2975.0,2975.0
+Service and distribution,"4 in. PVC conduit, service lateral (3 sets + 1 spare)",,140,LF,6.2,0.12,0.0,868.0,19.32,1706.55,0.0,2574.55
+Service and distribution,"300 kcmil THHN/THWN-2 Cu, service lateral",,540,LF,10.9,0.052,0.0,5886.0,32.29,2852.38,0.0,8738.38
+Service and distribution,"1-1/4 in. EMT conduit, feeder LP-1",,20,LF,3.4,0.11,0.0,68.0,2.53,223.48,0.0,291.48
+Service and distribution,"#3 THHN/THWN-2 Cu, feeder LP-1",,120,LF,2.1,0.02,0.0,252.0,2.76,243.79,0.0,495.79
+Service and distribution,"#8 THHN/THWN-2 Cu, feeder LP-1 EGC",,30,LF,0.7,0.012,0.0,21.0,0.41,36.57,0.0,57.57
+Service and distribution,"1-1/4 in. EMT conduit, feeder PP-1",,22,LF,3.4,0.11,0.0,74.8,2.78,245.82,0.0,320.62
+Service and distribution,"#2 THHN/THWN-2 Cu, feeder PP-1",,128,LF,2.6,0.022,0.0,332.8,3.24,286.05,0.0,618.85
+Service and distribution,"#6 THHN/THWN-2 Cu, feeder PP-1 EGC",,32,LF,1.1,0.015,0.0,35.2,0.55,48.76,0.0,83.96
+Service and distribution,"2 in. EMT conduit, feeder EVP-1",,24,LF,5.6,0.16,0.0,134.4,4.42,390.07,0.0,524.47
+Service and distribution,"#3/0 THHN/THWN-2 Cu, feeder EVP-1",,136,LF,6.3,0.038,0.0,856.8,5.94,524.97,0.0,1381.77
+Service and distribution,"#6 THHN/THWN-2 Cu, feeder EVP-1 EGC",,34,LF,1.1,0.015,0.0,37.4,0.59,51.81,0.0,89.21
+Standby and emergency power,"1-1/4 in. EMT conduit, feeder ATS-S",,16,LF,3.4,0.11,0.0,54.4,2.02,178.78,0.0,233.18
+Standby and emergency power,"#3 THHN/THWN-2 Cu, feeder ATS-S",,104,LF,2.1,0.02,0.0,218.4,2.39,211.29,0.0,429.69
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder ATS-S EGC",,26,LF,0.7,0.012,0.0,18.2,0.36,31.69,0.0,49.89
+Standby and emergency power,"1-1/4 in. EMT conduit, feeder SP-1",,6,LF,3.4,0.11,0.0,20.4,0.76,67.04,0.0,87.44
+Standby and emergency power,"#3 THHN/THWN-2 Cu, feeder SP-1",,64,LF,2.1,0.02,0.0,134.4,1.47,130.02,0.0,264.42
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder SP-1 EGC",,16,LF,0.7,0.012,0.0,11.2,0.22,19.5,0.0,30.7
+Standby and emergency power,"3/4 in. EMT conduit, feeder ATS-E",,18,LF,1.3,0.07,0.0,23.4,1.45,127.99,0.0,151.39
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder ATS-E",,112,LF,0.7,0.012,0.0,78.4,1.55,136.52,0.0,214.92
+Standby and emergency power,"#10 THHN/THWN-2 Cu, feeder ATS-E EGC",,28,LF,0.4,0.009,0.0,11.2,0.29,25.6,0.0,36.8
+Standby and emergency power,"3/4 in. EMT conduit, feeder EP-1",,6,LF,1.3,0.07,0.0,7.8,0.48,42.66,0.0,50.46
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder EP-1",,64,LF,0.7,0.012,0.0,44.8,0.88,78.01,0.0,122.81
+Standby and emergency power,"#10 THHN/THWN-2 Cu, feeder EP-1 EGC",,16,LF,0.4,0.009,0.0,6.4,0.17,14.63,0.0,21.03
+Service and distribution,"3/4 in. EMT conduit, feeder RTU-1",,45,LF,1.3,0.07,0.0,58.5,3.62,319.98,0.0,378.48
+Service and distribution,"#8 THHN/THWN-2 Cu, feeder RTU-1",,165,LF,0.7,0.012,0.0,115.5,2.28,201.13,0.0,316.63
+Service and distribution,"#10 THHN/THWN-2 Cu, feeder RTU-1 EGC",,55,LF,0.4,0.009,0.0,22.0,0.57,50.28,0.0,72.28
+Standby and emergency power,"Generator GEN-1, 40 kW diesel, Level 1, sound enclosure, 175 gal double-wall sub-base tank, battery charger, block heater",,1,EA,52000,56,0.0,52000,64.4,5688.5,0.0,57688.5
+Standby and emergency power,Electronic LSI output breakers CB-GE and CB-GS (adder),,2,EA,1250,1,0.0,2500,2.3,203.16,0.0,2703.16
+Standby and emergency power,Load sequencer and generator controls integration,,1,EA,2800,12,0.0,2800,13.8,1218.97,0.0,4018.97
+Standby and emergency power,Generator rigging and setting (crane),,1,LS,0.0,0.0,3500,0.0,0.0,0.0,3500,3500.0
+Standby and emergency power,Generator start-up by the manufacturer,,1,LS,0.0,0.0,2500,0.0,0.0,0.0,2500,2500.0
+Standby and emergency power,"Transfer switch ATS-E, 3-pole, 100 A frame, Type 10, bypass not required",,1,EA,8500,24,0.0,8500,27.6,2437.93,0.0,10937.93
+Standby and emergency power,"Transfer switch ATS-S, 3-pole, 100 A",,1,EA,9500,24,0.0,9500,27.6,2437.93,0.0,11937.93
+Standby and emergency power,Remote annunciator (NFPA 110),,1,EA,1500,6,0.0,1500,6.9,609.48,0.0,2109.48
+Standby and emergency power,Generator feeder trench,,30,LF,0.0,0.0,18.0,0.0,0.0,0.0,540.0,540.0
+Standby and emergency power,"3/4 in. PVC conduit, feeder GEN-ATS-E",,40,LF,0.8,0.035,0.0,32.0,1.61,142.21,0.0,174.21
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder GEN-ATS-E",,200,LF,0.7,0.012,0.0,140.0,2.76,243.79,0.0,383.79
+Standby and emergency power,"#10 THHN/THWN-2 Cu, feeder GEN-ATS-E EGC",,50,LF,0.4,0.009,0.0,20.0,0.52,45.71,0.0,65.71
+Standby and emergency power,"1-1/4 in. PVC conduit, feeder GEN-ATS-S",,52,LF,1.5,0.05,0.0,78.0,2.99,264.11,0.0,342.11
+Standby and emergency power,"#3 THHN/THWN-2 Cu, feeder GEN-ATS-S",,248,LF,2.1,0.02,0.0,520.8,5.7,503.84,0.0,1024.64
+Standby and emergency power,"#8 THHN/THWN-2 Cu, feeder GEN-ATS-S EGC",,62,LF,0.7,0.012,0.0,43.4,0.86,75.58,0.0,118.98
+Standby and emergency power,"Generator control and annunciator wiring (shielded, in EMT)",,120,LF,1.9,0.07,0.0,228.0,9.66,853.28,0.0,1081.28
+Fleet charging,"EV pedestal, dual-port Level 2, 2 x 32 A, networked (EVC-1 to EVC-4)",,4,EA,9500,12,0.0,38000,55.2,4875.86,0.0,42875.86
+Fleet charging,"EV pedestal base, concrete with anchor bolts",,4,EA,900,4,0.0,3600,18.4,1625.29,0.0,5225.29
+Fleet charging,Energy management system EMS-1 with network module,,1,EA,6500,16,0.0,6500,18.4,1625.29,0.0,8125.29
+Fleet charging,EMS-1 commissioning by the manufacturer,,1,LS,0.0,0.0,2500,0.0,0.0,0.0,2500,2500.0
+Fleet charging,"Handholes HH-1 to HH-4, 17 x 30 in., Tier 15",,4,EA,1100,4,0.0,4400,18.4,1625.29,0.0,6025.29
+Fleet charging,EV trench from the building to the last pedestal,,162.0,LF,0.0,0.0,18.0,0.0,0.0,0.0,2916.0,2916.0
+Fleet charging,"1-1/4 in. EMT conduit, EV-C1 inside the building",,80,LF,3.4,0.11,0.0,272.0,10.12,893.91,0.0,1165.91
+Fleet charging,"1-1/4 in. PVC conduit, EV-C1 underground",,54,LF,1.5,0.05,0.0,81.0,3.1,274.27,0.0,355.27
+Fleet charging,"1-1/4 in. EMT conduit, EV-C2 inside the building",,80,LF,3.4,0.11,0.0,272.0,10.12,893.91,0.0,1165.91
+Fleet charging,"1-1/4 in. PVC conduit, EV-C2 underground",,90,LF,1.5,0.05,0.0,135.0,5.17,457.11,0.0,592.11
+Fleet charging,"1-1/4 in. EMT conduit, EV-C3 inside the building",,80,LF,3.4,0.11,0.0,272.0,10.12,893.91,0.0,1165.91
+Fleet charging,"1-1/4 in. PVC conduit, EV-C3 underground",,126,LF,1.5,0.05,0.0,189.0,7.25,639.96,0.0,828.96
+Fleet charging,"1-1/4 in. EMT conduit, EV-C4 inside the building",,80,LF,3.4,0.11,0.0,272.0,10.12,893.91,0.0,1165.91
+Fleet charging,"1-1/4 in. PVC conduit, EV-C4 underground",,162,LF,1.5,0.05,0.0,243.0,9.31,822.8,0.0,1065.8
+Fleet charging,"1 in. PVC conduit, EV-D1 data to EMS-1 (empty, pull string)",,162,LF,1.1,0.04,0.0,178.2,7.45,658.24,0.0,836.44
+Fleet charging,"2 in. PVC conduit, future spare along the EV trench",,162,LF,2.4,0.065,0.0,388.8,12.11,1069.64,0.0,1458.44
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-1A circuit",,276,LF,1.1,0.015,0.0,303.6,4.76,420.54,0.0,724.14
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-1A EGC",,138,LF,0.7,0.012,0.0,96.6,1.9,168.22,0.0,264.82
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-1B circuit",,276,LF,1.1,0.015,0.0,303.6,4.76,420.54,0.0,724.14
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-1B EGC",,138,LF,0.7,0.012,0.0,96.6,1.9,168.22,0.0,264.82
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-2A circuit",,296,LF,1.1,0.015,0.0,325.6,5.11,451.02,0.0,776.62
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-2A EGC",,148,LF,0.7,0.012,0.0,103.6,2.04,180.41,0.0,284.01
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-2B circuit",,296,LF,1.1,0.015,0.0,325.6,5.11,451.02,0.0,776.62
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-2B EGC",,148,LF,0.7,0.012,0.0,103.6,2.04,180.41,0.0,284.01
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-3A circuit",,332,LF,1.1,0.015,0.0,365.2,5.73,505.87,0.0,871.07
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-3A EGC",,166,LF,0.7,0.012,0.0,116.2,2.29,202.35,0.0,318.55
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-3B circuit",,332,LF,1.1,0.015,0.0,365.2,5.73,505.87,0.0,871.07
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-3B EGC",,166,LF,0.7,0.012,0.0,116.2,2.29,202.35,0.0,318.55
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-4A circuit",,368,LF,1.1,0.015,0.0,404.8,6.35,560.72,0.0,965.52
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-4A EGC",,184,LF,0.7,0.012,0.0,128.8,2.54,224.29,0.0,353.09
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-4B circuit",,368,LF,1.1,0.015,0.0,404.8,6.35,560.72,0.0,965.52
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-4B EGC",,184,LF,0.7,0.012,0.0,128.8,2.54,224.29,0.0,353.09
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-5A circuit",E-1,404,LF,1.1,0.015,0.0,444.4,6.97,615.58,0.0,1059.98
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-5A EGC",E-1,202,LF,0.7,0.012,0.0,141.4,2.79,246.23,0.0,387.63
+Fleet charging,"#6 THHN/THWN-2 Cu, EVC-5B circuit",E-1,404,LF,1.1,0.015,0.0,444.4,6.97,615.58,0.0,1059.98
+Fleet charging,"#8 THHN/THWN-2 Cu, EVC-5B EGC",E-1,202,LF,0.7,0.012,0.0,141.4,2.79,246.23,0.0,387.63
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-6A circuit",E-1,440,LF,1.7,0.018,0.0,748.0,9.11,804.52,0.0,1552.52
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-6A EGC",E-1,220,LF,1.7,0.018,0.0,374.0,4.55,402.26,0.0,776.26
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-6B circuit",E-1,440,LF,1.7,0.018,0.0,748.0,9.11,804.52,0.0,1552.52
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-6B EGC",E-1,220,LF,1.7,0.018,0.0,374.0,4.55,402.26,0.0,776.26
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-7A circuit",E-1,476,LF,1.7,0.018,0.0,809.2,9.85,870.34,0.0,1679.54
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-7A EGC",E-1,238,LF,1.7,0.018,0.0,404.6,4.93,435.17,0.0,839.77
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-7B circuit",E-1,476,LF,1.7,0.018,0.0,809.2,9.85,870.34,0.0,1679.54
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-7B EGC",E-1,238,LF,1.7,0.018,0.0,404.6,4.93,435.17,0.0,839.77
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-8A circuit",E-1,512,LF,1.7,0.018,0.0,870.4,10.6,936.17,0.0,1806.57
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-8A EGC",E-1,256,LF,1.7,0.018,0.0,435.2,5.3,468.08,0.0,903.28
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-8B circuit",E-1,512,LF,1.7,0.018,0.0,870.4,10.6,936.17,0.0,1806.57
+Fleet charging,"#4 THHN/THWN-2 Cu, EVC-8B EGC",E-1,256,LF,1.7,0.018,0.0,435.2,5.3,468.08,0.0,903.28
+Fleet charging,"Alt E-1: EV pedestal, dual-port Level 2 (EVC-5 to EVC-8)",E-1,4,EA,9500,12,0.0,38000,55.2,4875.86,0.0,42875.86
+Fleet charging,Alt E-1: EV pedestal base,E-1,4,EA,900,4,0.0,3600,18.4,1625.29,0.0,5225.29
+Fleet charging,Alt E-1: 2-pole 40 A breakers in EVP-1,E-1,8,EA,140,0.5,0.0,1120,4.6,406.32,0.0,1526.32
+Fuel island,Fuel island feeder trench,,141.5,LF,0.0,0.0,18.0,0.0,0.0,0.0,2547.0,2547.0
+Fuel island,"3/4 in. PVC conduit, feeder FIP-1",,181,LF,0.8,0.035,0.0,144.8,7.29,643.51,0.0,788.31
+Fuel island,"#8 THHN/THWN-2 Cu, feeder FIP-1",,764,LF,0.7,0.012,0.0,534.8,10.54,931.29,0.0,1466.09
+Fuel island,"#8 THHN/THWN-2 Cu, feeder FIP-1 EGC",,191,LF,0.7,0.012,0.0,133.7,2.64,232.82,0.0,366.52
+Fuel island,Contactor C-FI with emergency shutoff loop relay,,1,EA,1400,8,0.0,1400,9.2,812.64,0.0,2212.64
+Fuel island,"Emergency shutoff station ESS, maintained, NEMA 4X, with sign",,2,EA,650,4,0.0,1300,9.2,812.64,0.0,2112.64
+Fuel island,"Sealing fittings (EYS), 3/4 in., poured",,10,EA,55,1.0,0.0,550,11.5,1015.8,0.0,1565.8
+Fuel island,"FIP-1 equipment rack, stainless strut and hardware",,1,EA,1200,10,0.0,1200,11.5,1015.8,0.0,2215.8
+Fuel island,Connections to dispensers and submersible pumps,,4,EA,120,3,0.0,480,13.8,1218.97,0.0,1698.97
+Fuel island,"Bonding at the fuel island (jumpers, bonding locknuts)",,1,LS,350,8,0.0,350,9.2,812.64,0.0,1162.64
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-1",,132,LF,1.3,0.07,0.0,171.6,10.63,938.6,0.0,1110.2
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-1",,388,LF,0.4,0.009,0.0,155.2,4.02,354.72,0.0,509.92
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-1 EGC",,194,LF,0.4,0.009,0.0,77.6,2.01,177.36,0.0,254.96
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-3",,111,LF,1.3,0.07,0.0,144.3,8.94,789.28,0.0,933.58
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-3",,328,LF,0.4,0.009,0.0,131.2,3.39,299.87,0.0,431.07
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-3 EGC",,164,LF,0.4,0.009,0.0,65.6,1.7,149.93,0.0,215.53
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-5",,90,LF,1.3,0.07,0.0,117.0,7.25,639.96,0.0,756.96
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-5",,268,LF,0.4,0.009,0.0,107.2,2.77,245.01,0.0,352.21
+Lighting and controls,"#10 THHN/THWN-2 Cu, branch LP-1-5 EGC",,134,LF,0.4,0.009,0.0,53.6,1.39,122.51,0.0,176.11
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-7",,69,LF,1.3,0.07,0.0,89.7,5.55,490.63,0.0,580.33
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-7",,208,LF,0.25,0.007,0.0,52.0,1.79,158.47,0.0,210.47
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-7 EGC",,104,LF,0.25,0.007,0.0,26.0,0.9,79.23,0.0,105.23
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-9",,65,LF,1.3,0.07,0.0,84.5,5.23,462.19,0.0,546.69
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-9",,198,LF,0.25,0.007,0.0,49.5,1.71,150.85,0.0,200.35
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-9 EGC",,99,LF,0.25,0.007,0.0,24.75,0.85,75.42,0.0,100.17
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-11",,47,LF,1.3,0.07,0.0,61.1,3.78,334.2,0.0,395.3
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-11",,146,LF,0.25,0.007,0.0,36.5,1.26,111.23,0.0,147.73
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-11 EGC",,73,LF,0.25,0.007,0.0,18.25,0.63,55.62,0.0,73.87
+Lighting and controls,"3/4 in. EMT conduit, branch LP-1-13",,84,LF,1.3,0.07,0.0,109.2,6.76,597.29,0.0,706.49
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-13",,252,LF,0.25,0.007,0.0,63.0,2.17,191.99,0.0,254.99
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-13 EGC",,126,LF,0.25,0.007,0.0,31.5,1.09,95.99,0.0,127.49
+Lighting and controls,"3/4 in. PVC conduit, branch LP-1-15",,231,LF,0.8,0.035,0.0,184.8,9.3,821.28,0.0,1006.08
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-15",,672,LF,0.25,0.007,0.0,168.0,5.8,511.97,0.0,679.97
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-15 EGC",,336,LF,0.25,0.007,0.0,84.0,2.9,255.98,0.0,339.98
+Lighting and controls,"3/4 in. PVC conduit, branch LP-1-19",,266,LF,0.8,0.035,0.0,212.8,10.71,945.71,0.0,1158.51
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-19",,772,LF,0.25,0.007,0.0,193.0,6.66,588.15,0.0,781.15
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch LP-1-19 EGC",,386,LF,0.25,0.007,0.0,96.5,3.33,294.08,0.0,390.58
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-2",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-2",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-2 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-4",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-4",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-4 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-6",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-6",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-6 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-8",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-8",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-8 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-10",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-10",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-10 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-12",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-12",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-12 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-14",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-14",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-14 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-16",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-16",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-16 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-18",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-18",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-18 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-20",,42,LF,1.3,0.07,0.0,54.6,3.38,298.65,0.0,353.25
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-20",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-20 EGC",,66,LF,0.25,0.007,0.0,16.5,0.57,50.28,0.0,66.78
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-22",,8,LF,1.3,0.07,0.0,10.4,0.64,56.89,0.0,67.29
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-22",,36,LF,0.25,0.007,0.0,9.0,0.31,27.43,0.0,36.43
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-22 EGC",,18,LF,0.25,0.007,0.0,4.5,0.16,13.71,0.0,18.21
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-24",,10,LF,1.3,0.07,0.0,13.0,0.81,71.11,0.0,84.11
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-24",,42,LF,0.25,0.007,0.0,10.5,0.36,32.0,0.0,42.5
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-24 EGC",,21,LF,0.25,0.007,0.0,5.25,0.18,16.0,0.0,21.25
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-26",,15,LF,1.3,0.07,0.0,19.5,1.21,106.66,0.0,126.16
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch LP-1-26",,56,LF,0.4,0.009,0.0,22.4,0.58,51.2,0.0,73.6
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch LP-1-26 EGC",,28,LF,0.4,0.009,0.0,11.2,0.29,25.6,0.0,36.8
+Garage power and equipment connections,"3/4 in. EMT conduit, branch LP-1-23",,10,LF,1.3,0.07,0.0,13.0,0.81,71.11,0.0,84.11
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-23",,40,LF,0.25,0.007,0.0,10.0,0.34,30.47,0.0,40.47
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch LP-1-23 EGC",,20,LF,0.25,0.007,0.0,5.0,0.17,15.24,0.0,20.24
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-1",,77,LF,1.3,0.07,0.0,100.1,6.2,547.52,0.0,647.62
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-1",,232,LF,0.25,0.007,0.0,58.0,2.0,176.75,0.0,234.75
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-1 EGC",,116,LF,0.25,0.007,0.0,29.0,1.0,88.37,0.0,117.37
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-3",,49,LF,1.3,0.07,0.0,63.7,3.94,348.42,0.0,412.12
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-3",,152,LF,0.25,0.007,0.0,38.0,1.31,115.8,0.0,153.8
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-3 EGC",,76,LF,0.25,0.007,0.0,19.0,0.66,57.9,0.0,76.9
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-5",,49,LF,1.3,0.07,0.0,63.7,3.94,348.42,0.0,412.12
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-5",,152,LF,0.25,0.007,0.0,38.0,1.31,115.8,0.0,153.8
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-5 EGC",,76,LF,0.25,0.007,0.0,19.0,0.66,57.9,0.0,76.9
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-7",,77,LF,1.3,0.07,0.0,100.1,6.2,547.52,0.0,647.62
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-7",,232,LF,0.25,0.007,0.0,58.0,2.0,176.75,0.0,234.75
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-7 EGC",,116,LF,0.25,0.007,0.0,29.0,1.0,88.37,0.0,117.37
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-9",,49,LF,1.3,0.07,0.0,63.7,3.94,348.42,0.0,412.12
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-9",,152,LF,0.25,0.007,0.0,38.0,1.31,115.8,0.0,153.8
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-9 EGC",,76,LF,0.25,0.007,0.0,19.0,0.66,57.9,0.0,76.9
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-2",,118,LF,1.3,0.07,0.0,153.4,9.5,839.05,0.0,992.45
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-2",,524,LF,0.25,0.007,0.0,131.0,4.52,399.21,0.0,530.21
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-2 EGC",,174,LF,0.25,0.007,0.0,43.5,1.5,132.56,0.0,176.06
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-8",,97,LF,1.3,0.07,0.0,126.1,7.81,689.73,0.0,815.83
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-8",,434,LF,0.25,0.007,0.0,108.5,3.74,330.64,0.0,439.14
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch PP-1-8 EGC",,144,LF,0.25,0.007,0.0,36.0,1.24,109.71,0.0,145.71
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-14",,104,LF,1.3,0.07,0.0,135.2,8.37,739.51,0.0,874.71
+Garage power and equipment connections,"#6 THHN/THWN-2 Cu, branch PP-1-14",,464,LF,1.1,0.015,0.0,510.4,8.0,707.0,0.0,1217.4
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch PP-1-14 EGC",,154,LF,0.4,0.009,0.0,61.6,1.59,140.79,0.0,202.39
+Garage power and equipment connections,"3/4 in. EMT conduit, branch PP-1-13",,31,LF,1.3,0.07,0.0,40.3,2.5,220.43,0.0,260.73
+Garage power and equipment connections,"#6 THHN/THWN-2 Cu, branch PP-1-13",,102,LF,1.1,0.015,0.0,112.2,1.76,155.42,0.0,267.62
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch PP-1-13 EGC",,51,LF,0.4,0.009,0.0,20.4,0.53,46.63,0.0,67.03
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-1",,25,LF,1.3,0.07,0.0,32.5,2.01,177.77,0.0,210.27
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-1",,85,LF,0.25,0.007,0.0,21.25,0.73,64.76,0.0,86.01
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-1 EGC",,42,LF,0.25,0.007,0.0,10.5,0.36,32.0,0.0,42.5
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-3",,25,LF,1.3,0.07,0.0,32.5,2.01,177.77,0.0,210.27
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-3",,85,LF,0.25,0.007,0.0,21.25,0.73,64.76,0.0,86.01
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-3 EGC",,42,LF,0.25,0.007,0.0,10.5,0.36,32.0,0.0,42.5
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-5",,28,LF,1.3,0.07,0.0,36.4,2.25,199.1,0.0,235.5
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-5",,92,LF,0.25,0.007,0.0,23.0,0.79,70.09,0.0,93.09
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-5 EGC",,46,LF,0.25,0.007,0.0,11.5,0.4,35.05,0.0,46.55
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-9",,130,LF,1.3,0.07,0.0,169.0,10.47,924.38,0.0,1093.38
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-9",,575,LF,0.25,0.007,0.0,143.75,4.96,438.07,0.0,581.82
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-9 EGC",,192,LF,0.25,0.007,0.0,48.0,1.66,146.28,0.0,194.28
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-15",,109,LF,1.3,0.07,0.0,141.7,8.77,775.06,0.0,916.76
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-15",,485,LF,0.25,0.007,0.0,121.25,4.18,369.5,0.0,490.75
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-15 EGC",,162,LF,0.25,0.007,0.0,40.5,1.4,123.42,0.0,163.92
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-21",,88,LF,1.3,0.07,0.0,114.4,7.08,625.74,0.0,740.14
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-21",,395,LF,0.25,0.007,0.0,98.75,3.41,300.93,0.0,399.68
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-21 EGC",,132,LF,0.25,0.007,0.0,33.0,1.14,100.56,0.0,133.56
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-27",,67,LF,1.3,0.07,0.0,87.1,5.39,476.41,0.0,563.51
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-27",,305,LF,0.25,0.007,0.0,76.25,2.63,232.37,0.0,308.62
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-27 EGC",,102,LF,0.25,0.007,0.0,25.5,0.88,77.71,0.0,103.21
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-10",,83,LF,1.3,0.07,0.0,107.9,6.68,590.18,0.0,698.08
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-10",,375,LF,0.25,0.007,0.0,93.75,3.23,285.69,0.0,379.44
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-10 EGC",,125,LF,0.25,0.007,0.0,31.25,1.08,95.23,0.0,126.48
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-16",,55,LF,1.3,0.07,0.0,71.5,4.43,391.08,0.0,462.58
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-16",,255,LF,0.25,0.007,0.0,63.75,2.2,194.27,0.0,258.02
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-16 EGC",,85,LF,0.25,0.007,0.0,21.25,0.73,64.76,0.0,86.01
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-22",,98,LF,1.3,0.07,0.0,127.4,7.89,696.84,0.0,824.24
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch SP-1-22",,293,LF,0.4,0.009,0.0,117.2,3.03,267.87,0.0,385.07
+Garage power and equipment connections,"#10 THHN/THWN-2 Cu, branch SP-1-22 EGC",,147,LF,0.4,0.009,0.0,58.8,1.52,134.39,0.0,193.19
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-24",,56,LF,1.3,0.07,0.0,72.8,4.51,398.2,0.0,471.0
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-24",,173,LF,0.25,0.007,0.0,43.25,1.49,131.8,0.0,175.05
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-24 EGC",,87,LF,0.25,0.007,0.0,21.75,0.75,66.28,0.0,88.03
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-26",,113,LF,1.3,0.07,0.0,146.9,9.1,803.5,0.0,950.4
+Garage power and equipment connections,"#8 THHN/THWN-2 Cu, branch SP-1-26",,335,LF,0.7,0.012,0.0,234.5,4.62,408.35,0.0,642.85
+Garage power and equipment connections,"#8 THHN/THWN-2 Cu, branch SP-1-26 EGC",,168,LF,0.7,0.012,0.0,117.6,2.32,204.79,0.0,322.39
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-28",,31,LF,1.3,0.07,0.0,40.3,2.5,220.43,0.0,260.73
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-28",,102,LF,0.25,0.007,0.0,25.5,0.88,77.71,0.0,103.21
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-28 EGC",,51,LF,0.25,0.007,0.0,12.75,0.44,38.85,0.0,51.6
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-30",,31,LF,1.3,0.07,0.0,40.3,2.5,220.43,0.0,260.73
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-30",,102,LF,0.25,0.007,0.0,25.5,0.88,77.71,0.0,103.21
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-30 EGC",,51,LF,0.25,0.007,0.0,12.75,0.44,38.85,0.0,51.6
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-32",,26,LF,1.3,0.07,0.0,33.8,2.09,184.88,0.0,218.68
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-32",,85,LF,0.25,0.007,0.0,21.25,0.73,64.76,0.0,86.01
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-32 EGC",,43,LF,0.25,0.007,0.0,10.75,0.37,32.76,0.0,43.51
+Garage power and equipment connections,"3/4 in. EMT conduit, branch SP-1-8",,109,LF,1.3,0.07,0.0,141.7,8.77,775.06,0.0,916.76
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-8",,324,LF,0.25,0.007,0.0,81.0,2.79,246.84,0.0,327.84
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch SP-1-8 EGC",,162,LF,0.25,0.007,0.0,40.5,1.4,123.42,0.0,163.92
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-1",,20,LF,1.3,0.07,0.0,26.0,1.61,142.21,0.0,168.21
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-1",,68,LF,0.25,0.007,0.0,17.0,0.59,51.81,0.0,68.81
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-1 EGC",,34,LF,0.25,0.007,0.0,8.5,0.29,25.9,0.0,34.4
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-3",,28,LF,1.3,0.07,0.0,36.4,2.25,199.1,0.0,235.5
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-3",,92,LF,0.25,0.007,0.0,23.0,0.79,70.09,0.0,93.09
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-3 EGC",,46,LF,0.25,0.007,0.0,11.5,0.4,35.05,0.0,46.55
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-5",,21,LF,1.3,0.07,0.0,27.3,1.69,149.32,0.0,176.62
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-5",,72,LF,0.25,0.007,0.0,18.0,0.62,54.85,0.0,72.85
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-5 EGC",,36,LF,0.25,0.007,0.0,9.0,0.31,27.43,0.0,36.43
+Fuel island,"3/4 in. PVC conduit, branch FIP-1-7",,47,LF,0.8,0.035,0.0,37.6,1.89,167.1,0.0,204.7
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-7",,146,LF,0.25,0.007,0.0,36.5,1.26,111.23,0.0,147.73
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-7 EGC",,73,LF,0.25,0.007,0.0,18.25,0.63,55.62,0.0,73.87
+Fuel island,"3/4 in. PVC conduit, branch FIP-1-2",,61,LF,0.8,0.035,0.0,48.8,2.46,216.87,0.0,265.67
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-2",,186,LF,0.25,0.007,0.0,46.5,1.6,141.7,0.0,188.2
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-2 EGC",,93,LF,0.25,0.007,0.0,23.25,0.8,70.85,0.0,94.1
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-6",,24,LF,1.3,0.07,0.0,31.2,1.93,170.66,0.0,201.86
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-6",,82,LF,0.25,0.007,0.0,20.5,0.71,62.47,0.0,82.97
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-6 EGC",,41,LF,0.25,0.007,0.0,10.25,0.35,31.24,0.0,41.49
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-8",,4,LF,1.3,0.07,0.0,5.2,0.32,28.44,0.0,33.64
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-8",,22,LF,0.25,0.007,0.0,5.5,0.19,16.76,0.0,22.26
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-8 EGC",,11,LF,0.25,0.007,0.0,2.75,0.09,8.38,0.0,11.13
+Fuel island,"3/4 in. EMT conduit, branch FIP-1-10",,105,LF,1.3,0.07,0.0,136.5,8.45,746.62,0.0,883.12
+Fuel island,"#14 THHN/THWN-2 Cu, branch FIP-1-10",,312,LF,0.18,0.006,0.0,56.16,2.33,206.01,0.0,262.17
+Fuel island,"#12 THHN/THWN-2 Cu, branch FIP-1-10 EGC",,156,LF,0.25,0.007,0.0,39.0,1.35,118.85,0.0,157.85
+Lighting and controls,"3/4 in. EMT conduit, branch EP-1-1",,99,LF,1.3,0.07,0.0,128.7,7.97,703.95,0.0,832.65
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-1",,296,LF,0.25,0.007,0.0,74.0,2.55,225.51,0.0,299.51
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-1 EGC",,148,LF,0.25,0.007,0.0,37.0,1.28,112.75,0.0,149.75
+Lighting and controls,"3/4 in. EMT conduit, branch EP-1-3",,57,LF,1.3,0.07,0.0,74.1,4.59,405.31,0.0,479.41
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-3",,176,LF,0.25,0.007,0.0,44.0,1.52,134.09,0.0,178.09
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-3 EGC",,88,LF,0.25,0.007,0.0,22.0,0.76,67.04,0.0,89.04
+Lighting and controls,"3/4 in. EMT conduit, branch EP-1-5",,45,LF,1.3,0.07,0.0,58.5,3.62,319.98,0.0,378.48
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-5",,141,LF,0.25,0.007,0.0,35.25,1.22,107.42,0.0,142.67
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-5 EGC",,70,LF,0.25,0.007,0.0,17.5,0.6,53.33,0.0,70.83
+Lighting and controls,"3/4 in. EMT conduit, branch EP-1-2",,133,LF,1.3,0.07,0.0,172.9,10.71,945.71,0.0,1118.61
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-2",,392,LF,0.25,0.007,0.0,98.0,3.38,298.65,0.0,396.65
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-2 EGC",,196,LF,0.25,0.007,0.0,49.0,1.69,149.32,0.0,198.32
+Fire alarm,"3/4 in. EMT conduit, branch EP-1-4",,21,LF,1.3,0.07,0.0,27.3,1.69,149.32,0.0,176.62
+Fire alarm,"#12 THHN/THWN-2 Cu, branch EP-1-4",,72,LF,0.25,0.007,0.0,18.0,0.62,54.85,0.0,72.85
+Fire alarm,"#12 THHN/THWN-2 Cu, branch EP-1-4 EGC",,36,LF,0.25,0.007,0.0,9.0,0.31,27.43,0.0,36.43
+Lighting and controls,"3/4 in. EMT conduit, branch EP-1-6",,14,LF,1.3,0.07,0.0,18.2,1.13,99.55,0.0,117.75
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-6",,52,LF,0.25,0.007,0.0,13.0,0.45,39.62,0.0,52.62
+Lighting and controls,"#12 THHN/THWN-2 Cu, branch EP-1-6 EGC",,26,LF,0.25,0.007,0.0,6.5,0.22,19.81,0.0,26.31
+Garage power and equipment connections,"3/4 in. EMT conduit, branch EVP-1-33",,6,LF,1.3,0.07,0.0,7.8,0.48,42.66,0.0,50.46
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch EVP-1-33",,28,LF,0.25,0.007,0.0,7.0,0.24,21.33,0.0,28.33
+Garage power and equipment connections,"#12 THHN/THWN-2 Cu, branch EVP-1-33 EGC",,14,LF,0.25,0.007,0.0,3.5,0.12,10.67,0.0,14.17
+Lighting and controls,"Luminaire type A: LED high-bay, wide, 4000 K, 0-10 V, networked sensor (LLLC), IP65",,18,EA,480,2.6,0.0,8640,53.82,4753.96,0.0,13393.96
+Lighting and controls,Luminaire type AE: Type A on EP-1 via UL 924 load control relay (egress path),,6,EA,760,2.9,0.0,4560,20.01,1767.5,0.0,6327.5
+Lighting and controls,"Luminaire type B: LED 2x4 troffer, 4000 K, 0-10 V, networked",,12,EA,230,1.4,0.0,2760,19.32,1706.55,0.0,4466.55
+Lighting and controls,"Luminaire type C: LED 4 ft enclosed and gasketed strip, 4000 K",,2,EA,180,1.1,0.0,360,2.53,223.48,0.0,583.48
+Lighting and controls,Luminaire type CE: Type C on EP-1 via UL 924 load control relay,,4,EA,360,1.3,0.0,1440,5.98,528.22,0.0,1968.22
+Lighting and controls,"Luminaire type D: LED 2x2 flat panel, 3500 K, 0-10 V, networked",,8,EA,150,1.1,0.0,1200,10.12,893.91,0.0,2093.91
+Lighting and controls,Luminaire type DE: Type D on EP-1 via UL 924 load control relay,,3,EA,320,1.3,0.0,960,4.49,396.16,0.0,1356.16
+Lighting and controls,"Luminaire type X: LED exit sign, red, on EP-1 (no battery)",,3,EA,110,1.1,0.0,330,3.79,335.22,0.0,665.22
+Lighting and controls,"Luminaire type EM: LED emergency unit, 90-min battery, self-test (backup at the service disconnect)",,2,EA,220,1.1,0.0,440,2.53,223.48,0.0,663.48
+Lighting and controls,"Luminaire type XL: LED exterior egress wall light at exit discharge, on EP-1",,2,EA,380,1.8,0.0,760,4.14,365.69,0.0,1125.69
+Lighting and controls,"Luminaire type S1: LED area light, type IV, 21,000 lm, retrofit head on existing 25 ft pole (base bid)",,6,EA,720,3.0,0.0,4320,20.7,1828.45,0.0,6148.45
+Lighting and controls,"Luminaire type CL: LED canopy light, 9,000 lm, Class I Div 2 rated, on FIP-1 ahead of C-FI",,4,EA,850,3.5,0.0,3400,16.1,1422.13,0.0,4822.13
+Lighting and controls,Networked lighting control gateway and programming,,1,EA,4500,24,0.0,4500,27.6,2437.93,0.0,6937.93
+Lighting and controls,Networked wall stations,,10,EA,180,1.0,0.0,1800,11.5,1015.8,0.0,2815.8
+Lighting and controls,"Standalone occupancy sensors (storage, toilets, mechanical)",,6,EA,110,0.8,0.0,660,5.52,487.59,0.0,1147.59
+Lighting and controls,"UL 924 emergency load control relays (AE, CE, DE zones)",,5,EA,220,1.5,0.0,1100,8.62,761.85,0.0,1861.85
+Lighting and controls,Lot lighting relay panel LCP-1 with photocell and time clock,,1,EA,2400,10,0.0,2400,11.5,1015.8,0.0,3415.8
+Lighting and controls,Bucket truck for the pole heads,,1,LS,0.0,0.0,1500,0.0,0.0,0.0,1500,1500.0
+Lighting and controls,Alt E-2: new 25 ft aluminum pole with drilled concrete base (in place of the retrofit),E-2,6,EA,2800,8,1800,16800,55.2,4875.86,10800,32475.86
+Lighting and controls,Alt E-2: remove existing pole and base,E-2,6,EA,0,3,600,0,20.7,1828.45,3600,5428.45
+Garage power and equipment connections,"GFCI duplex receptacle, 20 A, box and plate",,20,EA,48,0.8,0.0,960,18.4,1625.29,0.0,2585.29
+Garage power and equipment connections,"Duplex receptacle, 20 A, box and plate",,18,EA,18,0.6,0.0,324,12.42,1097.07,0.0,1421.07
+Garage power and equipment connections,Ceiling cord reel with GFCI receptacle,,4,EA,650,4.0,0.0,2600,18.4,1625.29,0.0,4225.29
+Garage power and equipment connections,Dedicated receptacle,,4,EA,35,0.7,0.0,140,3.22,284.43,0.0,424.43
+Garage power and equipment connections,"Weatherproof GFCI receptacle, in-use cover",,2,EA,95,1.0,0.0,190,2.3,203.16,0.0,393.16
+Garage power and equipment connections,"Welding receptacle, 60 A, 3-phase (Article 630)",,1,EA,350,4.0,0.0,350,4.6,406.32,0.0,756.32
+Garage power and equipment connections,"Equipment connection with disconnect (doors, unit heaters, fans, lift, compressor, RTU-1, EWH-1, CU-1)",,17,EA,260,3.5,0.0,4420,68.42,6044.03,0.0,10464.03
+Garage power and equipment connections,Exhaust fan interlock and control panel EFC-1,,1,EA,1800,12,0.0,1800,13.8,1218.97,0.0,3018.97
+Garage power and equipment connections,Empty conduit with pull string for BMS and EMS connections,,150,LF,1.3,0.055,0.0,195.0,9.49,838.04,0.0,1033.04
+Fire alarm,Addressable fire alarm control panel FACP-1 with batteries and communicator,,1,EA,7500,24,0.0,7500,27.6,2437.93,0.0,9937.93
+Fire alarm,Manual pull station,,3,EA,120,1.0,0.0,360,3.45,304.74,0.0,664.74
+Fire alarm,Heat detector,,8,EA,95,1.0,0.0,760,9.2,812.64,0.0,1572.64
+Fire alarm,Smoke detector,,3,EA,110,1.0,0.0,330,3.45,304.74,0.0,634.74
+Fire alarm,Horn-strobe,,7,EA,160,1.2,0.0,1120,9.66,853.28,0.0,1973.28
+Fire alarm,Strobe,,6,EA,140,1.0,0.0,840,6.9,609.48,0.0,1449.48
+Fire alarm,Duct smoke detector (RTU-1),,1,EA,450,3.0,0.0,450,3.45,304.74,0.0,754.74
+Fire alarm,Monitor module (GEN-1 and transfer switches),,4,EA,120,1.0,0.0,480,4.6,406.32,0.0,886.32
+Fire alarm,Control module (RTU-1 shutdown),,1,EA,130,1.0,0.0,130,1.15,101.58,0.0,231.58
+Fire alarm,"Fire alarm cable, FPLP",,1870,LF,0.55,0.012,0.0,1028.5,25.81,2279.46,0.0,3307.96
+Fire alarm,"3/4 in. EMT conduit, fire alarm, exposed areas",,748,LF,1.3,0.07,0.0,972.4,60.21,5318.75,0.0,6291.15
+Fire alarm,Programming and NFPA 72 acceptance test by the fire alarm vendor,,1,LS,0.0,0.0,4500,0.0,0.0,0.0,4500,4500.0
+Fire alarm,Remove the existing two-zone fire alarm system,,1,LS,0,16,0.0,0,18.4,1625.29,0.0,1625.29
+Grounding and bonding,"#2/0 THHN/THWN-2 Cu, grounding electrode conductors and bonds",,120,LF,5.1,0.033,0.0,612.0,4.55,402.26,0.0,1014.26
+Grounding and bonding,"Ground rod, 5/8 in. x 10 ft",,3,EA,45,2.0,0.0,135,6.9,609.48,0.0,744.48
+Grounding and bonding,Exothermic connection,,10,EA,38,0.8,0.0,380,9.2,812.64,0.0,1192.64
+Grounding and bonding,Water-meter bonding jumper,,1,EA,90,2.0,0.0,90,2.3,203.16,0.0,293.16
+Grounding and bonding,Bond to building steel,,1,EA,60,2.0,0.0,60,2.3,203.16,0.0,263.16
+Grounding and bonding,Concrete-encased electrode connection at the MSB pad,,1,EA,80,2.0,0.0,80,2.3,203.16,0.0,283.16
+Grounding and bonding,Intersystem bonding termination,,1,EA,95,1.0,0.0,95,1.15,101.58,0.0,196.58
+Grounding and bonding,Ground bar in room 102,,1,EA,180,3.0,0.0,180,3.45,304.74,0.0,484.74
+"Demolition, lamps and ballasts",Remove the existing 400 A switchboard,,1,EA,0,24,500,0,27.6,2437.93,500,2937.93
+"Demolition, lamps and ballasts",Remove existing panels,,5,EA,0,6,0.0,0,34.5,3047.41,0.0,3047.41
+"Demolition, lamps and ballasts",Remove existing luminaire E1: 400 W metal-halide high-bay (458 W input with ballast),,21,EA,0,0.8,0.0,0,19.32,1706.55,0.0,1706.55
+"Demolition, lamps and ballasts","Remove existing luminaire E2: 2x4 3-lamp T8 troffer, 32 W lamps",,14,EA,0,0.4,0.0,0,6.44,568.85,0.0,568.85
+"Demolition, lamps and ballasts",Remove existing luminaire E3: 2x2 2-lamp T8 U-tube troffer,,11,EA,0,0.4,0.0,0,5.06,446.95,0.0,446.95
+"Demolition, lamps and ballasts",Remove existing luminaire E4: 4 ft 2-lamp T8 strip,,5,EA,0,0.35,0.0,0,2.01,177.77,0.0,177.77
+"Demolition, lamps and ballasts","Remove existing luminaire E5: Exit sign, compact fluorescent",,3,EA,0,0.3,0.0,0,1.03,91.42,0.0,91.42
+"Demolition, lamps and ballasts",Lamp recycling (fluorescent and metal-halide),,95,EA,0.0,0.0,1.5,0.0,0.0,0.0,142.5,142.5
+"Demolition, lamps and ballasts",Non-PCB ballast recycling,,39,EA,0.0,0.0,6.0,0.0,0.0,0.0,234.0,234.0
+"Demolition, lamps and ballasts",PCB ballast removal and disposal (unit price; 12 assumed),,12,EA,0,0.3,55,0,4.14,365.69,660,1025.69
+"Demolition, lamps and ballasts","Remove existing wiring, devices and the fuel island feed",,1,LS,0,68,0.0,0,78.2,6907.47,0.0,6907.47
+Temporary power and phasing,"Temporary generator TG-1, 25 kW towable, one weekend with fuel",,1,LS,0.0,0.0,1750,0.0,0.0,0.0,1750,1750.0
+Temporary power and phasing,Temporary cords and cam-lok connections,,1,LS,1500,16,0.0,1500,18.4,1625.29,0.0,3125.29
+Temporary power and phasing,"Temporary double-throw switch TS-1, 100 A, cam-lok inlet (install and remove)",,1,EA,2200,8,0.0,2200,9.2,812.64,0.0,3012.64
+Temporary power and phasing,Temporary GFCI distribution box SB-1,,1,EA,450,3,0.0,450,3.45,304.74,0.0,754.74
+Temporary power and phasing,"Temporary 400 A feeder, new MSB to SWBD (E) (install and remove)",,1,LS,4800,24,0.0,4800,27.6,2437.93,0.0,7237.93
+Temporary power and phasing,"Saturday outage premium, 4 outage(s), 6 electricians x 8 h at half the wage",,192,HR,0,0,24.37,0,0.0,0.0,4679.04,4679.04
+"Studies, testing, commissioning and closeout","Contractor's short-circuit, coordination and arc-flash studies (26 05 73.13, .16, .19)",,1,LS,0.0,0.0,9500,0.0,0.0,0.0,9500,9500.0
+"Studies, testing, commissioning and closeout",Acceptance testing to ANSI/NETA ATS,,1,LS,0.0,0.0,12500,0.0,0.0,0.0,12500,12500.0
+"Studies, testing, commissioning and closeout",Generator acceptance test with load bank (NFPA 110),,1,LS,0.0,0.0,3500,0.0,0.0,0.0,3500,3500.0
+"Studies, testing, commissioning and closeout","Lighting control functional testing, manufacturer's representative",,1,LS,0,16,2500,0,18.4,1625.29,2500,4125.29
+"Studies, testing, commissioning and closeout","Identification, nameplates and arc-flash labels",,1,LS,1800,22,0.0,1800,25.3,2234.77,0.0,4034.77
+"Studies, testing, commissioning and closeout","Record drawings, O&M manuals and owner training",,1,LS,0,40,0.0,0,46.0,4063.22,0.0,4063.22
+Service and distribution,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,876.24,7.07,0.0,876.24,8.13,718.16,0.0,1594.4
+Standby and emergency power,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,146.32,2.303,0.0,146.32,2.65,233.9,0.0,380.22
+Fleet charging,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,599.18,12.723,0.0,599.18,14.63,1292.45,0.0,1891.63
+Fuel island,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,150.8,4.643,0.0,150.8,5.34,471.62,0.0,622.41
+Lighting and controls,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,345.71,13.408,0.0,345.71,15.42,1361.95,0.0,1707.66
+Garage power and equipment connections,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,652.23,24.678,0.0,652.23,28.38,2506.8,0.0,3159.02
+Fire alarm,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,102.67,5.464,0.0,102.67,6.28,555.04,0.0,657.71
+Grounding and bonding,"Boxes, fittings, hangers and supports (10 % of raceway and wire)",,1,LS,61.2,0.396,0.0,61.2,0.46,40.23,0.0,101.43
