@@ -113,8 +113,8 @@ def e001(out):
     import textwrap as _tw
     cb = ["2025 Building Code of New York State and 2025 Existing Building Code of New York State; "
           "the project is an alteration of an existing building.",
-          "NFPA 70, National Electrical Code, 2023 edition: Articles 210, 215, 220, 225, 230, 240, 250, 300, "
-          "310, 408, 430, 511, 625, 630 and 700.",
+          "NFPA 70, National Electrical Code, 2023 edition: Articles 110, 210, 215, 220, 225, 230, 240, 250, "
+          "300, 310, 408, 430, 511, 625, 630 and 700.",
           "2025 Energy Conservation Construction Code of New York State (ECCCNYS), commercial provisions, "
           "for lighting power and lighting controls (NYS ASHRAE 90.1-2025 is the alternate path).",
           "IES recommended illuminance for the repair bays and offices."]

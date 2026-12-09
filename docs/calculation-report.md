@@ -6,7 +6,7 @@ Issued for bid 2026-12-09. Matches drawings E-001 to E-602 and the record revisi
 > Self-directed portfolio project. The facility is fictional; this document is not for construction and has not been reviewed by a licensed engineer or an AHJ. Repository: https://github.com/KazmirFahrier/nys-maintenance-facility-electrical
 
 The calculations are made by [`src/design.py`](../src/design.py). The same model draws the sheets, so every
-number in this report also appears on the drawings. The design follows the project brief, the Google Doc "AutoCAD Project Description: NYS Engineer Trainee (Electrical)", main tab, revision 4, last modified 2026-12-09 19:14 UTC.
+number in this report also appears on the drawings. The design follows the project brief, the Google Doc "AutoCAD Project Description: NYS Engineer Trainee (Electrical)", main tab, revision 5, last modified 2026-12-09 19:34 UTC.
 
 ## Contents
 

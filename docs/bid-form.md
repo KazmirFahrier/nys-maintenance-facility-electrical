@@ -4,7 +4,7 @@
 **Contract:** Electrical work (Division 26), single prime
 **Drawings:** E-001, ED-101, E-101, E-102, E-501, E-601, E-602, issued for bid 2026-12-09
 **Specifications:** Sections 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26,
-26 27 46 and 26 51 19
+26 27 43 and 26 51 19
 
 > Self-directed portfolio project. The facility is fictional; this document is not for construction and has not been reviewed by a licensed engineer or an AHJ. Repository: https://github.com/KazmirFahrier/nys-maintenance-facility-electrical
 > This is a sample bid form written for the portfolio package. It is not an actual solicitation.

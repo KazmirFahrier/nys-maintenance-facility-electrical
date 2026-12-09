@@ -8,15 +8,15 @@ maintenance facility near Albany, NY. The design replaces end-of-life distributi
 fluorescent lighting, and adds four Level 2 EV chargers for the agency fleet. It is drawn in AutoCAD and
 designed to the 2023 NEC (adopted through the 2025 NYS Uniform Code) and the 2025 NYS Energy Code.
 
-**Deliverables:** A 7-sheet drawing set (demolition, lighting, power, details, one-line diagram, schedules), a
-calculation report, Division 26 specifications, a bid form and an engineer's estimate.
+**Deliverables:** A 7-sheet drawing set (symbols and notes, demolition, lighting, power, details, one-line diagram,
+schedules), a calculation report, Division 26 specifications, a bid form and an engineer's estimate.
 
 **One-line version:** AutoCAD electrical design package (plans, one-line diagram, panel schedules,
 specifications, estimate) for a state maintenance facility rehabilitation, to the 2023 NEC and NYS codes.
 
 Repository: https://github.com/KazmirFahrier/nys-maintenance-facility-electrical
 
-This set matches the project brief as of 2026-12-09 19:14 UTC (revision 4 of the brief's main tab).
+This set matches the project brief as of 2026-12-09 19:34 UTC (revision 5 of the brief's main tab).
 
 ## The drawings
 
@@ -79,7 +79,7 @@ Division 26 sections:
 - [26 24 13](docs/specifications/26-24-13-switchboards.md) Switchboards
 - [26 24 16](docs/specifications/26-24-16-panelboards.md) Panelboards
 - [26 27 26](docs/specifications/26-27-26-wiring-devices.md) Wiring devices
-- [26 27 46](docs/specifications/26-27-46-ev-service-equipment.md) Electric vehicle service equipment (Level 2)
+- [26 27 43](docs/specifications/26-27-43-ev-service-equipment.md) Electric-vehicle service equipment, AC Level 1 and Level 2
 - [26 51 19](docs/specifications/26-51-19-led-interior-lighting.md) LED interior lighting
 
 ## AutoCAD practices

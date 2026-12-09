@@ -51,11 +51,11 @@ Base bid,EV charging,"Level 2 EV charger, 32 A, on pedestal (owner-selected, net
 Base bid,EV charging,Concrete pedestal base and two steel bollards,E-501 detail 1,4,ea,2400.00,9600.00
 Base bid,EV charging,EV branch circuits 2 #6 + #8 G Cu (upsized for voltage drop),"E-602, E-601",606,ft,27.00,16362.00
 Base bid,EV charging,"Trench, six 1 in. PVC, warning tape, saw-cut and patch pavement","E-102, E-501 detail 5",94,ft,65.00,6110.00
-Base bid,EV charging,"Commissioning, network activation and load test per charger",26 27 46,4,ea,600.00,2400.00
+Base bid,EV charging,"Commissioning, network activation and load test per charger",26 27 43,4,ea,600.00,2400.00
 Base bid,General,"Firestopping, patching, cleanup",General notes,1,ls,2500.00,2500.00
 Base bid,General,"Testing, record drawings, O&M manuals, training",Div 26 Part 3,1,ls,4500.00,4500.00
 Add alternate 1,EV charging,"Level 2 EV charger, 32 A, on pedestal (EV-5, EV-6)",E-102 EVSE (dashed),2,ea,5200.00,10400.00
 Add alternate 1,EV charging,Concrete pedestal base and two steel bollards,E-501 detail 1,2,ea,2400.00,4800.00
 Add alternate 1,EV charging,Pull 2 #6 + #8 G Cu in the empty base-bid conduits,"E-602 EVP-1-6, -10",357,ft,15.00,5355.00
 Add alternate 1,EV charging,40 A 2-pole lockable breaker in EVP-1 spaces 6 and 10,E-602,2,ea,450.00,900.00
-Add alternate 1,EV charging,"Commissioning, network activation and load test per charger",26 27 46,2,ea,600.00,1200.00
+Add alternate 1,EV charging,"Commissioning, network activation and load test per charger",26 27 43,2,ea,600.00,1200.00

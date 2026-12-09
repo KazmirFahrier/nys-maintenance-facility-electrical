@@ -98,7 +98,7 @@ Base-bid direct cost by division:
 |  | Concrete pedestal base and two steel bollards | E-501 detail 1 | 4 | ea | $2,400 | $9,600 |
 |  | EV branch circuits 2 #6 + #8 G Cu (upsized for voltage drop) | E-602, E-601 | 606 | ft | $27.00 | $16,362 |
 |  | Trench, six 1 in. PVC, warning tape, saw-cut and patch pavement | E-102, E-501 detail 5 | 94 | ft | $65.00 | $6,110 |
-|  | Commissioning, network activation and load test per charger | 26 27 46 | 4 | ea | $600 | $2,400 |
+|  | Commissioning, network activation and load test per charger | 26 27 43 | 4 | ea | $600 | $2,400 |
 | General | Firestopping, patching, cleanup | General notes | 1 | ls | $2,500 | $2,500 |
 |  | Testing, record drawings, O&M manuals, training | Div 26 Part 3 | 1 | ls | $4,500 | $4,500 |
 
@@ -122,7 +122,7 @@ with pull strings, in the same trench. So the alternate is only the equipment, t
 |  | Concrete pedestal base and two steel bollards | E-501 detail 1 | 2 | ea | $2,400 | $4,800 |
 |  | Pull 2 #6 + #8 G Cu in the empty base-bid conduits | E-602 EVP-1-6, -10 | 357 | ft | $15.00 | $5,355 |
 |  | 40 A 2-pole lockable breaker in EVP-1 spaces 6 and 10 | E-602 | 2 | ea | $450 | $900 |
-|  | Commissioning, network activation and load test per charger | 26 27 46 | 2 | ea | $600 | $1,200 |
+|  | Commissioning, network activation and load test per charger | 26 27 43 | 2 | ea | $600 | $1,200 |
 
 |  | Rate | Amount |
 | --- | ---: | ---: |

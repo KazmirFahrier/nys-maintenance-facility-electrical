@@ -1,4 +1,4 @@
-# SECTION 26 27 46: ELECTRIC VEHICLE SERVICE EQUIPMENT (LEVEL 2)
+# SECTION 26 27 43: ELECTRIC-VEHICLE SERVICE EQUIPMENT, AC LEVEL 1 AND LEVEL 2
 
 > Self-directed portfolio project. Electrical Rehabilitation, State Vehicle Maintenance Facility (fictional).
 > Not for construction. The section number follows the NYS OGS MasterSpec numbering for EV service equipment.
@@ -88,4 +88,4 @@ B. Verify the network connection, the access control, and the load management se
 
 C. Train the fleet manager on operation, reports and fault handling.
 
-END OF SECTION 26 27 46
+END OF SECTION 26 27 43

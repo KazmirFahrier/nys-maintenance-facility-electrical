@@ -34,8 +34,8 @@ FD = R["feeders"]
 FS = R["fault"]
 PTS = {p["point"]: p for p in FS["points"]}
 SPEC_DOC = ("Google Doc \"AutoCAD Project Description: NYS Engineer Trainee (Electrical)\", "
-            "main tab, revision 4, last modified 2026-12-09 19:14 UTC")
-SPEC_CHECKED = "2026-12-09 at 19:26 UTC"
+            "main tab, revision 5, last modified 2026-12-09 19:34 UTC")
+SPEC_CHECKED = "2026-12-09 at 19:48 UTC"
 VENT_CFM = 8000          # EF-1 + EF-2, by the mechanical design (assumed)
 BANNER = ("Self-directed portfolio project. The facility is fictional; this document is not for construction "
           f"and has not been reviewed by a licensed engineer or an AHJ. Repository: https://{REPO_URL}")
@@ -260,7 +260,7 @@ def estimate():
     tr = ev_trench_ft(ev_all)
     add(base, "EV charging", "Trench, six 1 in. PVC, warning tape, saw-cut and patch pavement", "E-102, E-501 detail 5",
         round(tr), "ft", 65)
-    add(base, "EV charging", "Commissioning, network activation and load test per charger", "26 27 46", n_ev, "ea", 600)
+    add(base, "EV charging", "Commissioning, network activation and load test per charger", "26 27 43", n_ev, "ea", 600)
     # --- general
     add(base, "General", "Firestopping, patching, cleanup", "General notes", 1, "ls", 2500)
     add(base, "General", "Testing, record drawings, O&M manuals, training", "Div 26 Part 3", 1, "ls", 4500)
@@ -273,7 +273,7 @@ def estimate():
     add(alt, "EV charging", "Pull 2 #6 + #8 G Cu in the empty base-bid conduits", "E-602 EVP-1-6, -10",
         round(alt_ft), "ft", 15)
     add(alt, "EV charging", "40 A 2-pole lockable breaker in EVP-1 spaces 6 and 10", "E-602", n_alt, "ea", 450)
-    add(alt, "EV charging", "Commissioning, network activation and load test per charger", "26 27 46", n_alt, "ea",
+    add(alt, "EV charging", "Commissioning, network activation and load test per charger", "26 27 43", n_alt, "ea",
         600)
     return base, alt
 
@@ -434,7 +434,7 @@ def bid_form():
 **Contract:** Electrical work (Division 26), single prime
 **Drawings:** E-001, ED-101, E-101, E-102, E-501, E-601, E-602, issued for bid {ISSUE_DATE}
 **Specifications:** Sections 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26,
-26 27 46 and 26 51 19
+26 27 43 and 26 51 19
 
 > {BANNER}
 > This is a sample bid form written for the portfolio package. It is not an actual solicitation.
@@ -1110,8 +1110,8 @@ AUDIT and plots the PDF. Be ready to describe that workflow when you talk about 
 **Electrical Rehabilitation Design Package, State Vehicle Maintenance Facility (self-directed AutoCAD project)** ·
 December 2026 · github.com/KazmirFahrier/nys-maintenance-facility-electrical
 
-- Drafted a 7-sheet AutoCAD construction set (demolition, lighting, power, details, one-line diagram, panel
-  schedules) using xrefs, attribute blocks and NCS layer standards.
+- Drafted a 7-sheet AutoCAD construction set (symbols and notes, demolition, lighting, power, details, one-line
+  diagram, panel schedules) using xrefs, attribute blocks and NCS layer standards.
 - Sized a 400 A, 208Y/120 V service, feeders and branch circuits to the 2023 NEC, including four Level 2 EV
   chargers; held voltage drop to {worst_branch:.1f}% on branch circuits and {worst_total:.1f}% overall, and checked
   {PTS['MSB']['total'] / 1000:.1f} kA available fault current against
@@ -1128,7 +1128,7 @@ December 2026 · github.com/KazmirFahrier/nys-maintenance-facility-electrical
 | {worst_branch:.1f}% and {worst_total:.1f}% | Worst branch circuit ({worst_branch:.2f} %, EV-6 in add alternate 1; {worst_branch_base:.2f} % in the base bid) and worst total path from the service ({worst_total:.2f} %), E-602 and calculation report 4. The brief's limits are 3 % and 5 % |
 | {PTS['MSB']['total'] / 1000:.1f} kA | Available fault current at MSB, E-601 and calculation report 7 (MSB rated 42 kA, panels 22 kA) |
 | {R['light_w'] / 9600:.2f} W/sq ft | E-101 table and calculation report 9 (allowance {R['lpa_w'] / 9600:.2f} W/sq ft) |
-| 10 sections | docs/specifications: 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26, 26 27 46, 26 51 19 |
+| 10 sections | docs/specifications: 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26, 26 27 43, 26 51 19 |
 | {money(round_bid(B_TOTAL))} | Base bid in docs/engineers-estimate.md. Quantities come from the block take-offs, which AutoCAD's own block count matches (docs/takeoff.csv) |
 
 A note on "COUNT take-offs": the take-off tables on the sheets are counted from the drawing blocks, and the
@@ -1301,10 +1301,21 @@ writes it from the design model and the AutoCAD build logs, so it is regenerated
 ## 1. Brief version
 
 The set matches the {SPEC_DOC}. The brief is a living document, and it was last re-checked
-{SPEC_CHECKED}. The set was first built to revision 1 (18:16 UTC). Revision 4 kept the main tab's text and its
-starting-layout diagram unchanged (the diagram image is byte-for-byte the same) and added a "Job-level brief"
-tab. That tab expands the project into a 19-sheet design with standby and emergency power, milestone
-submissions and construction-phase work. It is a separate, larger assignment and is not part of this set.
+{SPEC_CHECKED}. The set was first built to revision 1 (18:16 UTC). Revision 4 (19:14 UTC) kept the main
+tab's text and its starting-layout diagram unchanged and added a "Job-level brief" tab, a separate 19-sheet
+assignment with standby and emergency power, milestone submissions and construction-phase work. That version
+is in [job-level/](../job-level/) and is not part of this set.
+
+Revision 5 (19:34 UTC) changed the main tab in four places, and the set follows each one:
+
+- The deliverables line now names the symbols-and-notes sheet (E-001 was already in the set).
+- The Division 26 list is numbered as in the OGS Master Specifications 2024 (MF24), which numbers the AC Level 2
+  charger section 26 27 43. The set had used 26 27 46, which MF24 uses for DC chargers, so the section, the
+  estimate and the bid form now say 26 27 43.
+- Article 110 joins the NEC article list in the code basis on E-001.
+- The resume wording names the symbols-and-notes sheet; the application wording follows it.
+
+The starting-layout diagram is unchanged (the image is byte-for-byte the same in revisions 1, 4 and 5).
 
 If the brief changes, update the model in `src/`, rebuild the sheets and run `reports.py` again.
 
@@ -1367,7 +1378,7 @@ error if any check fails.
 | Costs | Unit costs are planning assumptions | RSMeans data or contractor pricing |
 | Existing conditions | The facility is fictional | A field survey: panel schedules, luminaire counts, meter data |
 | Pedestal base | Bottom below frost depth, size per manufacturer | Local frost depth and the selected charger's base drawing |
-| Section number 26 27 46 | Follows the NYS OGS MasterSpec Division 26 numbering for EV service equipment | Checked against the OGS MasterSpec listing |
+| Section number 26 27 43 | The OGS Master Specifications 2024 (MF24) number AC Level 1 and Level 2 EV service equipment 26 27 43 (file 262743.0 on the OGS MF24 site); 26 27 46 is the DC section, which the set used before revision 5 | Closed: confirmed on the OGS MF24 site |
 """
     write("audit-log.md", txt)
     return fails
@@ -1396,7 +1407,7 @@ def readme():
     for f in specs:
         title = f.read_text().splitlines()[0].replace("# SECTION ", "")
         num, name = title.split(": ", 1)
-        name = name.capitalize().replace("Led ", "LED ").replace("(level 2)", "(Level 2)")
+        name = name.capitalize().replace("Led ", "LED ").replace("(level 2)", "(Level 2)").replace("ac level 1 and level 2", "AC Level 1 and Level 2")
         spec_rows.append(f"- [{num}](docs/specifications/{f.name}) {name}")
     txt = f"""# Electrical Rehabilitation Design Package: State Vehicle Maintenance Facility (AutoCAD)
 
@@ -1408,15 +1419,15 @@ maintenance facility near Albany, NY. The design replaces end-of-life distributi
 fluorescent lighting, and adds four Level 2 EV chargers for the agency fleet. It is drawn in AutoCAD and
 designed to the 2023 NEC (adopted through the 2025 NYS Uniform Code) and the 2025 NYS Energy Code.
 
-**Deliverables:** A 7-sheet drawing set (demolition, lighting, power, details, one-line diagram, schedules), a
-calculation report, Division 26 specifications, a bid form and an engineer's estimate.
+**Deliverables:** A 7-sheet drawing set (symbols and notes, demolition, lighting, power, details, one-line diagram,
+schedules), a calculation report, Division 26 specifications, a bid form and an engineer's estimate.
 
 **One-line version:** AutoCAD electrical design package (plans, one-line diagram, panel schedules,
 specifications, estimate) for a state maintenance facility rehabilitation, to the 2023 NEC and NYS codes.
 
 Repository: https://{REPO_URL}
 
-This set matches the project brief as of 2026-12-09 19:14 UTC (revision 4 of the brief's main tab).
+This set matches the project brief as of 2026-12-09 19:34 UTC (revision 5 of the brief's main tab).
 
 ## The drawings
 

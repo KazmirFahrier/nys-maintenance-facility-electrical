@@ -7,11 +7,22 @@ writes it from the design model and the AutoCAD build logs, so it is regenerated
 
 ## 1. Brief version
 
-The set matches the Google Doc "AutoCAD Project Description: NYS Engineer Trainee (Electrical)", main tab, revision 4, last modified 2026-12-09 19:14 UTC. The brief is a living document, and it was last re-checked
-2026-12-09 at 19:26 UTC. The set was first built to revision 1 (18:16 UTC). Revision 4 kept the main tab's text and its
-starting-layout diagram unchanged (the diagram image is byte-for-byte the same) and added a "Job-level brief"
-tab. That tab expands the project into a 19-sheet design with standby and emergency power, milestone
-submissions and construction-phase work. It is a separate, larger assignment and is not part of this set.
+The set matches the Google Doc "AutoCAD Project Description: NYS Engineer Trainee (Electrical)", main tab, revision 5, last modified 2026-12-09 19:34 UTC. The brief is a living document, and it was last re-checked
+2026-12-09 at 19:48 UTC. The set was first built to revision 1 (18:16 UTC). Revision 4 (19:14 UTC) kept the main
+tab's text and its starting-layout diagram unchanged and added a "Job-level brief" tab, a separate 19-sheet
+assignment with standby and emergency power, milestone submissions and construction-phase work. That version
+is in [job-level/](../job-level/) and is not part of this set.
+
+Revision 5 (19:34 UTC) changed the main tab in four places, and the set follows each one:
+
+- The deliverables line now names the symbols-and-notes sheet (E-001 was already in the set).
+- The Division 26 list is numbered as in the OGS Master Specifications 2024 (MF24), which numbers the AC Level 2
+  charger section 26 27 43. The set had used 26 27 46, which MF24 uses for DC chargers, so the section, the
+  estimate and the bid form now say 26 27 43.
+- Article 110 joins the NEC article list in the code basis on E-001.
+- The resume wording names the symbols-and-notes sheet; the application wording follows it.
+
+The starting-layout diagram is unchanged (the image is byte-for-byte the same in revisions 1, 4 and 5).
 
 If the brief changes, update the model in `src/`, rebuild the sheets and run `reports.py` again.
 
@@ -101,4 +112,4 @@ error if any check fails.
 | Costs | Unit costs are planning assumptions | RSMeans data or contractor pricing |
 | Existing conditions | The facility is fictional | A field survey: panel schedules, luminaire counts, meter data |
 | Pedestal base | Bottom below frost depth, size per manufacturer | Local frost depth and the selected charger's base drawing |
-| Section number 26 27 46 | Follows the NYS OGS MasterSpec Division 26 numbering for EV service equipment | Checked against the OGS MasterSpec listing |
+| Section number 26 27 43 | The OGS Master Specifications 2024 (MF24) number AC Level 1 and Level 2 EV service equipment 26 27 43 (file 262743.0 on the OGS MF24 site); 26 27 46 is the DC section, which the set used before revision 5 | Closed: confirmed on the OGS MF24 site |

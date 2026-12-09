@@ -10,7 +10,7 @@
 A. This section covers the grounding electrode system at the new service, grounding electrode conductors,
    the main and supply-side bonding jumpers, equipment grounding conductors, and bonding of the EV pedestals.
 
-B. Related sections: 26 05 19 Conductors; 26 24 13 Switchboards; 26 27 46 EV Service Equipment.
+B. Related sections: 26 05 19 Conductors; 26 24 13 Switchboards; 26 27 43 EV Service Equipment.
 
 ### 1.2 REFERENCES
 
