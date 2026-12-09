@@ -1,0 +1,210 @@
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc23442).
+AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
+AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
+
+Execution Path:
+C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe
+Current Directory: C:\Windows\System32
+
+Version Number: X.156.0.0 (UNICODE)
+LogFilePath has been set to the working folder.
+CoreHeartBeat
+Substituting [simplex.shx] for [OpenSans-Light.ttf].
+Substituting [simplex.shx] for [OpenSans-LightItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Regular.ttf].
+Substituting [simplex.shx] for [OpenSans-Italic.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBold.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Bold.ttf].
+Substituting [simplex.shx] for [OpenSans-BoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBold.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Bold.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Light.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-LightItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Regular.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Bold.ttf].
+Substituting [simplex.shx] for [LiberationSerif-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Italic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Regular.ttf].
+Substituting [simplex.shx] for [LiberationMono-Bold.ttf].
+Substituting [simplex.shx] for [LiberationMono-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Italic.ttf].
+
+Resolve Xref "X-FLOOR": X-FLOOR.dwg
+"X-FLOOR" loaded: C:\Users\Public\SVMF\runs\20261209-112202\dxf\X-FLOOR.dwg
+"X-FLOOR" reference file may have changed since host drawing was last saved.
+Regenerating model.
+
+**** System Variable Changed ****
+2 of the monitored system variables have changed from the preferred value. Use SYSVARMONITOR command to view changes.
+
+
+AutoCAD menu utilities loaded.
+Command:
+Command:
+
+Command:
+Command: (setvar "CMDECHO" 1)
+1
+
+Command: (command "_.-SCALELISTEDIT" "_R" "_Y" "_E")
+_.-SCALELISTEDIT Enter option [?/Add/Delete/Reset/Exit] <Add>: _R Reset scale list to defaults? [Yes/No] <No>: _Y Scale list reset to default entries.
+Enter option [?/Add/Delete/Reset/Exit] <Add>: _E
+Command: nil
+
+Command: (command "_.-STYLE" "E-ANNO" "arial.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N")
+_.-STYLE Enter name of text style or [?] <OpenSans>: E-ANNO
+New style.
+Specify font name or font filename (for SHX) <txt>: arial.ttf Specify height of text or [Annotative] <0'-0">: _A Create annotative text style [Yes/No] <Yes>: _Y Match text orientation to layout? [Yes/No] <No>: _N Specify height of text or [Annotative] <0'-0">: 0 Specify width factor <1.0000>: 0.85
+Specify obliquing angle <0.00>: 0 Display text backwards? [Yes/No] <No>: _N Display text upside-down? [Yes/No] <No>: _N
+"E-ANNO" is now the current text style.
+
+Command: nil
+
+Command: (setvar "CANNOSCALE" "1/8\" = 1'-0\"")
+"1/8\" = 1'-0\""
+
+Command: (princ (strcat "\nCANNOSCALE=" (getvar "CANNOSCALE")))
+
+CANNOSCALE=1/8" = 1'-0""\nCANNOSCALE=1/8\" = 1'-0\""
+
+Command: (setq ss (ssget "X" '((0 . "TEXT") (410 . "Model"))) i 0 nconv 0)
+0
+
+Command: (if ss (repeat (sslength ss) (setq e (ssname ss i) d (entget e) i (1+ i) lay (cdr (assoc 8 d))) (if (wcmatch lay "E-*") (progn (setq h (/ (cdr (assoc 40 d)) 96.0) rot (* 180.0 (/ (cdr (assoc 50 d)) pi)) str (cdr (assoc 1 d)) j72 (cdr (assoc 72 d)) j73 (cdr (assoc 73 d))) (setq just (cond ((and (= j72 0) (= j73 0)) nil) ((and (= j72 0) (= j73 2)) "_ML") ((and (= j72 1) (= j73 2)) "_MC") ((and (= j72 2) (= j73 2)) "_MR") ((and (= j72 0) (= j73 1)) "_BL") ((and (= j72 1) (= j73 1)) "_BC") ((and (= j72 0) (= j73 3)) "_TL") ((and (= j72 1) (= j73 3)) "_TC") (T "_MC"))) (setq ap (if just (cdr (assoc 11 d)) (cdr (assoc 10 d)))) (setvar "CLAYER" lay) (if just (command "_.-TEXT" "_S" "E-ANNO" "_J" just ap h rot str) (command "_.-TEXT" "_S" "E-ANNO" ap h rot str)) (entdel e) (setq nconv (1+ nconv))))))
+_.-TEXT
+Current text style:  "E-ANNO"  Text height:  20'-0"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  20'-0"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-2 1/2">: 0.065
+Specify rotation angle of text <0.00>: 0
+Enter text: Z6-DL
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-6 1/4"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-6 1/4"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: DAYLIGHT ZONE G-DL (SOUTH ROW, SIDELIT BY GLAZED DOORS)
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-6 3/4"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-6 3/4"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.075
+Specify rotation angle of text <0.00>: 0
+Enter text: ZONE G4
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.075
+Specify rotation angle of text <0.00>: 0
+Enter text: ZONE G3
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.075
+Specify rotation angle of text <0.00>: 0
+Enter text: ZONE G2
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.075
+Specify rotation angle of text <0.00>: 0
+Enter text: ZONE G1
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-7 3/16"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: LP-1
+Command: 7
+
+Command: (princ (strcat "\nANNOTATIVE TEXT CONVERTED: " (itoa nconv)))
+
+ANNOTATIVE TEXT CONVERTED: 7"\nANNOTATIVE TEXT CONVERTED: 7"
+
+Command: (setvar "CLAYER" "0")
+"0"
+
+Command: (setq ss (ssget "X" '((0 . "INSERT") (410 . "Model"))) i 0 cnt nil)
+nil
+
+Command: (if ss (repeat (sslength ss) (setq nm (cdr (assoc 2 (entget (ssname ss i)))) i (1+ i)) (if (assoc nm cnt) (setq cnt (subst (cons nm (1+ (cdr (assoc nm cnt)))) (assoc nm cnt) cnt)) (setq cnt (cons (cons nm 1) cnt)))))
+(("X-FLOOR" . 1) ("LUM-A" . 18) ("LUM-AE" . 6) ("LUM-B" . 12) ("LUM-D" . 11) ("LUM-C" . 5) ("EXIT" . 3) ("EMU" . 6) ("SW-LV" . 2) ("SENS-DS" . 2) ("SENS-VS" . 2) ("SENS-OS" . 8) ("SW-1P" . 2) ("EQ-CONN" . 1) ("HOMERUN" . 6) ("KEYNOTE" . 6))
+
+Command: (foreach p cnt (princ (strcat "\nCOUNT " (car p) " " (itoa (cdr p)))))
+
+COUNT X-FLOOR 1
+COUNT LUM-A 18
+COUNT LUM-AE 6
+COUNT LUM-B 12
+COUNT LUM-D 11
+COUNT LUM-C 5
+COUNT EXIT 3
+COUNT EMU 6
+COUNT SW-LV 2
+COUNT SENS-DS 2
+COUNT SENS-VS 2
+COUNT SENS-OS 8
+COUNT SW-1P 2
+COUNT EQ-CONN 1
+COUNT HOMERUN 6
+COUNT KEYNOTE 6"\nCOUNT KEYNOTE 6"
+
+Command: (setq n (getvar "DWGNAME"))
+"E-101_Lighting_Plan.dxf"
+
+Command: (setq b (substr n 1 (- (strlen n) 4)))
+"E-101_Lighting_Plan"
+
+Command: (setq lay (car (layoutlist)))
+"E-101"
+
+Command: (command "_.SAVEAS" "2018" (strcat (getvar "DWGPREFIX") "..\\dwg\\" b ".dwg"))
+_.SAVEAS
+Current file format: AutoCAD 2018 Drawing
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\runs\20261209-112202\dxf\E-101_Lighting_Plan.dwg>: C:\Users\Public\SVMF\runs\20261209-112202\dxf\..\dwg\E-101_Lighting_Plan.dwg
+Command: nil
+
+Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" "monochrome.ctb" "_Y" "_N" "_N" "_N" (strcat (getvar "DWGPREFIX") "..\\pdf\\" b ".pdf") "_N" "_Y")
+_.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
+Enter a layout name or [?] <Model>: E-101 Regenerating layout.
+Regenerating model - caching viewports.
+Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
+Enter file name <C:\Users\Public\SVMF\runs\20261209-112202\dwg\E-101_Lighting_Plan-E-101.pdf>: C:\Users\Public\SVMF\runs\20261209-112202\dwg\..\pdf\E-101_Lighting_Plan.pdf Save changes to page setup [Yes/No]? <N> _N Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+Effective plotting area:  25.00 wide by 18.60 high
+
+Plotting viewport 2.
+CoreHeartBeat
+
+Plotting viewport 1.
+Restoring cached viewports.
+
+Command: nil
+

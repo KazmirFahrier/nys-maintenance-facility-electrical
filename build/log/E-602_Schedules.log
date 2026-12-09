@@ -1,0 +1,115 @@
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc80202).
+AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
+AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
+
+Execution Path:
+C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe
+Current Directory: C:\Windows\System32
+
+Version Number: X.156.0.0 (UNICODE)
+LogFilePath has been set to the working folder.
+CoreHeartBeat
+Substituting [simplex.shx] for [OpenSans-Light.ttf].
+Substituting [simplex.shx] for [OpenSans-LightItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Regular.ttf].
+Substituting [simplex.shx] for [OpenSans-Italic.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBold.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Bold.ttf].
+Substituting [simplex.shx] for [OpenSans-BoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBold.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Bold.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Light.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-LightItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Regular.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Bold.ttf].
+Substituting [simplex.shx] for [LiberationSerif-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Italic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Regular.ttf].
+Substituting [simplex.shx] for [LiberationMono-Bold.ttf].
+Substituting [simplex.shx] for [LiberationMono-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Italic.ttf].
+Regenerating model.
+
+**** System Variable Changed ****
+2 of the monitored system variables have changed from the preferred value. Use SYSVARMONITOR command to view changes.
+
+
+AutoCAD menu utilities loaded.
+Command:
+Command:
+
+Command:
+Command: (setvar "CMDECHO" 1)
+1
+
+Command: (command "_.-SCALELISTEDIT" "_R" "_Y" "_E")
+_.-SCALELISTEDIT Enter option [?/Add/Delete/Reset/Exit] <Add>: _R Reset scale list to defaults? [Yes/No] <No>: _Y Scale list reset to default entries.
+Enter option [?/Add/Delete/Reset/Exit] <Add>: _E
+Command: nil
+
+Command: (command "_.-STYLE" "E-ANNO" "arial.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N")
+_.-STYLE Enter name of text style or [?] <OpenSans>: E-ANNO
+New style.
+Specify font name or font filename (for SHX) <txt>: arial.ttf Specify height of text or [Annotative] <0'-0">: _A Create annotative text style [Yes/No] <Yes>: _Y Match text orientation to layout? [Yes/No] <No>: _N Specify height of text or [Annotative] <0'-0">: 0 Specify width factor <1.0000>: 0.85
+Specify obliquing angle <0.00>: 0 Display text backwards? [Yes/No] <No>: _N Display text upside-down? [Yes/No] <No>: _N
+"E-ANNO" is now the current text style.
+
+Command: nil
+
+Command: (setvar "CANNOSCALE" "1/8\" = 1'-0\"")
+"1/8\" = 1'-0\""
+
+Command: (princ (strcat "\nCANNOSCALE=" (getvar "CANNOSCALE")))
+
+CANNOSCALE=1/8" = 1'-0""\nCANNOSCALE=1/8\" = 1'-0\""
+
+Command: (setq ss (ssget "X" '((0 . "TEXT") (410 . "Model"))) i 0 nconv 0)
+0
+
+Command: (if ss (repeat (sslength ss) (setq e (ssname ss i) d (entget e) i (1+ i) lay (cdr (assoc 8 d))) (if (wcmatch lay "E-*") (progn (setq h (/ (cdr (assoc 40 d)) 96.0) rot (* 180.0 (/ (cdr (assoc 50 d)) pi)) str (cdr (assoc 1 d)) j72 (cdr (assoc 72 d)) j73 (cdr (assoc 73 d))) (setq just (cond ((and (= j72 0) (= j73 0)) nil) ((and (= j72 0) (= j73 2)) "_ML") ((and (= j72 1) (= j73 2)) "_MC") ((and (= j72 2) (= j73 2)) "_MR") ((and (= j72 0) (= j73 1)) "_BL") ((and (= j72 1) (= j73 1)) "_BC") ((and (= j72 0) (= j73 3)) "_TL") ((and (= j72 1) (= j73 3)) "_TC") (T "_MC"))) (setq ap (if just (cdr (assoc 11 d)) (cdr (assoc 10 d)))) (setvar "CLAYER" lay) (if just (command "_.-TEXT" "_S" "E-ANNO" "_J" just ap h rot str) (command "_.-TEXT" "_S" "E-ANNO" ap h rot str)) (entdel e) (setq nconv (1+ nconv))))))
+nil
+
+Command: (princ (strcat "\nANNOTATIVE TEXT CONVERTED: " (itoa nconv)))
+
+ANNOTATIVE TEXT CONVERTED: 0"\nANNOTATIVE TEXT CONVERTED: 0"
+
+Command: (setvar "CLAYER" "0")
+"0"
+
+Command: (setq ss (ssget "X" '((0 . "INSERT") (410 . "Model"))) i 0 cnt nil)
+nil
+
+Command: (if ss (repeat (sslength ss) (setq nm (cdr (assoc 2 (entget (ssname ss i)))) i (1+ i)) (if (assoc nm cnt) (setq cnt (subst (cons nm (1+ (cdr (assoc nm cnt)))) (assoc nm cnt) cnt)) (setq cnt (cons (cons nm 1) cnt)))))
+nil
+
+Command: (foreach p cnt (princ (strcat "\nCOUNT " (car p) " " (itoa (cdr p)))))
+nil
+
+Command: (setq n (getvar "DWGNAME"))
+"E-602_Schedules.dxf"
+
+Command: (setq b (substr n 1 (- (strlen n) 4)))
+"E-602_Schedules"
+
+Command: (setq lay (car (layoutlist)))
+"E-602"
+
+Command: (command "_.SAVEAS" "2018" (strcat (getvar "DWGPREFIX") "..\\dwg\\" b ".dwg"))
+_.SAVEAS
+Current file format: AutoCAD 2018 Drawing
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\runs\20261209-112202\dxf\E-602_Schedules.dwg>: C:\Users\Public\SVMF\runs\20261209-112202\dxf\..\dwg\E-602_Schedules.dwg
+Command: nil
+
+Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" "monochrome.ctb" "_Y" "_N" "_N" "_N" (strcat (getvar "DWGPREFIX") "..\\pdf\\" b ".pdf") "_N" "_Y")
+_.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
+Enter a layout name or [?] <Model>: E-602 Regenerating layout.
+Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
+Enter file name <C:\Users\Public\SVMF\runs\20261209-112202\dwg\E-602_Schedules-E-602.pdf>: C:\Users\Public\SVMF\runs\20261209-112202\dwg\..\pdf\E-602_Schedules.pdf Save changes to page setup [Yes/No]? <N> _N Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+
+Plotting viewport 1.
+Restoring cached viewports.
+
+Command: nil
+

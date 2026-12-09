@@ -1,0 +1,5 @@
+_.AUDIT _N
+(setq ss (ssget "X" '((0 . "TEXT,MTEXT"))) i 0 na 0)
+(if ss (repeat (sslength ss) (setq e (ssname ss i) i (1+ i)) (if (and (= (cdr (assoc 410 (entget e))) "Model") (assoc -3 (entget e '("AcadAnnotative")))) (setq na (1+ na)))))
+(princ (strcat "\nANNOTATIVE TEXT IN MODEL: " (itoa na)))
+(command "_.-XREF" "_?" "*")

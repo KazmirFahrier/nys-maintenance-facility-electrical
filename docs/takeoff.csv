@@ -1,0 +1,32 @@
+sheet,block,layer,circuit_prefix,description,quantity,block_total_in_dxf,block_total_counted_by_autocad
+ED-101,LUM-E-HID,E-LITE-D,,"E1 400 W metal-halide high-bay, remove",21,21,21
+ED-101,LUM-E-2X4,E-LITE-D,,"E2 2x4 fluorescent troffer, remove",14,14,14
+ED-101,LUM-E-2X2,E-LITE-D,,"E3 2x2 fluorescent troffer, remove",11,11,11
+ED-101,LUM-E-STRIP,E-LITE-D,,"E4 fluorescent strip, remove",5,5,5
+ED-101,EXIT-E,E-LITE-D,,"E5 fluorescent exit sign, remove",3,3,3
+ED-101,REC-DUP,E-POWR-D,,"Garage receptacle at 18 in., remove",10,38,38
+E-101,LUM-A,E-LITE-N,,Type A LED high-bay,18,18,18
+E-101,LUM-AE,E-LITE-EMER-N,,Type AE LED high-bay with emergency driver,6,6,6
+E-101,LUM-B,E-LITE-N,,Type B LED 2x4 troffer,12,12,12
+E-101,LUM-C,E-LITE-N,,Type C LED 4 ft strip,5,5,5
+E-101,LUM-D,E-LITE-N,,Type D LED 2x2 panel,11,11,11
+E-101,EXIT,E-LITE-EMER-N,,Type X LED exit sign,3,3,3
+E-101,EMU,E-LITE-EMER-N,,Type EM emergency unit,6,6,6
+E-101,SENS-OS,E-LITE-CTRL-N,,Occupancy sensor,8,8,8
+E-101,SENS-VS,E-LITE-CTRL-N,,Vacancy sensor,2,2,2
+E-101,SENS-DS,E-LITE-CTRL-N,,Daylight sensor,2,2,2
+E-101,SW-LV,E-LITE-CTRL-N,,Low-voltage switch station,2,2,2
+E-101,SW-1P,E-LITE-CTRL-N,,Toggle switch,2,2,2
+E-101,EQ-CONN,E-LITE-CTRL-N,,Lighting control panel LCP-1,1,1,1
+E-102,REC-DUP,E-POWR-N,,"Duplex receptacle, office wing",18,18,18
+E-102,REC-GFI,E-POWR-N,PP,"GFCI receptacle, garage, 48 in. AFF",14,20,20
+E-102,REC-GFI,E-POWR-N,LP,"GFCI receptacle, office wing",6,20,20
+E-102,REC-WP,E-POWR-N,,"GFCI receptacle, weatherproof in-use cover",2,2,2
+E-102,REC-DED,E-POWR-N,,Dedicated receptacle,4,4,4
+E-102,REC-CR,E-POWR-N,,"Cord reel, 120 V",4,4,4
+E-102,REC-650,E-POWR-N,,Welding receptacle NEMA 6-50R,1,1,1
+E-102,EQ-MOTOR,E-POWR-EQPM-N,,Motor connection (reconnect existing),15,15,15
+E-102,EQ-CONN,E-POWR-EQPM-N,,"Equipment connection (RTU-1, EWH-1)",2,2,2
+E-102,DISC,E-POWR-EQPM-N,,Disconnect switch,11,11,11
+E-102,EVSE,E-POWR-N,,"EV charger pedestal, base bid",4,6,6
+E-102,EVSE,E-DIAG-FUTR,,"EV charger pedestal, add alternate 1",2,6,6
