@@ -143,6 +143,13 @@ class JLSheet(cad.Sheet):
         order = list(JM.STAGES)
         self.revs = [REVS[s] for s in order[order.index(first):order.index(stage) + 1]]
         self.clouds = []
+        self.doc.header["$TILEMODE"] = 0   # open on the sheet layout, not the Model tab
+
+    def viewport(self, x0, y0, x1, y1, center_ft, scale=cad.PLAN_SCALE):
+        """Plan viewport with its display locked, so zooming inside it can't change the sheet scale."""
+        vp = super().viewport(x0, y0, x1, y1, center_ft, scale)
+        vp.dxf.flags = vp.dxf.get("flags", 0) | 0x8000 | 0x4000   # always-on bit + VSF_LOCK_ZOOM
+        return vp
 
     def mtext(self, s, x, y, h=0.08, layer="E-ANNO-TEXT", align="ML", rot=0, bold=False):
         t = self.msp.add_text(s, dxfattribs={"layer": layer, "height": h * self.ms, "rotation": rot,

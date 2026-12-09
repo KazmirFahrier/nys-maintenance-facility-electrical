@@ -1,0 +1,4 @@
+(setvar "CMDECHO" 1)
+(command "_.AUDIT" "_N")
+(command "_.-XREF" "_?" "*")
+(princ (strcat "\nOPENED " (getvar "DWGNAME") "  LAYOUT " (getvar "CTAB") "  VERSION " (getvar "ACADVER")))

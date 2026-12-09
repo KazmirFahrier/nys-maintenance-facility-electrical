@@ -798,8 +798,25 @@ def readme_images():
             shutil.copyfile(src / name, dst / out)
 
 
+def acad_runs():
+    """AutoCAD build summaries kept by jl_collect.py in dwg/logs/<stage>/summary.json, by stage."""
+    import json
+    out = {}
+    for st in JM.STAGES:
+        p = ROOT / "dwg" / "logs" / st / "summary.json"
+        if p.exists():
+            out[st] = json.loads(p.read_text())
+    return out
+
+
+def acad_done():
+    runs = acad_runs()
+    return len(runs) == len(JM.STAGES) and all(r["ok"] for s in runs.values() for r in s["sheets"])
+
+
 def readme(sms, n_specs, co_total):
     g, ls, ems = G90, M90["load"], M90["ems"]
+    built = acad_done()
     af = M90["arcflash"]["MSB"]
     sm = sms["100"]
     text = [f"# {P['name']}: job-level design (fictional)", "",
@@ -843,8 +860,13 @@ def readme(sms, n_specs, co_total):
             table(["Folder", "Contents"], [
                 ("[milestones/](milestones/)", "The 30, 60, 90 and 100 % sets as PDFs, each with a transmittal; "
                                                "the 30 % survey report and National Grid service request"),
-                ("[dwg/](dwg/README.md)", "Drawing files (DXF, AutoCAD 2018 format) for each milestone with the "
-                                          "base-plan xref, the title block template and the plot style"),
+                ("[dwg/](dwg/README.md)", ("Drawing files for each milestone, DXF from the generator and DWG "
+                                           "(AutoCAD 2018) from the AutoCAD build, with the base-plan xref, the "
+                                           "title block template, the plot style and the build log") if built else
+                                          ("Drawing files (DXF, AutoCAD 2018 format) for each milestone with the "
+                                           "base-plan xref, the title block template and the plot style")),
+                ("[acad/](acad/)", "AutoCAD Core Console scripts that build the DXFs into DWG sheets and plot "
+                                   "the PDF sets"),
                 ("[calcs/](calcs/)", "Study packages for each milestone, time-current curves and the energy memo"),
                 ("[specs/](specs/)", "The 60 % outline and the 34 Contract E sections, numbered as in OGS MF24"),
                 ("[bid/](bid/)", "Bid form, alternates, unit prices and the estimate at each milestone"),
@@ -867,11 +889,17 @@ def readme(sms, n_specs, co_total):
             "## Tools", "",
             "- **Python** with ezdxf 1.4.5 writes every sheet as DXF from one design model (src/jl_model.py), so "
             "the drawings, studies, estimate and specifications use the same numbers. Matplotlib draws the "
-            "previews and the time-current curves; a small PDF writer (src/pdfout.py) keeps the text as real "
-            "text, so each set is about 0.4 MB and searchable.",
-            "- **AutoCAD Electrical** opens the DXFs for the final DWG and plot (layers, title block, "
-            "monochrome.ctb plot style). The AutoCAD build of the milestone sets is pending; the PDFs here are "
-            "rendered from the DXFs.",
+            "previews and the time-current curves"
+            + ("." if built else "; a small PDF writer (src/pdfout.py) renders the sets from the DXFs with the "
+               "text kept as text, about 0.4 MB a set."),
+            ("- **AutoCAD Electrical 2027** builds the published sheets: its Core Console audits each DXF, "
+             "re-attaches the X-BASE xref, sets the annotation scale, saves the drawing as a 2018 DWG and plots it "
+             "with the NYS-E-Monochrome.ctb plot style ([acad/](acad/)). The milestone PDFs are those plots, "
+             "joined in sheet order; [dwg/autocad-build-log.md](dwg/autocad-build-log.md) lists the checks for "
+             "every sheet.") if built else
+            ("- **AutoCAD Electrical 2027** builds the published sheets with the scripts in [acad/](acad/): audit, "
+             "xref, annotation scale, 2018 DWG and a plot with the NYS-E-Monochrome.ctb plot style. That build has "
+             "not run yet, so the PDFs here are rendered from the DXFs."),
             "- **Checks not run.** The brief names Eaton's FC2 app (short circuit), manufacturers' coordination and "
             "generator sizing software, DIALux evo (lighting) and RSMeans (costs). None was available here. Each "
             "study package says which check is open and how to run it; the estimates use assumed unit costs with "
@@ -903,39 +931,56 @@ def readme(sms, n_specs, co_total):
 
 
 def dwg_readme():
+    built = acad_done()
+    rows = [
+        ("[30/](30/), [60/](60/), [90/](90/), [100/](100/)",
+         ("One DXF and one DWG per sheet at each milestone, named by sheet number: the DXF from the generator "
+          "(AutoCAD 2018 DXF, model space in inches at full size) and the DWG (AutoCAD 2018) that AutoCAD built "
+          "from it") if built else
+         "One DXF per sheet at each milestone (AutoCAD 2018 DXF, model space in inches at full size), named by "
+         "sheet number"),
+        ("X-BASE in each folder", "The base floor and site plan for that milestone. The plan sheets attach "
+                                  "X-BASE.dwg as an xref at 0,0 by relative path, so it resolves wherever the "
+                                  "folder is copied, and a change to the base shows on every plan"
+                                  + ("" if built else ". The AutoCAD build saves X-BASE.dxf as X-BASE.dwg first")),
+        ("[TB-ARCH-D_24x36.dxf](TB-ARCH-D_24x36.dxf)", "The title block drawn on every sheet: ARCH D (36 x 24 in.) "
+                                                     "in paper space at 1:1, with the sheet fields blank"),
+        ("[NYS-E-Monochrome.ctb](NYS-E-Monochrome.ctb)", "Color-dependent plot style: every color plots black at "
+                                                       "the object's lineweight, and existing work (color 8) is "
+                                                       "screened to 50%"),
+    ]
+    if built:
+        rows.append(("[autocad-build-log.md](autocad-build-log.md)", "What the AutoCAD build checked for every "
+                                                                   "sheet, read from the console logs in "
+                                                                   "[logs/](logs/)"))
+    steps = ("[acad/build_jl.ps1](../acad/build_jl.ps1) runs them through the AutoCAD Core Console of AutoCAD "
+             "Electrical 2027. X-BASE is saved as DWG first. Each sheet is audited and fixed, its model-space "
+             "annotation scale is set to the plan scale, and it is plotted with NYS-E-Monochrome.ctb (the page setup "
+             "is saved in the drawing) and saved as a 2018 DWG. Each DWG is then opened again read-only, audited "
+             "and its xrefs listed. [src/jl_collect.py](../src/jl_collect.py) checks the logs, copies the DWGs "
+             "here and joins the sheet PDFs into the milestone sets.")
     write("dwg/README.md", "\n".join([
         "# Drawing files", "",
         NOTICE, "",
-        table(["File", "What it is"], [
-            ("[30/](30/), [60/](60/), [90/](90/), [100/](100/)",
-             "One DXF per sheet at each milestone (AutoCAD 2018 DXF, model space in inches at full size), named by "
-             "sheet number"),
-            ("X-BASE.dxf in each folder", "The base floor and site plan for that milestone. The plan sheets attach "
-                                         "it as an xref at 0,0 with the path X-BASE.dwg, so the AutoCAD build saves "
-                                         "it as DWG first; a change to the base then shows on every plan"),
-            ("[TB-ARCH-D_24x36.dxf](TB-ARCH-D_24x36.dxf)", "The title block drawn on every sheet: ARCH D (36 x 24 in.) "
-                                                         "in paper space at 1:1, with the sheet fields blank"),
-            ("[NYS-E-Monochrome.ctb](NYS-E-Monochrome.ctb)", "Color-dependent plot style: every color plots black at "
-                                                           "the object's lineweight, and existing work (color 8) is "
-                                                           "screened to 50%"),
-        ]),
+        table(["File", "What it is"], rows),
         "",
         "## Conventions", "",
         "- Layers follow the U.S. National CAD Standard format, discipline-major-minor-status: E-LITE-N, E-POWR-E, "
         "E-POWR-D and so on. Status N is new work (color 5), E is existing to remain (color 8, plotted screened) "
         "and D is demolition (color 1, dashed). Title block and sheet text are on G-ANNO layers; revision clouds "
         "and their tags on E-ANNO-REVS.",
-        "- Plans are scaled through paper-space viewports: 1/8 in. = 1 ft-0 in. for floor plans, 1/4 in. = 1 ft-0 in. "
-        "for the enlarged plans, 1 in. = 20 ft for the site plan.",
+        "- Plans are scaled through paper-space viewports, locked at their scale: 1/8 in. = 1 ft-0 in. for floor "
+        "plans, 1/4 in. = 1 ft-0 in. for the enlarged plans, 1 in. = 20 ft for the site plan. Each drawing opens "
+        "on its sheet layout.",
         "- Page setup: ARCH D, 36 x 24 in., landscape, paper space at 1:1, plot style NYS-E-Monochrome.ctb, "
         "lineweights on.",
         "",
         "## AutoCAD build", "",
-        "The DXFs are written by the Python in [src/](../src/) from one design model. The next step opens each one in "
-        "AutoCAD Electrical, re-attaches X-BASE as an xref, audits it, applies the page setup and plot style, saves "
-        "it as DWG and plots the PDF set, the way the seven-sheet set's DWGs in [../../dwg](../../dwg) were built "
-        "with the scripts in [../../acad](../../acad). Until then, the PDFs in [milestones/](../milestones/) are "
-        "rendered from these DXFs.", ""]))
+        "The DXFs are written by the Python in [src/](../src/) from one design model, and " + steps
+        + (" The results are in [autocad-build-log.md](autocad-build-log.md)." if built else
+           " That build has not run yet, so the PDFs in [milestones/](../milestones/) are rendered from these "
+           "DXFs."),
+        ""]))
 
 
 def resume_entry(sms, n_specs):
@@ -964,8 +1009,9 @@ def resume_entry(sms, n_specs):
             "the generator separately derived, with its own bond and grounding electrode, at about $6,000 more and "
             "with neutral contacts to maintain; at 208 V there was no ground-fault protection reason to need them.",
             "",
-            "Replace [Month Year] with the month you publish, and keep the AutoCAD claim only after the DXFs are "
-            "built into DWG sheets in AutoCAD.", ""]
+            "Replace [Month Year] with the month you publish"
+            + ("." if acad_done() else ", and keep the AutoCAD claim only after the DXFs are built into DWG sheets "
+               "in AutoCAD."), ""]
     write("resume-entry.md", "\n".join(text))
 
 

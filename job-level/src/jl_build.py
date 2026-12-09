@@ -4,7 +4,9 @@ usage: python jl_build.py [30 60 90 100] [--pdf] [--png] [--only E-601,E-602]
 
 For each stage:
   job-level/dwg/<stage>/X-BASE.dxf and one DXF per sheet (plans attach X-BASE as an xref), for the AutoCAD build;
-  --pdf  job-level/milestones/<stage>/<stage>pct_Electrical_Set.pdf, a vector PDF of the set (xref embedded);
+  --pdf  a vector PDF of the set rendered from the DXFs (xref embedded): job-level/milestones/<stage>/
+         <stage>pct_Electrical_Set.pdf until the AutoCAD build has put DWGs in dwg/<stage>/ (the published set is
+         then AutoCAD's, joined by jl_collect.py), job-level/build/pdf/ after that;
   --png  job-level/milestones/<stage>/previews/*.png at 60 dpi.
 """
 import sys
@@ -130,12 +132,16 @@ if __name__ == "__main__":
         dwg = ROOT / "dwg" / st
         made = build(st, False, dwg, only)
         print(f"{st}%: {len(made)} sheets -> {dwg}")
+        if any(dwg.glob("*.dwg")):
+            print(f"  the DWGs in dwg/{st}/ are from the last AutoCAD build: rebuild them if the drawings changed")
         if "--pdf" in args or "--png" in args:
             tmp = ROOT / "build" / "_embed" / st
             made_e = build(st, True, tmp, only)
             ms = ROOT / "milestones" / st
             ms.mkdir(parents=True, exist_ok=True)
-            render(st, made_e, tmp, pdf=(ms / f"{st}pct_Electrical_Set.pdf") if "--pdf" in args else None,
+            pdf_dir = ROOT / "build" / "pdf" if any(dwg.glob("*.dwg")) else ms
+            pdf_dir.mkdir(parents=True, exist_ok=True)
+            render(st, made_e, tmp, pdf=(pdf_dir / f"{st}pct_Electrical_Set.pdf") if "--pdf" in args else None,
                    png=(ms / "previews") if "--png" in args else None)
     if cad.WARN:
         print("\n".join(sorted(set(cad.WARN))))

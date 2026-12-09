@@ -1,0 +1,233 @@
+"""Bring an AutoCAD build of the job-level sets into the repository.
+
+usage: python jl_collect.py <run folder> [30 60 90 100] [--check]
+
+<run folder> is a copy of job-level\\runs\\<time>\\ from Windows, written by ../acad/build_jl.ps1, with
+<stage>/{dwg,pdf,log} in it and, if it was copied too, the build.log of that run. For each stage found
+(or each stage named) the build is checked first:
+  - every sheet has a DWG and a one-page 36 x 24 in. PDF, and no drawing timed out;
+  - AUDIT on the reopened DWG found no errors, and it opens on its sheet layout;
+  - each plan sheet loaded X-BASE from its own folder, both when built and when reopened;
+  - every sheet was plotted with NYS-E-Monochrome.ctb.
+Unless --check is given, and only if every check passed, it then
+  - copies the DWGs (the sheets and X-BASE) into dwg/<stage>/, next to the DXFs;
+  - joins the sheet PDFs in sheet-index order into milestones/<stage>/<stage>pct_Electrical_Set.pdf (pdfunite);
+  - keeps the logs in dwg/logs/<stage>/ with a summary.json, and rewrites dwg/autocad-build-log.md from them.
+Exits 1 when a check fails.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import jl_cad  # noqa: F401  (puts ../../src on the path first)
+import jl_diagrams
+import jl_model as JM
+
+ROOT = Path(__file__).resolve().parents[1]
+STYLE = "NYS-E-Monochrome.ctb"
+
+
+def tool(name):
+    found = shutil.which(name) or (f"/opt/homebrew/bin/{name}" if Path(f"/opt/homebrew/bin/{name}").exists() else None)
+    if not found:
+        raise SystemExit(f"{name} not found (poppler)")
+    return found
+
+
+def text(path):
+    """accoreconsole writes UTF-16 through a byte stream: drop the NULs and CRs."""
+    if not path.exists():
+        return ""
+    return path.read_bytes().replace(b"\x00", b"").replace(b"\r", b"").decode("latin-1")
+
+
+def pdf_info(path):
+    out = subprocess.run([tool("pdfinfo"), str(path)], capture_output=True, text=True).stdout
+    pages = re.search(r"^Pages:\s+(\d+)", out, re.M)
+    size = re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts", out, re.M)
+    return (int(pages.group(1)) if pages else 0,
+            (round(float(size.group(1)) / 72, 2), round(float(size.group(2)) / 72, 2)) if size else (0, 0))
+
+
+def sheets(stage):
+    """(sheet number, file stem, has the X-BASE xref) in sheet-index order, from the DXFs in dwg/<stage>/."""
+    folder = ROOT / "dwg" / stage
+    stems = [p.stem for p in folder.glob("*.dxf") if p.stem != "X-BASE"]
+    out = []
+    for num, _title in jl_diagrams.sheets_in(stage):
+        match = [s for s in stems if s.startswith(num + "_")]
+        if len(match) != 1:
+            raise SystemExit(f"{stage}%: expected one DXF for {num}, found {match}")
+        xref = b"X-BASE.dwg" in (folder / f"{match[0]}.dxf").read_bytes()
+        out.append((num, match[0], xref))
+    return out
+
+
+def scale_text(m):
+    """'1:96, 1/8" = 1'-0"' for a plan sheet, 'paper space only' for a sheet without a model viewport."""
+    if not m:
+        return "not reported"
+    r = float(m.group(1))
+    return "paper space only" if abs(r - 1) < 1e-6 else f"1:{r:g}, {m.group(2).strip()}"
+
+
+def check(run, stage, build_log):
+    """Check one stage of a run. Returns (summary dict, list of failures)."""
+    sd = run / stage
+    fails, rows = [], []
+    if not sd.is_dir():
+        return None, [f"{stage}%: {sd} not found"]
+    xb = text(sd / "log" / "X-BASE.log")
+    if not (sd / "dwg" / "X-BASE.dwg").exists():
+        fails.append(f"{stage}% X-BASE: no DWG")
+    if not re.search(r"^Total errors found \d+ fixed \d+", xb, re.M):
+        fails.append(f"{stage}% X-BASE: no AUDIT result in the log")
+    xa = re.search(r"^Total errors found (\d+)", text(sd / "log" / "X-BASE.audit.log"), re.M)
+    if not xa or xa.group(1) != "0":
+        fails.append(f"{stage}% X-BASE: AUDIT on the reopened DWG: " + (f"{xa.group(1)} errors" if xa else "no result"))
+    timeouts, cur = set(), None
+    for line in build_log.splitlines():
+        m = re.match(r"=== (\d+)% ", line)
+        if m:
+            cur = m.group(1)
+        m = re.search(r"TIMEOUT after \d+ s, stopped: (\S+)", line)
+        if m:
+            timeouts.add((cur, Path(m.group(1)).stem))
+    version = None
+    for num, stem, xref in sheets(stage):
+        t = text(sd / "log" / f"{stem}.log")
+        a = text(sd / "log" / f"{stem}.audit.log")
+        dwg, pdf = sd / "dwg" / f"{stem}.dwg", sd / "pdf" / f"{stem}.pdf"
+        bad = []
+        if (stage, stem) in timeouts:
+            bad.append("timed out")
+        if not dwg.exists():
+            bad.append("no DWG")
+        pages, size = pdf_info(pdf) if pdf.exists() else (0, (0, 0))
+        if pages != 1 or size != (36.0, 24.0):
+            bad.append(f"PDF {pages} page(s) {size[0]} x {size[1]} in.")
+        fix = re.search(r"^Total errors found (\d+) fixed (\d+)", t, re.M)
+        aud = re.search(r"^Total errors found (\d+) fixed (\d+)", a, re.M)
+        if not aud or aud.group(1) != "0":
+            bad.append("AUDIT on the reopened DWG: " + (f"{aud.group(1)} errors" if aud else "no result"))
+        style = re.search(r"^PLOT STYLE (\S+)", t, re.M)
+        if not style or style.group(1) != STYLE:
+            bad.append("plot style " + (style.group(1) if style else "not reported"))
+        scale = re.search(r"^SHEET \S+  VIEWPORT SCALE 1:([\d.]+)  ANNOTATION SCALE (.*)$", t, re.M)
+        opened = re.search(r"^OPENED (\S+)  LAYOUT (\S+)  VERSION (.*)$", a, re.M)
+        if not opened or opened.group(2) != num:
+            bad.append("opens on layout " + (opened.group(2) if opened else "unknown"))
+        if opened:
+            exe = re.search(r"\\(AutoCAD [^\\]+)\\accoreconsole\.exe", a)
+            version = (exe.group(1) if exe else "AutoCAD") + f" Core Console, ACADVER {opened.group(3).strip()}"
+        if xref:
+            built = re.search(r'^"X-BASE" loaded: (.*)$', t, re.M)
+            reopened = re.search(r'^"X-BASE" loaded: (.*)$', a, re.M)
+            if not built or not built.group(1).lower().endswith("\\dxf\\x-base.dwg"):
+                bad.append("X-BASE not loaded when built")
+            if not reopened or not reopened.group(1).lower().endswith("\\dwg\\x-base.dwg"):
+                bad.append("X-BASE not loaded when reopened")
+        fails += [f"{stage}% {num}: {b}" for b in bad]
+        rows.append({
+            "sheet": num, "file": stem,
+            "dwg_kb": round(dwg.stat().st_size / 1024) if dwg.exists() else 0,
+            "pdf": f"{pages} p., {size[0]:g} x {size[1]:g} in.",
+            "audit_built": f"{fix.group(1)} found, {fix.group(2)} fixed" if fix else "no result",
+            "audit_reopened": f"{aud.group(1)} errors" if aud else "no result",
+            "xref": "-" if not xref else ("NOT loaded" if any("X-BASE" in b for b in bad) else "loaded"),
+            "scale": scale_text(scale),
+            "style": style.group(1) if style else "?",
+            "ok": not bad,
+        })
+    stamp = run.name
+    return {"stage": stage, "run": stamp, "version": version, "sheets": rows}, fails
+
+
+def collect(run, stage, summary):
+    sd = run / stage
+    dst = ROOT / "dwg" / stage
+    for f in sorted((sd / "dwg").glob("*.dwg")):
+        shutil.copyfile(f, dst / f.name)
+    order = [sd / "pdf" / f"{r['file']}.pdf" for r in summary["sheets"]]
+    ms = ROOT / "milestones" / stage
+    ms.mkdir(parents=True, exist_ok=True)
+    out = ms / f"{stage}pct_Electrical_Set.pdf"
+    subprocess.run([tool("pdfunite"), *map(str, order), str(out)], check=True)
+    pages, _ = pdf_info(out)
+    logs = ROOT / "dwg" / "logs" / stage
+    if logs.exists():
+        shutil.rmtree(logs)
+    logs.mkdir(parents=True)
+    for f in sorted((sd / "log").glob("*.log")):
+        (logs / f.name).write_text(text(f), encoding="utf-8")
+    summary["set_pdf"] = {"file": out.name, "pages": pages, "mb": round(out.stat().st_size / 1e6, 2)}
+    (logs / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    print(f"  {stage}%: {len(summary['sheets'])} DWGs and X-BASE -> dwg/{stage}/, {out.name} ({pages} pages, "
+          f"{summary['set_pdf']['mb']} MB)")
+
+
+def build_log_md():
+    """dwg/autocad-build-log.md from every dwg/logs/<stage>/summary.json."""
+    sums = []
+    for st in JM.STAGES:
+        p = ROOT / "dwg" / "logs" / st / "summary.json"
+        if p.exists():
+            sums.append(json.loads(p.read_text()))
+    if not sums:
+        return
+    lines = ["# AutoCAD build log", "",
+             "> Self-directed portfolio project. The facility, the owner, the utility's responses and all data are "
+             "fictional. Not for construction; not reviewed by a licensed engineer or an authority having jurisdiction.",
+             "",
+             "Each DXF in this folder was opened in the AutoCAD Core Console (accoreconsole.exe, installed with "
+             "AutoCAD Electrical 2027) by "
+             "[build_jl.ps1](../acad/build_jl.ps1), audited and fixed, given its annotation scale, plotted with "
+             f"{STYLE} and saved as an AutoCAD 2018 DWG; each DWG was then opened again read-only and audited, "
+             "and its xrefs listed. The table is read from the console logs in [logs/](logs/).", ""]
+    for s in sums:
+        n_ok = sum(r["ok"] for r in s["sheets"])
+        lines += [f"## {s['stage']}% set", "",
+                  f"Run {s['run']}, {s['version'] or 'AutoCAD version not reported'}. {n_ok} of {len(s['sheets'])} "
+                  f"sheets passed every check. Set PDF: [{s['set_pdf']['file']}](../milestones/{s['stage']}/"
+                  f"{s['set_pdf']['file']}), {s['set_pdf']['pages']} pages, {s['set_pdf']['mb']} MB.", "",
+                  "| Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Plot style |",
+                  "| --- | ---: | --- | --- | --- | --- | --- | --- |"]
+        for r in s["sheets"]:
+            lines.append(f"| [{r['sheet']}]({s['stage']}/{r['file']}.dwg) | {r['dwg_kb']} KB | {r['pdf']} | "
+                         f"{r['audit_built']} | {r['audit_reopened']} | {r['xref']} | {r['scale']} | {r['style']} |")
+        lines.append("")
+    (ROOT / "dwg" / "autocad-build-log.md").write_text("\n".join(lines), encoding="utf-8")
+    print("wrote dwg/autocad-build-log.md")
+
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    if not args:
+        raise SystemExit(__doc__)
+    run = Path(args[0]).resolve()
+    stages = [a for a in args[1:] if a in JM.STAGES] or [s for s in JM.STAGES if (run / s).is_dir()]
+    build_log = text(run / "build.log")
+    results, fails = [], []
+    for st in stages:
+        summary, f = check(run, st, build_log)
+        fails += f
+        if summary:
+            results.append(summary)
+            ok = sum(r["ok"] for r in summary["sheets"])
+            print(f"{st}%: {ok} of {len(summary['sheets'])} sheets pass")
+    for f in fails:
+        print("FAIL", f)
+    if fails:
+        return 1
+    if "--check" not in argv:
+        for summary in results:
+            collect(run, summary["stage"], summary)
+        build_log_md()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
