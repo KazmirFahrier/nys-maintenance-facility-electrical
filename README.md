@@ -22,7 +22,7 @@ the estimate. Everything is in **[job-level/](job-level/README.md)**.
 | Estimate (100%) | $969,424 base bid against the $1,500,000 budget |
 | Review and construction | 12-comment mock review closed; 4 submittal reviews, 3 RFIs, change order CO-01 ($2,591), cutover procedure, closeout |
 
-![E-601 one-line diagram, 100% set](job-level/milestones/100/previews/E-601_One-Line.png)
+![E-601 one-line diagram, 100% bid set](job-level/docs/images/E-601_One-Line_100pct.png)
 
 ## Original rehabilitation study (7 sheets)
 

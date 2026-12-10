@@ -1392,7 +1392,9 @@ def front():
     jl = (ROOT / "job-level" / "README.md").read_text()
     res = dict(re.findall(r"^\| ([^|]+?) \| ([^|]+?) \|$", jl, re.M))
     pdf = "job-level/milestones/100/100pct_Electrical_Set.pdf"
-    n = len(list((ROOT / "job-level" / "milestones" / "100" / "previews").glob("*.png")))
+    import subprocess
+    info = subprocess.run(["pdfinfo", str(ROOT / pdf)], capture_output=True, text=True).stdout
+    n = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
     rows = [(k, res[k]) for k in ("Service", "Generator", "Emergency system", "Fleet charging", "Arc flash",
                                   "Estimate (100%)", "Review and construction") if k in res]
     return f"""# Electrical Design Portfolio: State Vehicle Maintenance Facility (AutoCAD)
@@ -1411,7 +1413,7 @@ the estimate. Everything is in **[job-level/](job-level/README.md)**.
 
 {table(["Item", "Result"], rows, ["l", "l"])}
 
-![E-601 one-line diagram, 100% set](job-level/milestones/100/previews/E-601_One-Line.png)
+![E-601 one-line diagram, 100% bid set](job-level/docs/images/E-601_One-Line_100pct.png)
 
 ## Original rehabilitation study (7 sheets)
 
