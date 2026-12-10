@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.721099537
+2461384.782939815
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.721099537
+2461384.782939815
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-433
+437
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{4BED6F42-7F97-4F0B-8CDD-17AB6EE8B111}
+{C382CE48-CE09-42D5-93AB-248C50C2ECD2}
   9
 $VERSIONGUID
   2
-{4F228915-F9FD-49CE-93A8-E41BD35364CD}
+{823A52EB-2DF1-4A74-A53E-EC8DAC89A954}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -4393,7 +4393,7 @@ ACAD
   0
 APPID
   5
-430
+434
 330
 3
 100
@@ -4407,7 +4407,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-431
+435
 330
 3
 100
@@ -29087,7 +29087,7 @@ AcDbText
  40
 0.09
   1
-EMS
+ELEC
   7
 E-TXT-B
  41
@@ -29125,7 +29125,7 @@ AcDbText
  40
 0.09
   1
-EV energy management system
+Electrical (room name)
   7
 E-TXT
  41
@@ -29163,7 +29163,7 @@ AcDbText
  40
 0.09
   1
-EP
+EMS
   7
 E-TXT-B
  41
@@ -29201,7 +29201,7 @@ AcDbText
  40
 0.09
   1
-Emergency panel (Art. 700)
+EV energy management system
   7
 E-TXT
  41
@@ -29239,7 +29239,7 @@ AcDbText
  40
 0.09
   1
-ERMS
+EP
   7
 E-TXT-B
  41
@@ -29277,7 +29277,7 @@ AcDbText
  40
 0.09
   1
-Energy-reducing maintenance switching
+Emergency panel (Art. 700)
   7
 E-TXT
  41
@@ -29315,7 +29315,7 @@ AcDbText
  40
 0.09
   1
-ESS
+ERMS
   7
 E-TXT-B
  41
@@ -29353,7 +29353,7 @@ AcDbText
  40
 0.09
   1
-Emergency fuel shutoff station
+Energy-reducing maintenance switching
   7
 E-TXT
  41
@@ -29391,7 +29391,7 @@ AcDbText
  40
 0.09
   1
-EVSE
+ESS
   7
 E-TXT-B
  41
@@ -29429,7 +29429,7 @@ AcDbText
  40
 0.09
   1
-EV supply equipment
+Emergency fuel shutoff station
   7
 E-TXT
  41
@@ -29467,7 +29467,7 @@ AcDbText
  40
 0.09
   1
-FACP
+EVSE
   7
 E-TXT-B
  41
@@ -29505,7 +29505,7 @@ AcDbText
  40
 0.09
   1
-Fire alarm control panel
+EV supply equipment
   7
 E-TXT
  41
@@ -29543,7 +29543,7 @@ AcDbText
  40
 0.09
   1
-FIP
+FACP
   7
 E-TXT-B
  41
@@ -29581,7 +29581,7 @@ AcDbText
  40
 0.09
   1
-Fuel island panel
+Fire alarm control panel
   7
 E-TXT
  41
@@ -29619,7 +29619,7 @@ AcDbText
  40
 0.09
   1
-GEC
+FIP
   7
 E-TXT-B
  41
@@ -29657,7 +29657,7 @@ AcDbText
  40
 0.09
   1
-Grounding electrode conductor
+Fuel island panel
   7
 E-TXT
  41
@@ -29695,7 +29695,7 @@ AcDbText
  40
 0.09
   1
-HH
+GEC
   7
 E-TXT-B
  41
@@ -29733,7 +29733,7 @@ AcDbText
  40
 0.09
   1
-Handhole
+Grounding electrode conductor
   7
 E-TXT
  41
@@ -29771,7 +29771,7 @@ AcDbText
  40
 0.09
   1
-IBT
+HH
   7
 E-TXT-B
  41
@@ -29809,7 +29809,7 @@ AcDbText
  40
 0.09
   1
-Intersystem bonding termination
+Handhole
   7
 E-TXT
  41
@@ -29847,7 +29847,7 @@ AcDbText
  40
 0.09
   1
-LCP
+IBT
   7
 E-TXT-B
  41
@@ -29885,7 +29885,7 @@ AcDbText
  40
 0.09
   1
-Lighting control panel
+Intersystem bonding termination
   7
 E-TXT
  41
@@ -29923,7 +29923,7 @@ AcDbText
  40
 0.09
   1
-LSI
+LCP
   7
 E-TXT-B
  41
@@ -29961,7 +29961,7 @@ AcDbText
  40
 0.09
   1
-Long, short, instantaneous
+Lighting control panel
   7
 E-TXT
  41
@@ -29999,7 +29999,7 @@ AcDbText
  40
 0.09
   1
-MBJ
+LSI
   7
 E-TXT-B
  41
@@ -30037,7 +30037,7 @@ AcDbText
  40
 0.09
   1
-Main bonding jumper
+Long, short, instantaneous
   7
 E-TXT
  41
@@ -30075,7 +30075,7 @@ AcDbText
  40
 0.09
   1
-MLO
+MBJ
   7
 E-TXT-B
  41
@@ -30113,7 +30113,7 @@ AcDbText
  40
 0.09
   1
-Main lugs only
+Main bonding jumper
   7
 E-TXT
  41
@@ -30151,7 +30151,7 @@ AcDbText
  40
 0.09
   1
-MSB
+MECH
   7
 E-TXT-B
  41
@@ -30189,7 +30189,7 @@ AcDbText
  40
 0.09
   1
-Main switchboard
+Mechanical (room name)
   7
 E-TXT
  41
@@ -30227,7 +30227,7 @@ AcDbText
  40
 0.09
   1
-NAC
+MLO
   7
 E-TXT-B
  41
@@ -30265,7 +30265,7 @@ AcDbText
  40
 0.09
   1
-Notification appliance circuit
+Main lugs only
   7
 E-TXT
  41
@@ -30303,7 +30303,7 @@ AcDbText
  40
 0.09
   1
-RC
+MSB
   7
 E-TXT-B
  41
@@ -30341,7 +30341,7 @@ AcDbText
  40
 0.09
   1
-60% review comment
+Main switchboard
   7
 E-TXT
  41
@@ -30379,7 +30379,7 @@ AcDbText
  40
 0.09
   1
-SB
+NAC
   7
 E-TXT-B
  41
@@ -30417,7 +30417,7 @@ AcDbText
  40
 0.09
   1
-Temporary spider box
+Notification appliance circuit
   7
 E-TXT
  41
@@ -30455,7 +30455,7 @@ AcDbText
  40
 0.09
   1
-SDS
+RC
   7
 E-TXT-B
  41
@@ -30493,7 +30493,7 @@ AcDbText
  40
 0.09
   1
-Separately derived system
+60% review comment
   7
 E-TXT
  41
@@ -30531,7 +30531,7 @@ AcDbText
  40
 0.09
   1
-SLC
+SB
   7
 E-TXT-B
  41
@@ -30569,7 +30569,7 @@ AcDbText
  40
 0.09
   1
-Signaling line circuit
+Temporary spider box
   7
 E-TXT
  41
@@ -30607,7 +30607,7 @@ AcDbText
  40
 0.09
   1
-SM
+SDS
   7
 E-TXT-B
  41
@@ -30645,7 +30645,7 @@ AcDbText
  40
 0.09
   1
-Submeter
+Separately derived system
   7
 E-TXT
  41
@@ -30683,7 +30683,7 @@ AcDbText
  40
 0.09
   1
-SP
+SLC
   7
 E-TXT-B
  41
@@ -30721,7 +30721,7 @@ AcDbText
  40
 0.09
   1
-Standby panel (Art. 702)
+Signaling line circuit
   7
 E-TXT
  41
@@ -30759,7 +30759,7 @@ AcDbText
  40
 0.09
   1
-SPD
+SM
   7
 E-TXT-B
  41
@@ -30797,7 +30797,7 @@ AcDbText
  40
 0.09
   1
-Surge-protective device
+Submeter
   7
 E-TXT
  41
@@ -30835,7 +30835,7 @@ AcDbText
  40
 0.09
   1
-STP
+SP
   7
 E-TXT-B
  41
@@ -30873,7 +30873,7 @@ AcDbText
  40
 0.09
   1
-Submersible turbine pump
+Standby panel (Art. 702)
   7
 E-TXT
  41
@@ -30911,7 +30911,7 @@ AcDbText
  40
 0.09
   1
-TG
+SPD
   7
 E-TXT-B
  41
@@ -30949,7 +30949,7 @@ AcDbText
  40
 0.09
   1
-Temporary generator
+Surge-protective device
   7
 E-TXT
  41
@@ -30987,7 +30987,7 @@ AcDbText
  40
 0.09
   1
-TM
+STP
   7
 E-TXT-B
  41
@@ -31025,7 +31025,7 @@ AcDbText
  40
 0.09
   1
-Thermal-magnetic
+Submersible turbine pump
   7
 E-TXT
  41
@@ -31063,7 +31063,7 @@ AcDbText
  40
 0.09
   1
-TS
+TG
   7
 E-TXT-B
  41
@@ -31101,7 +31101,7 @@ AcDbText
  40
 0.09
   1
-Temporary transfer switch
+Temporary generator
   7
 E-TXT
  41
@@ -31139,7 +31139,7 @@ AcDbText
  40
 0.09
   1
-UST
+TM
   7
 E-TXT-B
  41
@@ -31177,7 +31177,7 @@ AcDbText
  40
 0.09
   1
-Underground storage tank
+Thermal-magnetic
   7
 E-TXT
  41
@@ -31215,7 +31215,7 @@ AcDbText
  40
 0.09
   1
-VD
+TS
   7
 E-TXT-B
  41
@@ -31253,7 +31253,7 @@ AcDbText
  40
 0.09
   1
-Voltage drop
+Temporary transfer switch
   7
 E-TXT
  41
@@ -31291,7 +31291,7 @@ AcDbText
  40
 0.09
   1
-WP
+UST
   7
 E-TXT-B
  41
@@ -31329,7 +31329,7 @@ AcDbText
  40
 0.09
   1
-Weatherproof
+Underground storage tank
   7
 E-TXT
  41
@@ -31348,6 +31348,158 @@ AcDbText
 TEXT
   5
 3B0
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TEXT
+100
+AcDbText
+ 10
+9.5
+ 20
+10.8
+ 30
+0.0
+ 40
+0.09
+  1
+VD
+  7
+E-TXT-B
+ 41
+0.85
+ 11
+9.5
+ 21
+10.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+3B1
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TEXT
+100
+AcDbText
+ 10
+10.2
+ 20
+10.8
+ 30
+0.0
+ 40
+0.09
+  1
+Voltage drop
+  7
+E-TXT
+ 41
+0.85
+ 11
+10.2
+ 21
+10.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+3B2
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TEXT
+100
+AcDbText
+ 10
+9.5
+ 20
+10.559999999999999
+ 30
+0.0
+ 40
+0.09
+  1
+WP
+  7
+E-TXT-B
+ 41
+0.85
+ 11
+9.5
+ 21
+10.559999999999999
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+3B3
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TEXT
+100
+AcDbText
+ 10
+10.2
+ 20
+10.559999999999999
+ 30
+0.0
+ 40
+0.09
+  1
+Weatherproof
+  7
+E-TXT
+ 41
+0.85
+ 11
+10.2
+ 21
+10.559999999999999
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+3B4
 330
 233
 100
@@ -31385,7 +31537,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-3B1
+3B5
 330
 233
 100
@@ -31421,7 +31573,7 @@ AcDbPolyline
   0
 TEXT
   5
-3B2
+3B6
 330
 233
 100
@@ -31461,7 +31613,7 @@ AcDbText
   0
 TEXT
   5
-3B3
+3B7
 330
 233
 100
@@ -31501,7 +31653,7 @@ AcDbText
   0
 TEXT
   5
-3B4
+3B8
 330
 233
 100
@@ -31541,7 +31693,7 @@ AcDbText
   0
 TEXT
   5
-3B5
+3B9
 330
 233
 100
@@ -31581,7 +31733,7 @@ AcDbText
   0
 TEXT
   5
-3B6
+3BA
 330
 233
 100
@@ -31621,7 +31773,7 @@ AcDbText
   0
 TEXT
   5
-3B7
+3BB
 330
 233
 100
@@ -31661,7 +31813,7 @@ AcDbText
   0
 LINE
   5
-3B8
+3BC
 330
 233
 100
@@ -31689,7 +31841,7 @@ AcDbLine
   0
 TEXT
   5
-3B9
+3BD
 330
 233
 100
@@ -31727,7 +31879,7 @@ AcDbText
   0
 TEXT
   5
-3BA
+3BE
 330
 233
 100
@@ -31765,7 +31917,7 @@ AcDbText
   0
 TEXT
   5
-3BB
+3BF
 330
 233
 100
@@ -31805,7 +31957,7 @@ AcDbText
   0
 LINE
   5
-3BC
+3C0
 330
 233
 100
@@ -31833,7 +31985,7 @@ AcDbLine
   0
 TEXT
   5
-3BD
+3C1
 330
 233
 100
@@ -31871,7 +32023,7 @@ AcDbText
   0
 TEXT
   5
-3BE
+3C2
 330
 233
 100
@@ -31909,7 +32061,7 @@ AcDbText
   0
 TEXT
   5
-3BF
+3C3
 330
 233
 100
@@ -31949,7 +32101,7 @@ AcDbText
   0
 LINE
   5
-3C0
+3C4
 330
 233
 100
@@ -31977,7 +32129,7 @@ AcDbLine
   0
 TEXT
   5
-3C1
+3C5
 330
 233
 100
@@ -32015,7 +32167,7 @@ AcDbText
   0
 TEXT
   5
-3C2
+3C6
 330
 233
 100
@@ -32053,7 +32205,7 @@ AcDbText
   0
 TEXT
   5
-3C3
+3C7
 330
 233
 100
@@ -32093,7 +32245,7 @@ AcDbText
   0
 LINE
   5
-3C4
+3C8
 330
 233
 100
@@ -32121,7 +32273,7 @@ AcDbLine
   0
 TEXT
   5
-3C5
+3C9
 330
 233
 100
@@ -32159,7 +32311,7 @@ AcDbText
   0
 TEXT
   5
-3C6
+3CA
 330
 233
 100
@@ -32197,7 +32349,7 @@ AcDbText
   0
 TEXT
   5
-3C7
+3CB
 330
 233
 100
@@ -32237,7 +32389,7 @@ AcDbText
   0
 LINE
   5
-3C8
+3CC
 330
 233
 100
@@ -32265,7 +32417,7 @@ AcDbLine
   0
 TEXT
   5
-3C9
+3CD
 330
 233
 100
@@ -32303,7 +32455,7 @@ AcDbText
   0
 TEXT
   5
-3CA
+3CE
 330
 233
 100
@@ -32341,7 +32493,7 @@ AcDbText
   0
 TEXT
   5
-3CB
+3CF
 330
 233
 100
@@ -32381,7 +32533,7 @@ AcDbText
   0
 LINE
   5
-3CC
+3D0
 330
 233
 100
@@ -32409,7 +32561,7 @@ AcDbLine
   0
 TEXT
   5
-3CD
+3D1
 330
 233
 100
@@ -32447,7 +32599,7 @@ AcDbText
   0
 TEXT
   5
-3CE
+3D2
 330
 233
 100
@@ -32485,7 +32637,7 @@ AcDbText
   0
 TEXT
   5
-3CF
+3D3
 330
 233
 100
@@ -32525,7 +32677,7 @@ AcDbText
   0
 LINE
   5
-3D0
+3D4
 330
 233
 100
@@ -32553,7 +32705,7 @@ AcDbLine
   0
 TEXT
   5
-3D1
+3D5
 330
 233
 100
@@ -32591,7 +32743,7 @@ AcDbText
   0
 TEXT
   5
-3D2
+3D6
 330
 233
 100
@@ -32629,7 +32781,7 @@ AcDbText
   0
 TEXT
   5
-3D3
+3D7
 330
 233
 100
@@ -32669,7 +32821,7 @@ AcDbText
   0
 LINE
   5
-3D4
+3D8
 330
 233
 100
@@ -32697,7 +32849,7 @@ AcDbLine
   0
 TEXT
   5
-3D5
+3D9
 330
 233
 100
@@ -32735,7 +32887,7 @@ AcDbText
   0
 TEXT
   5
-3D6
+3DA
 330
 233
 100
@@ -32773,7 +32925,7 @@ AcDbText
   0
 TEXT
   5
-3D7
+3DB
 330
 233
 100
@@ -32813,7 +32965,7 @@ AcDbText
   0
 LINE
   5
-3D8
+3DC
 330
 233
 100
@@ -32841,7 +32993,7 @@ AcDbLine
   0
 TEXT
   5
-3D9
+3DD
 330
 233
 100
@@ -32879,7 +33031,7 @@ AcDbText
   0
 TEXT
   5
-3DA
+3DE
 330
 233
 100
@@ -32917,7 +33069,7 @@ AcDbText
   0
 TEXT
   5
-3DB
+3DF
 330
 233
 100
@@ -32957,7 +33109,7 @@ AcDbText
   0
 LINE
   5
-3DC
+3E0
 330
 233
 100
@@ -32985,7 +33137,7 @@ AcDbLine
   0
 TEXT
   5
-3DD
+3E1
 330
 233
 100
@@ -33023,7 +33175,7 @@ AcDbText
   0
 TEXT
   5
-3DE
+3E2
 330
 233
 100
@@ -33061,7 +33213,7 @@ AcDbText
   0
 TEXT
   5
-3DF
+3E3
 330
 233
 100
@@ -33101,7 +33253,7 @@ AcDbText
   0
 LINE
   5
-3E0
+3E4
 330
 233
 100
@@ -33129,7 +33281,7 @@ AcDbLine
   0
 TEXT
   5
-3E1
+3E5
 330
 233
 100
@@ -33167,7 +33319,7 @@ AcDbText
   0
 TEXT
   5
-3E2
+3E6
 330
 233
 100
@@ -33205,7 +33357,7 @@ AcDbText
   0
 TEXT
   5
-3E3
+3E7
 330
 233
 100
@@ -33245,7 +33397,7 @@ AcDbText
   0
 LINE
   5
-3E4
+3E8
 330
 233
 100
@@ -33273,7 +33425,7 @@ AcDbLine
   0
 TEXT
   5
-3E5
+3E9
 330
 233
 100
@@ -33311,7 +33463,7 @@ AcDbText
   0
 TEXT
   5
-3E6
+3EA
 330
 233
 100
@@ -33349,7 +33501,7 @@ AcDbText
   0
 TEXT
   5
-3E7
+3EB
 330
 233
 100
@@ -33389,7 +33541,7 @@ AcDbText
   0
 LINE
   5
-3E8
+3EC
 330
 233
 100
@@ -33417,7 +33569,7 @@ AcDbLine
   0
 TEXT
   5
-3E9
+3ED
 330
 233
 100
@@ -33455,7 +33607,7 @@ AcDbText
   0
 TEXT
   5
-3EA
+3EE
 330
 233
 100
@@ -33493,7 +33645,7 @@ AcDbText
   0
 TEXT
   5
-3EB
+3EF
 330
 233
 100
@@ -33533,7 +33685,7 @@ AcDbText
   0
 LINE
   5
-3EC
+3F0
 330
 233
 100
@@ -33561,7 +33713,7 @@ AcDbLine
   0
 TEXT
   5
-3ED
+3F1
 330
 233
 100
@@ -33599,7 +33751,7 @@ AcDbText
   0
 TEXT
   5
-3EE
+3F2
 330
 233
 100
@@ -33637,7 +33789,7 @@ AcDbText
   0
 TEXT
   5
-3EF
+3F3
 330
 233
 100
@@ -33677,7 +33829,7 @@ AcDbText
   0
 LINE
   5
-3F0
+3F4
 330
 233
 100
@@ -33705,7 +33857,7 @@ AcDbLine
   0
 TEXT
   5
-3F1
+3F5
 330
 233
 100
@@ -33743,7 +33895,7 @@ AcDbText
   0
 TEXT
   5
-3F2
+3F6
 330
 233
 100
@@ -33781,7 +33933,7 @@ AcDbText
   0
 TEXT
   5
-3F3
+3F7
 330
 233
 100
@@ -33821,7 +33973,7 @@ AcDbText
   0
 LINE
   5
-3F4
+3F8
 330
 233
 100
@@ -33849,7 +34001,7 @@ AcDbLine
   0
 TEXT
   5
-3F5
+3F9
 330
 233
 100
@@ -33887,7 +34039,7 @@ AcDbText
   0
 TEXT
   5
-3F6
+3FA
 330
 233
 100
@@ -33925,7 +34077,7 @@ AcDbText
   0
 TEXT
   5
-3F7
+3FB
 330
 233
 100
@@ -33965,7 +34117,7 @@ AcDbText
   0
 LINE
   5
-3F8
+3FC
 330
 233
 100
@@ -33993,7 +34145,7 @@ AcDbLine
   0
 TEXT
   5
-3F9
+3FD
 330
 233
 100
@@ -34031,7 +34183,7 @@ AcDbText
   0
 TEXT
   5
-3FA
+3FE
 330
 233
 100
@@ -34069,7 +34221,7 @@ AcDbText
   0
 TEXT
   5
-3FB
+3FF
 330
 233
 100
@@ -34109,7 +34261,7 @@ AcDbText
   0
 LINE
   5
-3FC
+400
 330
 233
 100
@@ -34137,7 +34289,7 @@ AcDbLine
   0
 TEXT
   5
-3FD
+401
 330
 233
 100
@@ -34175,7 +34327,7 @@ AcDbText
   0
 TEXT
   5
-3FE
+402
 330
 233
 100
@@ -34213,7 +34365,7 @@ AcDbText
   0
 TEXT
   5
-3FF
+403
 330
 233
 100
@@ -34253,7 +34405,7 @@ AcDbText
   0
 LINE
   5
-400
+404
 330
 233
 100
@@ -34281,7 +34433,7 @@ AcDbLine
   0
 TEXT
   5
-401
+405
 330
 233
 100
@@ -34319,7 +34471,7 @@ AcDbText
   0
 TEXT
   5
-402
+406
 330
 233
 100
@@ -34357,7 +34509,7 @@ AcDbText
   0
 TEXT
   5
-403
+407
 330
 233
 100
@@ -34397,119 +34549,119 @@ AcDbText
   0
 LINE
   5
-404
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-ANNO-TABL
-370
-13
-100
-AcDbLine
- 10
-15.049999999999999
- 20
-23.0
- 30
-0.0
- 11
-15.049999999999999
- 21
-18.0
- 31
-0.0
-  0
-LINE
-  5
-405
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-ANNO-TABL
-370
-13
-100
-AcDbLine
- 10
-19.45
- 20
-23.0
- 30
-0.0
- 11
-19.45
- 21
-18.0
- 31
-0.0
-  0
-LINE
-  5
-406
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-ANNO-TABL
-370
-13
-100
-AcDbLine
- 10
-19.95
- 20
-23.0
- 30
-0.0
- 11
-19.95
- 21
-18.0
- 31
-0.0
-  0
-LINE
-  5
-407
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-ANNO-TABL
-370
-13
-100
-AcDbLine
- 10
-20.45
- 20
-23.0
- 30
-0.0
- 11
-20.45
- 21
-18.0
- 31
-0.0
-  0
-LINE
-  5
 408
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TABL
+370
+13
+100
+AcDbLine
+ 10
+15.049999999999999
+ 20
+23.0
+ 30
+0.0
+ 11
+15.049999999999999
+ 21
+18.0
+ 31
+0.0
+  0
+LINE
+  5
+409
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TABL
+370
+13
+100
+AcDbLine
+ 10
+19.45
+ 20
+23.0
+ 30
+0.0
+ 11
+19.45
+ 21
+18.0
+ 31
+0.0
+  0
+LINE
+  5
+40A
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TABL
+370
+13
+100
+AcDbLine
+ 10
+19.95
+ 20
+23.0
+ 30
+0.0
+ 11
+19.95
+ 21
+18.0
+ 31
+0.0
+  0
+LINE
+  5
+40B
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TABL
+370
+13
+100
+AcDbLine
+ 10
+20.45
+ 20
+23.0
+ 30
+0.0
+ 11
+20.45
+ 21
+18.0
+ 31
+0.0
+  0
+LINE
+  5
+40C
 330
 233
 100
@@ -34537,7 +34689,7 @@ AcDbLine
   0
 TEXT
   5
-409
+40D
 330
 233
 100
@@ -34575,7 +34727,7 @@ AcDbText
   0
 TEXT
   5
-40A
+40E
 330
 233
 100
@@ -34613,7 +34765,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-40B
+40F
 330
 233
 100
@@ -34649,7 +34801,7 @@ AcDbPolyline
   0
 TEXT
   5
-40C
+410
 330
 233
 100
@@ -34689,7 +34841,7 @@ AcDbText
   0
 TEXT
   5
-40D
+411
 330
 233
 100
@@ -34729,7 +34881,7 @@ AcDbText
   0
 LINE
   5
-40E
+412
 330
 233
 100
@@ -34757,7 +34909,7 @@ AcDbLine
   0
 TEXT
   5
-40F
+413
 330
 233
 100
@@ -34795,7 +34947,7 @@ AcDbText
   0
 TEXT
   5
-410
+414
 330
 233
 100
@@ -34833,7 +34985,7 @@ AcDbText
   0
 LINE
   5
-411
+415
 330
 233
 100
@@ -34861,7 +35013,7 @@ AcDbLine
   0
 TEXT
   5
-412
+416
 330
 233
 100
@@ -34899,7 +35051,7 @@ AcDbText
   0
 TEXT
   5
-413
+417
 330
 233
 100
@@ -34937,7 +35089,7 @@ AcDbText
   0
 LINE
   5
-414
+418
 330
 233
 100
@@ -34965,7 +35117,7 @@ AcDbLine
   0
 TEXT
   5
-415
+419
 330
 233
 100
@@ -35003,7 +35155,7 @@ AcDbText
   0
 TEXT
   5
-416
+41A
 330
 233
 100
@@ -35041,7 +35193,7 @@ AcDbText
   0
 LINE
   5
-417
+41B
 330
 233
 100
@@ -35069,7 +35221,7 @@ AcDbLine
   0
 TEXT
   5
-418
+41C
 330
 233
 100
@@ -35107,7 +35259,7 @@ AcDbText
   0
 TEXT
   5
-419
+41D
 330
 233
 100
@@ -35145,7 +35297,7 @@ AcDbText
   0
 LINE
   5
-41A
+41E
 330
 233
 100
@@ -35173,7 +35325,7 @@ AcDbLine
   0
 TEXT
   5
-41B
+41F
 330
 233
 100
@@ -35211,7 +35363,7 @@ AcDbText
   0
 TEXT
   5
-41C
+420
 330
 233
 100
@@ -35249,7 +35401,7 @@ AcDbText
   0
 LINE
   5
-41D
+421
 330
 233
 100
@@ -35277,7 +35429,7 @@ AcDbLine
   0
 TEXT
   5
-41E
+422
 330
 233
 100
@@ -35315,7 +35467,7 @@ AcDbText
   0
 TEXT
   5
-41F
+423
 330
 233
 100
@@ -35353,7 +35505,7 @@ AcDbText
   0
 TEXT
   5
-420
+424
 330
 233
 100
@@ -35391,7 +35543,7 @@ AcDbText
   0
 TEXT
   5
-421
+425
 330
 233
 100
@@ -35429,7 +35581,7 @@ AcDbText
   0
 TEXT
   5
-422
+426
 330
 233
 100
@@ -35467,7 +35619,7 @@ AcDbText
   0
 TEXT
   5
-423
+427
 330
 233
 100
@@ -35505,7 +35657,7 @@ AcDbText
   0
 TEXT
   5
-424
+428
 330
 233
 100
@@ -35543,7 +35695,7 @@ AcDbText
   0
 TEXT
   5
-425
+429
 330
 233
 100
@@ -35581,7 +35733,7 @@ AcDbText
   0
 TEXT
   5
-426
+42A
 330
 233
 100
@@ -35619,7 +35771,7 @@ AcDbText
   0
 TEXT
   5
-427
+42B
 330
 233
 100
@@ -35657,7 +35809,7 @@ AcDbText
   0
 TEXT
   5
-428
+42C
 330
 233
 100
@@ -35695,7 +35847,7 @@ AcDbText
   0
 TEXT
   5
-429
+42D
 330
 233
 100
@@ -35733,7 +35885,7 @@ AcDbText
   0
 TEXT
   5
-42A
+42E
 330
 233
 100
@@ -35771,7 +35923,7 @@ AcDbText
   0
 TEXT
   5
-42B
+42F
 330
 233
 100
@@ -35809,7 +35961,7 @@ AcDbText
   0
 TEXT
   5
-42C
+430
 330
 233
 100
@@ -35847,7 +35999,7 @@ AcDbText
   0
 TEXT
   5
-42D
+431
 330
 233
 100
@@ -35885,7 +36037,7 @@ AcDbText
   0
 TEXT
   5
-42E
+432
 330
 233
 100
@@ -35923,7 +36075,7 @@ AcDbText
   0
 TEXT
   5
-42F
+433
 330
 233
 100
@@ -36925,7 +37077,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-432
+436
   0
 DICTIONARYVAR
   5
@@ -36937,7 +37089,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:23.124153+00:00
+1.4.5 @ 2026-12-09T23:47:26.612240+00:00
   0
 VISUALSTYLE
   5
@@ -43619,7 +43771,7 @@ E-001
   0
 DICTIONARYVAR
   5
-432
+436
 330
 2D
 100
@@ -43627,7 +43779,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:23.156298+00:00
+1.4.5 @ 2026-12-09T23:47:26.633871+00:00
   0
 ENDSEC
   0

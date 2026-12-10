@@ -24,7 +24,7 @@ A self-directed portfolio project: the electrical design of a fictional state ve
 | Folder | Contents |
 | --- | --- |
 | [milestones/](milestones/) | The 30, 60, 90 and 100% sets as PDFs, each with a transmittal; the 30% survey report and National Grid service request |
-| [dwg/](dwg/README.md) | Drawing files (DXF, AutoCAD 2018 format) for each milestone with the base-plan xref, the title block template and the plot style |
+| [dwg/](dwg/README.md) | Drawing files for each milestone, DXF from the generator and DWG (AutoCAD 2018) from the AutoCAD build, with the base-plan xref, the title block template, the plot style and the build log |
 | [acad/](acad/) | AutoCAD Core Console scripts that build the DXFs into DWG sheets and plot the PDF sets |
 | [calcs/](calcs/) | Study packages for each milestone, time-current curves and the energy memo |
 | [specs/](specs/) | The 60% outline and the 34 Contract E sections, numbered as in OGS MF24 |
@@ -43,8 +43,8 @@ Nineteen 24 x 36 in. sheets numbered to the U.S. National CAD Standard: E-001, E
 
 ## Tools
 
-- **Python** with ezdxf 1.4.5 writes every sheet as DXF from one design model (src/jl_model.py), so the drawings, studies, estimate and specifications use the same numbers. Matplotlib draws the previews and the time-current curves; a small PDF writer (src/pdfout.py) renders the sets from the DXFs with the text kept as text, about 0.4 MB a set.
-- **AutoCAD Electrical 2027** builds the published sheets with the scripts in [acad/](acad/): audit, xref, annotation scale, 2018 DWG and a plot with the NYS-E-Monochrome.ctb plot style. That build has not run yet, so the PDFs here are rendered from the DXFs.
+- **Python** with ezdxf 1.4.5 writes every sheet as DXF from one design model (src/jl_model.py), so the drawings, studies, estimate and specifications use the same numbers. Matplotlib draws the previews and the time-current curves.
+- **AutoCAD Electrical 2027** builds the published sheets: its Core Console audits each DXF, re-attaches the X-BASE xref, sets the annotation scale, saves the drawing as a 2018 DWG and plots it with the NYS-E-Monochrome.ctb plot style ([acad/](acad/)). The milestone PDFs are those plots, joined in sheet order; [dwg/autocad-build-log.md](dwg/autocad-build-log.md) lists the checks for every sheet.
 - **Checks not run.** The brief names Eaton's FC2 app (short circuit), manufacturers' coordination and generator sizing software, DIALux evo (lighting) and RSMeans (costs). None was available here. Each study package says which check is open and how to run it; the estimates use assumed unit costs with labor at the Albany County prevailing wage.
 
 ## Code basis

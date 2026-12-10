@@ -787,14 +787,22 @@ def transmittal(st, sm):
 # README and resume entry
 # ---------------------------------------------------------------------------------------------------------------
 def readme_images():
-    """Copy two 100 % previews next to the README (the previews themselves are not kept in the repository)."""
+    """Two 100 % sheets next to the README at 60 dpi: rendered from the published AutoCAD set once it is built,
+    otherwise copied from the 100 % previews (the previews themselves are not kept in the repository)."""
     import shutil
+    import subprocess
     src = ROOT / "milestones" / "100" / "previews"
+    pdf = ROOT / "milestones" / "100" / "100pct_Electrical_Set.pdf"
     dst = ROOT / "docs" / "images"
     dst.mkdir(parents=True, exist_ok=True)
-    for name, out in (("E-601_One-Line.png", "E-601_One-Line_100pct.png"),
-                      ("E-104_Phasing_Temporary_Power.png", "E-104_Phasing_100pct.png")):
-        if (src / name).exists():
+    order = [n for n, *_ in jl_diagrams.sheets_in("100")]
+    for num, name, out in (("E-601", "E-601_One-Line.png", "E-601_One-Line_100pct.png"),
+                           ("E-104", "E-104_Phasing_Temporary_Power.png", "E-104_Phasing_100pct.png")):
+        if acad_done() and pdf.exists():
+            page = str(order.index(num) + 1)
+            subprocess.run(["pdftoppm", "-r", "60", "-png", "-singlefile", "-f", page, "-l", page, str(pdf),
+                            str(dst / out)[:-4]], check=True)
+        elif (src / name).exists():
             shutil.copyfile(src / name, dst / out)
 
 
@@ -941,7 +949,9 @@ def dwg_readme():
          "sheet number"),
         ("X-BASE in each folder", "The base floor and site plan for that milestone. The plan sheets attach "
                                   "X-BASE.dwg as an xref at 0,0 by relative path, so it resolves wherever the "
-                                  "folder is copied, and a change to the base shows on every plan"
+                                  "folder is copied, and a change to the base shows on every plan. Room names are "
+                                  "not in the base: each plan sheet writes them at its own scale, clear of its own "
+                                  "devices (abbreviated, or the number alone, in a small room with no clear spot)"
                                   + ("" if built else ". The AutoCAD build saves X-BASE.dxf as X-BASE.dwg first")),
         ("[TB-ARCH-D_24x36.dxf](TB-ARCH-D_24x36.dxf)", "The title block drawn on every sheet: ARCH D (36 x 24 in.) "
                                                      "in paper space at 1:1, with the sheet fields blank"),

@@ -1,5 +1,6 @@
 (setvar "CMDECHO" 1)
-(setq lay (car (layoutlist)) n (getvar "DWGNAME") b (substr n 1 (- (strlen n) 4)) pre (getvar "DWGPREFIX"))
+(setq n (getvar "DWGNAME") b (substr n 1 (- (strlen n) 4)) pre (getvar "DWGPREFIX") lay (getvar "CTAB"))
+(foreach p (dictsearch (namedobjdict) "ACAD_LAYOUT") (if (and (= (car p) 3) (/= (strcase (cdr p)) "MODEL")) (setq lay (cdr p))))
 (command "_.AUDIT" "_Y")
 (command "_.-SCALELISTEDIT" "_R" "_Y" "_E")
 (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0)

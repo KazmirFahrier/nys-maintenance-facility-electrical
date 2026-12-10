@@ -21,8 +21,9 @@ def MODEL(stage):
 
 
 def base(number, title, fname, stage, embed, vp=VP_B, center=CTR_B, scale=96.0, scale_label='1/8" = 1\'-0"',
-         first="60", desc=(), plan_title=None, north=(1.3, 22.6)):
+         first="60", desc=(), plan_title=None, north=(1.3, 22.6), rooms=True):
     s = JLSheet(number, title, scale_label, fname, stage, first=first, ms=scale)
+    s.rooms, s.embed = rooms, embed
     if embed:
         blk = s.doc.blocks.new("X-BASE")
         jl_floor.draw_base(blk, stage)
@@ -94,7 +95,39 @@ def box(s, x0, y0, x1, y1, layer, closed=True):
     s.mpoly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], layer, closed)
 
 
+def flip_tags(ref):
+    """Put an inserted symbol's tags on its left, mirroring the block's right-hand attribute spots."""
+    from ezdxf.enums import TextEntityAlignment as TA
+    swap = {TA.MIDDLE_LEFT: TA.MIDDLE_RIGHT, TA.BOTTOM_LEFT: TA.BOTTOM_RIGHT, TA.TOP_LEFT: TA.TOP_RIGHT,
+            TA.LEFT: TA.RIGHT}
+    ix = ref.dxf.insert.x
+    for a in ref.attribs:
+        al, p1, p2 = a.get_placement()
+        p = p1 if al == TA.LEFT or p2 is None else p2
+        a.set_placement((2 * ix - p.x, p.y), align=swap.get(al, al))
+    return ref
+
+
+def tag_above(ref, s, below=False):
+    """Put a receptacle's circuit tag centered above (or below) the symbol."""
+    from ezdxf.enums import TextEntityAlignment as TA
+    for a in ref.attribs:
+        a.set_placement((ref.dxf.insert.x, ref.dxf.insert.y + (-0.1 if below else 0.1) * s.ms),
+                        align=TA.TOP_CENTER if below else TA.BOTTOM_CENTER)
+    return ref
+
+
+@lru_cache(maxsize=None)
+def _base_entities(stage):
+    return list(jl_floor.base_doc(stage).modelspace())
+
+
 def save(s, out):
+    if getattr(s, "rooms", False):
+        ents = list(s.doc.blocks.get("X-BASE")) if s.embed else _base_entities(s.stage)
+        moved = []
+        jl_floor.room_names(s.msp, ents, s.ms, moved)
+        s.room_moves = [m for m in moved if m[1] or m[2] or m[3]]
     s.save(out / f"{s.fname}.dxf")
     return s
 
@@ -105,7 +138,7 @@ def save(s, out):
 def es101(out, stage, embed=False):
     M = MODEL(stage)
     vp = (0.6, 11.4, 19.6, 23.55)
-    s = base("ES-101", "ELECTRICAL SITE PLAN", "ES-101_Electrical_Site_Plan", stage, embed, vp=vp,
+    s = base("ES-101", "ELECTRICAL SITE PLAN", "ES-101_Electrical_Site_Plan", stage, embed, vp=vp, rooms=False,
              center=(140.0, -8.0), scale=240.0, scale_label='1" = 20\'-0"', first="30",
              desc=["Service, generator, fuel island, fleet EV charging", "and lot lighting. Trench sections below."],
              north=(1.3, 22.6))
@@ -156,7 +189,7 @@ def es101(out, stage, embed=False):
     s.mdim((ess1[0], ess1[1]), (d1[0] - 1.25, d1[1]), 6.0, f"{ft_in(dist1)} TO D-1 (20 FT MIN, 100 FT MAX)")
     dist2 = JM.dist2(fu["ess2"], (d1[0] - 1.25, d1[1]))
     s.mtext(f"ESS-2 TO D-1: {dist2:.0f} FT", 168, 15.0, 0.065, "E-ANNO-TEXT", "ML")
-    kn(s, 6, ess1[0] - 4, ess1[1] + 6)
+    kn(s, 6, ess1[0] - 4, ess1[1] - 5)
     if stage == "90":
         s.rc_cloud(ess1[0] - 6, ess1[1] - 5, d1[0] + 3, ess1[1] + 12, 9, paper=False, label_at=(ess1[0] - 4, 38))
     # fleet EV charging
@@ -184,7 +217,7 @@ def es101(out, stage, embed=False):
     # trench section cuts
     for tag, (x, y) in {"A": (190, -40.6), "B": (190, 64.0), "C": (118, 73.0), "D": (125.5, 63.5)}.items():
         s.mline((x - 3, y - 3), (x + 3, y + 3), "E-ANNO-SYMB")
-        s.mtext(tag, x + 4, y + 4, 0.09, "E-ANNO-SYMB", "MC", bold=True)
+        s.mtext(tag, x + (-4 if tag == "C" else 4), y + 4, 0.09, "E-ANNO-SYMB", "MC", bold=True)  # C: off T-1
     label(s, "MAINTENANCE FACILITY (EXISTING): SEE E-101 AND E-102", 60, 10, 0.09, "MC", bold=True)
     label(s, "FUEL ISLAND", 245, 58.5, 0.08, "MC", bold=True)
     # trench sections (paper)
@@ -330,7 +363,11 @@ def ed101(out, stage, embed=False):
         s.insert("SW-1P", x, y, "E-POWR-D", {"ZONE": "EF"})
     for e in D.EQUIP:
         if e.kind in ("M", "HVAC", "WH") and not e.tag.startswith("EV"):
-            s.insert("EQ-MOTOR" if e.kind == "M" else "EQ-CONN", e.x, e.y, "E-POWR-E", {"TAG": e.tag, "CKT": ""})
+            x = e.x
+            near = [a for a, b in E["E1"] if abs(e.x - a) < 2.5 and abs(e.y - b) < 2.0]
+            if near:                      # drawn beside the high-bay hung above it, on the side away from it
+                x += -3.0 if near[0] >= e.x else 3.0
+            s.insert("EQ-MOTOR" if e.kind == "M" else "EQ-CONN", x, e.y, "E-POWR-E", {"TAG": e.tag, "CKT": ""})
     # fire alarm, fuel shutoff, grounding
     s.insert("FA-FACP", *EXIST_FA["facp"], "E-POWR-D", {"TAG": "FACP (E)"})
     for x, y in EXIST_FA["horns"]:
@@ -338,10 +375,10 @@ def ed101(out, stage, embed=False):
     for x, y in EXIST_FA["pulls"]:
         s.insert("FA-PS", x, y, "E-POWR-D", {"TAG": "", "CKT": ""})
     s.insert("ESS", *JM.FUEL["estop_old"], "E-POWR-D", {"TAG": "PB (E)", "CKT": ""})
-    s.insert("GROD", 124.0, 61.5, "E-GRND-N", {"TAG": "GEC (E)"})
+    s.insert("GROD", 126.6, 61.2, "E-GRND-N", {"TAG": "GEC (E)"})      # east of the service, clear of SWBD (E)
     tags = [(1, 117.5, 62.5), (2, 113.5, 38.5), (3, 27, 20), (4, 129, 9), (5, 3, 47.5), (6, 20, 57),
             (7, 13, 33), (8, 0.8, 41.5), (9, 133.5, 47.5), (10, 129, 77), (11, 129, 66), (12, 128, 3.0),
-            (13, 143.5, 2.5), (14, 6, 44.5), (15, 120.5, 63.5), (16, 133.0, 36.0)]
+            (13, 142.0, 5.8), (14, 6, 44.5), (15, 120.5, 63.5), (16, 133.0, 36.0)]
     for n, x, y in tags:
         kn(s, n, x, y)
     pcb = 6 * 2 + 5
@@ -433,7 +470,7 @@ def e101(out, stage, embed=False):
     kn(s, 3, 128.0, 62.0)
     kn(s, 4, 112.0, 66.0)
     kn(s, 5, 60, 23.5)
-    kn(s, 6, 135.0, 9.0)
+    kn(s, 6, 138.8, 17.3)
     kn(s, 7, -3.5, 56.5)
     kn(s, 8, 126.0, 44.0)
     if stage == "90":
@@ -487,7 +524,17 @@ def e102(out, stage, embed=False):
     fx = JM.fixed(stage)
     for kind, x, y, ckt, note, h in JM.jl_receptacles(stage):
         blk = REC_BLOCK.get(kind, "REC-DUP")
-        s.insert(blk, x, y, "E-POWR-N", {"CKT": ckt})
+        if (note, x, y) == ("Corridor", 135, 26.5):
+            # back to back with the crew counter GFI: drawn 2 ft along the wall, tag in the corridor
+            tag_above(s.insert(blk, x - 2.0, y, "E-POWR-N", {"CKT": ckt}), s)
+            continue
+        # the two UPS-1 inputs drawn apart along the wall so the first one's tag clears the second
+        dx = {"UPS-1 input A, NEMA L5-20R": -0.4, "UPS-1 input B, NEMA L5-20R": 1.9}.get(note, 0.0)
+        r = s.insert(blk, x + dx, y, "E-POWR-N", {"CKT": ckt})
+        if x == 139.5:                    # crew room side of the wall at 140 ft: tag stays in the room
+            flip_tags(r)
+        if (note, x, y) in (("Crew counter", 135, 25.5), ("Microwave", 137.5, 25.5)) or note.startswith("UPS-1 input B"):
+            tag_above(r, s, below=True)   # three counter receptacles 2.5 ft apart: tags on the counter
         if ckt.startswith("PP-1") and h == 18:
             label(s, '18" AFF', x + 2.0, y + 3.2, 0.075, "ML", "E-ANNO-TEXT", True)
     for e in D.EQUIP:
@@ -496,7 +543,9 @@ def e102(out, stage, embed=False):
         if e.tag.startswith("UH-"):
             continue
         ckt = next((c.label for c in M["circuits"] if e.tag in c.desc.split()[0:2] or c.desc.startswith(e.tag)), "")
-        s.insert("EQ-MOTOR" if e.kind == "M" else "EQ-CONN", e.x, e.y, "E-POWR-EQPM-N", {"TAG": e.tag, "CKT": ckt})
+        r = s.insert("EQ-MOTOR" if e.kind == "M" else "EQ-CONN", e.x, e.y, "E-POWR-EQPM-N", {"TAG": e.tag, "CKT": ckt})
+        if e.tag == "EF-2":               # the north-wall GFI sits just east of it
+            flip_tags(r)
         if e.kind == "M":
             s.insert("DISC", e.x + 2.2, e.y - 1.4, "E-POWR-EQPM-N")
     for i, (x, y) in enumerate(JM.UH_XY):
@@ -514,11 +563,11 @@ def e102(out, stage, embed=False):
         x0, y0, x1, y1 = d["xy"]
         box(s, x0, y0, x1, y1, "E-POWR-EQPM-N")
     leader(s, (125.0, 47.5), (112.0, 70.0), "MSB, ATS-E, EP-1, ATS-S, SP-1,")
-    label(s, "LP-1, PP-1, EVP-1, LCP-1: SEE E-401", 112.0, 67.3, 0.07, "ML")
+    label(s, "LP-1, PP-1, EVP-1, LCP-1: SEE E-401", 112.0 - 0.04 * s.ms / 12, 67.3, 0.07, "MR")   # under line 1
     # homeruns
     for x, y, ckt in [(30, 57.5, "PP-1-1,3"), (16.5, 1.8, "PP-1-5"), (12, 27, "PP-1-2"), (42, 27, "PP-1-8"),
                       (6.5, 52, "PP-1-14"), (108, 57.5, "PP-1-13"), (15, 5, "SP-1-9"), (45, 5, "SP-1-15"),
-                      (75, 5, "SP-1-21"), (105, 5, "SP-1-27"), (42, 57.5, "SP-1-10"), (82, 57.5, "SP-1-16")]:
+                      (75, 5, "SP-1-21"), (105, 5, "SP-1-27"), (42, 56.0, "SP-1-10"), (82, 56.0, "SP-1-16")]:
         s.insert("HOMERUN", x, y, "E-POWR-CIRC-N", {"CKT": ckt})
     for n, x, y in [(1, 9, 26), (2, 8.5, 57.5), (3, 106.5, 56.0), (4, 30, 6.5), (5, 22, 46), (6, 46, 57.5),
                     (7, 140, 49), (8, 118.5, 35.5), (9, 126.0, 38.5), (10, 30.0, 3.2), (11, 3.0, 41.5),
@@ -810,7 +859,7 @@ def e401(out, stage, embed=False):
             (ex, ey), eh = JM.euh_xy(stage)
             xa = (ex - 120.21) * k
             s.R(x0 + xa - 0.45, y0 + eh * k, x0 + xa + 0.45, y0 + (eh + 1.2) * k, "E-POWR-EQPM-N")
-            s.T("EUH-1 (60%): 6'-0\" AFF IN WORKING SPACE", x0 + xa + 0.5, y0 + (eh + 0.6) * k, 0.07, "ML")
+            s.T("EUH-1 (60%): 6'-0\" AFF IN WORKING SPACE", x0 + xa - 0.45, y0 + (eh + 1.75) * k, 0.07, "ML")
     elev(6.3, 18.3, 11.58, [("MSB: UTILITY CT  |  800 A MAIN  |  DISTRIBUTION", msb[0] - 120.21, msb[2] - 120.21, 90, 0)],
          "SOUTH WALL ELEVATION (MSB)", 2, south_extra)
     east = [(t, d["xy"][1] - 46.21, d["xy"][3] - 46.21, d["h_in"], 78 - d["h_in"] if t != "ATS-S" else 18)
@@ -862,7 +911,7 @@ def e402(out, stage, embed=False):
             s.mtext(f'{h}" AFF', x + (1.2 if x > 1 else 1.2), y + (1.6 if y < 30 else -1.6), 0.07, "E-ANNO-TEXT",
                     "ML", bold=h == 18)
     for e in D.EQUIP:
-        if e.x <= 62 and e.y <= 62 and e.kind == "M" and not e.tag.startswith("UH"):
+        if e.x <= 62 and e.y <= 62 and e.kind == "M" and not e.tag.startswith("UH") and e.tag != "EF-1":
             s.insert("EQ-MOTOR", e.x, e.y, "E-POWR-EQPM-N", {"TAG": e.tag, "CKT": ""})
     s.insert("SEAL", 5.5, 53.2, "E-POWR-SEAL-N", {"TAG": "SEAL AT 18 IN."})
     s.insert("CTRL", 3.0, 44.5, "E-POWR-N", {"TAG": "EFC-1", "CKT": "SP-1-8"})
@@ -948,7 +997,7 @@ FA = dict(
     dd=(140.0, 45.0),
     mm=[("MM-1", "GEN-1 RUNNING", 120.8, 58.0), ("MM-2", "GEN-1 TROUBLE", 120.8, 57.0),
         ("MM-3", "ATS-E ON EMERGENCY", 120.8, 52.0), ("MM-4", "ATS-S ON EMERGENCY", 131.0, 50.0)],
-    cm=[("CM-1", "RTU-1 SHUTDOWN", 141.5, 45.0)],
+    cm=[("CM-1", "RTU-1 SHUTDOWN", 140.0, 43.2)],
 )
 
 

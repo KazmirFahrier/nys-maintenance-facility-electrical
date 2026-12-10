@@ -123,12 +123,14 @@ LEGEND = [
 ABBR = [("AFC", "Available fault current"), ("AFF", "Above finished floor"), ("AIC", "Interrupting rating"),
         ("ALCR", "Automatic load control relay (UL 924)"), ("ALT", "Alternate"), ("ATS", "Automatic transfer switch"),
         ("BMS", "Building management system"), ("C-FI", "Fuel island contactor"), ("CF", "Class CF fuse"),
-        ("EGC", "Equipment grounding conductor"), ("EMS", "EV energy management system"),
+        ("EGC", "Equipment grounding conductor"), ("ELEC", "Electrical (room name)"),
+        ("EMS", "EV energy management system"),
         ("EP", "Emergency panel (Art. 700)"), ("ERMS", "Energy-reducing maintenance switching"),
         ("ESS", "Emergency fuel shutoff station"), ("EVSE", "EV supply equipment"), ("FACP", "Fire alarm control panel"),
         ("FIP", "Fuel island panel"), ("GEC", "Grounding electrode conductor"), ("HH", "Handhole"),
         ("IBT", "Intersystem bonding termination"), ("LCP", "Lighting control panel"), ("LSI", "Long, short, instantaneous"),
-        ("MBJ", "Main bonding jumper"), ("MLO", "Main lugs only"), ("MSB", "Main switchboard"),
+        ("MBJ", "Main bonding jumper"), ("MECH", "Mechanical (room name)"), ("MLO", "Main lugs only"),
+        ("MSB", "Main switchboard"),
         ("NAC", "Notification appliance circuit"), ("RC", "60% review comment"), ("SB", "Temporary spider box"),
         ("SDS", "Separately derived system"), ("SLC", "Signaling line circuit"), ("SM", "Submeter"),
         ("SP", "Standby panel (Art. 702)"), ("SPD", "Surge-protective device"), ("STP", "Submersible turbine pump"),
@@ -654,10 +656,19 @@ def e605(out, stage):
         for i, ln in enumerate(lines):
             T(ln, x, y - 0.55 - i * 0.25, 0.08, "MC", maxw=4.2)
     links = [("GEN-1", "ATS-E", "2/C #14 START, 1\" C (SHARED)"), ("GEN-1", "ATS-S", ""),
-             ("GEN-1", "RA-1", "RS-485, 3/4\" C"), ("GEN-1", "ESTOP", "2/C #14, 3/4\" C"),
-             ("ATS-S", "SEQ", "6/C #14"), ("ATS-E", "FACP", "MM-3 AUX CONTACT"), ("GEN-1", "FACP", ""),
-             ("EMS", "BMS", "CAT 6A (BY OTHERS)"), ("SM", "BMS", "CAT 6A (BY OTHERS)"), ("SEQ", "FIP", ""),
-             ("SEQ", "EFC", ""), ("EMS", "SM", "CT LEADS")]
+             ("GEN-1", "RA-1", "RS-485, 3/4\" C"),
+             ("ATS-S", "SEQ", "6/C #14"), ("ATS-E", "FACP", "MM-3 AUX CONTACT"),
+             ("EMS", "BMS", "CAT 6A (BY OTHERS)"), ("SM", "BMS", "CAT 6A (BY OTHERS)"),
+             ("EMS", "SM", "CT LEADS")]
+    # links with a box in the straight path, routed round it: GEN-1 to the remote stop (past RA-1), GEN-1 to
+    # FACP-1 (over ATS-E), the sequencer to FIP-1 (under the submeters) and on to EFC-1 (east of FIP-1 and the BMS)
+    for pts, lab, at in [([(5.2, 18.1), (5.6, 18.1), (5.6, 11.0), (5.2, 11.0)], "2/C #14, 3/4\" C", (5.7, 12.4)),
+                         ([(4.0, 19.5), (4.0, 19.9), (14.0, 19.9), (14.0, 19.5)], "", None),
+                         ([(10.0, 9.4), (10.0, 9.0), (20.0, 9.0), (20.0, 9.4)], "", None),
+                         ([(20.0, 9.0), (23.6, 9.0), (23.6, 18.7), (23.2, 18.7)], "", None)]:
+        s.P(pts, "E-COMM-N", lw=35)
+        if lab:
+            T(lab, *at, 0.07, "ML")
     for a, b, lab in links:
         ax, ay = boxes[a][0], boxes[a][1] - 0.8
         bx, by = boxes[b][0], boxes[b][1] - 0.8

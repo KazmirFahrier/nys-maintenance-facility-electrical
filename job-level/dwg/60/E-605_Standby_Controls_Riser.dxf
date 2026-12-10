@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.7211111113
+2461384.782962963
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.7211111113
+2461384.782962963
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{1C64FAC6-EE24-4BAD-B900-8B018C219AE3}
+{BC61CA88-473B-48EC-800A-2C0223314CA3}
   9
 $VERSIONGUID
   2
-{A3853781-86BB-4F3F-B4B2-8117CBD914F7}
+{6A616096-2BB9-43BF-AAD9-77EB8491714B}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -22247,9 +22247,191 @@ AcDbText
  73
 2
   0
-LINE
+LWPOLYLINE
   5
 2AA
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-COMM-N
+370
+35
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+5.2
+ 20
+18.1
+ 10
+5.6
+ 20
+18.1
+ 10
+5.6
+ 20
+11.0
+ 10
+5.2
+ 20
+11.0
+  0
+TEXT
+  5
+2AB
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-ANNO-TEXT
+100
+AcDbText
+ 10
+5.7
+ 20
+12.4
+ 30
+0.0
+ 40
+0.08
+  1
+2/C #14, 3/4" C
+  7
+E-TXT
+ 41
+0.85
+ 11
+5.7
+ 21
+12.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+2AC
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-COMM-N
+370
+35
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+4.0
+ 20
+19.5
+ 10
+4.0
+ 20
+19.9
+ 10
+14.0
+ 20
+19.9
+ 10
+14.0
+ 20
+19.5
+  0
+LWPOLYLINE
+  5
+2AD
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-COMM-N
+370
+35
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+10.0
+ 20
+9.4
+ 10
+10.0
+ 20
+9.0
+ 10
+20.0
+ 20
+9.0
+ 10
+20.0
+ 20
+9.4
+  0
+LWPOLYLINE
+  5
+2AE
+330
+233
+100
+AcDbEntity
+ 67
+1
+  8
+E-COMM-N
+370
+35
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+20.0
+ 20
+9.0
+ 10
+23.6
+ 20
+9.0
+ 10
+23.6
+ 20
+18.7
+ 10
+23.2
+ 20
+18.7
+  0
+LINE
+  5
+2AF
 330
 233
 100
@@ -22277,7 +22459,7 @@ AcDbLine
   0
 TEXT
   5
-2AB
+2B0
 330
 233
 100
@@ -22317,7 +22499,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2AC
+2B1
 330
 233
 100
@@ -22353,7 +22535,7 @@ AcDbPolyline
   0
 LINE
   5
-2AD
+2B2
 330
 233
 100
@@ -22381,7 +22563,7 @@ AcDbLine
   0
 TEXT
   5
-2AE
+2B3
 330
 233
 100
@@ -22419,73 +22601,7 @@ AcDbText
   0
 LINE
   5
-2AF
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-COMM-N
-370
-35
-100
-AcDbLine
- 10
-3.0
- 20
-17.9
- 30
-0.0
- 11
-3.0
- 21
-11.8
- 31
-0.0
-  0
-TEXT
-  5
-2B0
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-ANNO-TEXT
-100
-AcDbText
- 10
-3.1
- 20
-14.85
- 30
-0.0
- 40
-0.08
-  1
-2/C #14, 3/4" C
-  7
-E-TXT
- 41
-0.85
- 11
-3.1
- 21
-14.85
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-2B1
+2B4
 330
 233
 100
@@ -22513,7 +22629,7 @@ AcDbLine
   0
 TEXT
   5
-2B2
+2B5
 330
 233
 100
@@ -22551,7 +22667,7 @@ AcDbText
   0
 LINE
   5
-2B3
+2B6
 330
 233
 100
@@ -22579,7 +22695,7 @@ AcDbLine
   0
 TEXT
   5
-2B4
+2B7
 330
 233
 100
@@ -22619,35 +22735,7 @@ AcDbText
   0
 LINE
   5
-2B5
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-COMM-N
-370
-35
-100
-AcDbLine
- 10
-5.2
- 20
-18.7
- 30
-0.0
- 11
-12.8
- 21
-18.7
- 31
-0.0
-  0
-LINE
-  5
-2B6
+2B8
 330
 233
 100
@@ -22675,7 +22763,7 @@ AcDbLine
   0
 TEXT
   5
-2B7
+2B9
 330
 233
 100
@@ -22715,7 +22803,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-2B8
+2BA
 330
 233
 100
@@ -22751,7 +22839,7 @@ AcDbPolyline
   0
 TEXT
   5
-2B9
+2BB
 330
 233
 100
@@ -22786,70 +22874,6 @@ E-TXT
 AcDbText
  73
 2
-  0
-LINE
-  5
-2BA
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-COMM-N
-370
-35
-100
-AcDbLine
- 10
-11.2
- 20
-10.2
- 30
-0.0
- 11
-18.8
- 21
-10.2
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-2BB
-330
-233
-100
-AcDbEntity
- 67
-1
-  8
-E-COMM-N
-370
-35
-100
-AcDbPolyline
- 90
-4
- 70
-0
- 10
-11.2
- 20
-10.2
- 10
-15.0
- 20
-10.2
- 10
-15.0
- 20
-18.7
- 10
-18.8
- 20
-18.7
   0
 LINE
   5
@@ -24697,7 +24721,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:24.279566+00:00
+1.4.5 @ 2026-12-09T23:47:28.337478+00:00
   0
 VISUALSTYLE
   5
@@ -31387,7 +31411,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:24.292893+00:00
+1.4.5 @ 2026-12-09T23:47:28.361173+00:00
   0
 ENDSEC
   0

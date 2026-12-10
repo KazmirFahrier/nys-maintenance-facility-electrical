@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.7211342594
+2461384.7830324075
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.7211342594
+2461384.7830324075
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-301
+31B
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{C49AD176-D14A-4CF0-A941-D6950146004B}
+{70A1397C-84E7-4E7E-BA55-5F54EDFAD71F}
   9
 $VERSIONGUID
   2
-{D245E511-3C8F-40B0-B827-105015D7F4EE}
+{C948FA28-E4A7-448D-8CD6-E584A62B7D96}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -4393,7 +4393,7 @@ ACAD
   0
 APPID
   5
-2FE
+318
 330
 3
 100
@@ -4407,7 +4407,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-2FF
+319
 330
 3
 100
@@ -18661,6 +18661,994 @@ AcDbEntity
   8
 E-ANNO-KEYN
   0
+TEXT
+  5
+2FE
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+480.0
+ 20
+493.2
+ 30
+0.0
+ 40
+12.0
+  1
+REPAIR GARAGE (4 BAYS)
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+480.0
+ 21
+493.2
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+2FF
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+480.0
+ 20
+475.2
+ 30
+0.0
+ 40
+12.0
+  1
+100
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+480.0
+ 21
+475.2
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+300
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1764.0
+ 20
+355.2
+ 30
+0.0
+ 40
+9.0
+  1
+CORRIDOR
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1764.0
+ 21
+355.2
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+301
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1764.0
+ 20
+337.2
+ 30
+0.0
+ 40
+9.0
+  1
+101
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1764.0
+ 21
+337.2
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+302
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1514.4
+ 20
+684.0
+ 30
+0.0
+ 40
+9.0
+  1
+ELECTRICAL
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1514.4
+ 21
+684.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+303
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1514.4
+ 20
+666.0
+ 30
+0.0
+ 40
+9.0
+  1
+102
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1514.4
+ 21
+666.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+304
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1668.0
+ 20
+613.8
+ 30
+0.0
+ 40
+9.0
+  1
+MEN'S LOCKER
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1668.0
+ 21
+613.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+305
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1668.0
+ 20
+598.8
+ 30
+0.0
+ 40
+9.0
+  1
+TOILET
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1668.0
+ 21
+598.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+306
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1668.0
+ 20
+580.8
+ 30
+0.0
+ 40
+9.0
+  1
+104
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1668.0
+ 21
+580.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+307
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1836.0
+ 20
+613.8
+ 30
+0.0
+ 40
+9.0
+  1
+WOMEN'S LOCKER
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1836.0
+ 21
+613.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+308
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1836.0
+ 20
+598.8
+ 30
+0.0
+ 40
+9.0
+  1
+TOILET
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1836.0
+ 21
+598.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+309
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1836.0
+ 20
+580.8
+ 30
+0.0
+ 40
+9.0
+  1
+105
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1836.0
+ 21
+580.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30A
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1560.0
+ 20
+214.8
+ 30
+0.0
+ 40
+9.0
+  1
+CREW ROOM
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1560.0
+ 21
+214.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30B
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1560.0
+ 20
+196.8
+ 30
+0.0
+ 40
+9.0
+  1
+106
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1560.0
+ 21
+196.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30C
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1800.0
+ 20
+196.8
+ 30
+0.0
+ 40
+9.0
+  1
+SUPERVISOR
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1800.0
+ 21
+196.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30D
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1800.0
+ 20
+178.8
+ 30
+0.0
+ 40
+9.0
+  1
+107
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1800.0
+ 21
+178.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30E
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1799.7703910614525
+ 20
+112.5
+ 30
+0.0
+ 40
+9.0
+  1
+RECORDS / OFFICE
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1799.7703910614525
+ 21
+112.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+30F
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1799.7703910614525
+ 20
+94.5
+ 30
+0.0
+ 40
+9.0
+  1
+108
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1799.7703910614525
+ 21
+94.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+310
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1543.1999999999998
+ 20
+458.40000000000003
+ 30
+0.0
+ 40
+9.0
+  1
+MECHANICAL
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1543.1999999999998
+ 21
+458.40000000000003
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+311
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1543.1999999999998
+ 20
+440.40000000000003
+ 30
+0.0
+ 40
+9.0
+  1
+103
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1543.1999999999998
+ 21
+440.40000000000003
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+312
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1476.5865921787708
+ 20
+514.5
+ 30
+0.0
+ 40
+9.0
+  1
+RADIO / IT
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1476.5865921787708
+ 21
+514.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+313
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1476.5865921787708
+ 20
+496.5
+ 30
+0.0
+ 40
+9.0
+  1
+109
+  7
+E-TXT-B
+ 41
+0.8
+ 72
+1
+ 11
+1476.5865921787708
+ 21
+496.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+314
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+180.0
+ 20
+684.0
+ 30
+0.0
+ 40
+9.0
+  1
+BAY 1
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+180.0
+ 21
+684.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+315
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+540.0
+ 20
+684.0
+ 30
+0.0
+ 40
+9.0
+  1
+BAY 2
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+540.0
+ 21
+684.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+316
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+900.0
+ 20
+684.0
+ 30
+0.0
+ 40
+9.0
+  1
+BAY 3
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+900.0
+ 21
+684.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+317
+330
+17
+100
+AcDbEntity
+  8
+A-AREA-IDEN
+100
+AcDbText
+ 10
+1260.0
+ 20
+684.0
+ 30
+0.0
+ 40
+9.0
+  1
+BAY 4
+  7
+E-TXT
+ 41
+0.8
+ 72
+1
+ 11
+1260.0
+ 21
+684.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
 VIEWPORT
   5
 237
@@ -26123,7 +27111,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-300
+31A
   0
 DICTIONARYVAR
   5
@@ -26135,7 +27123,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:26.290343+00:00
+1.4.5 @ 2026-12-09T23:47:34.295392+00:00
   0
 VISUALSTYLE
   5
@@ -32817,7 +33805,7 @@ E-104
   0
 DICTIONARYVAR
   5
-300
+31A
 330
 2D
 100
@@ -32825,7 +33813,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:18:26.342762+00:00
+1.4.5 @ 2026-12-09T23:47:34.327513+00:00
   0
 ENDSEC
   0

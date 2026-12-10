@@ -22,8 +22,8 @@ $root = Split-Path -Parent $here
 $run = Join-Path $root ('runs\' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 $status = 'failed'
 
-function Invoke-Acc([string]$Drawing, [string]$Script, [string]$Log, [switch]$ReadOnly) {
-    $argList = '/i "' + $Drawing + '" /s "' + $Script + '" /l en-US'
+function Invoke-Acc([string]$Drawing, [string]$Scr, [string]$Log, [switch]$ReadOnly) {
+    $argList = '/i "' + $Drawing + '" /s "' + $Scr + '" /l en-US'
     if ($ReadOnly) { $argList += ' /readonly' }
     $t0 = Get-Date
     $p = Start-Process -FilePath $script:acc -ArgumentList $argList -RedirectStandardOutput $Log -NoNewWindow -PassThru

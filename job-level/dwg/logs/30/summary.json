@@ -1,0 +1,72 @@
+{
+ "stage": "30",
+ "run": "20261209-155516",
+ "version": "AutoCAD 2027 Core Console, ACADVER 26.0",
+ "sheets": [
+  {
+   "sheet": "E-001",
+   "file": "E-001_Symbols_Notes_Index",
+   "dwg_kb": 56,
+   "pdf": "1 p., 36 x 24 in.",
+   "audit_built": "0 found, 0 fixed",
+   "audit_reopened": "0 errors",
+   "xref": "-",
+   "scale": "paper space only",
+   "style": "NYS-E-Monochrome.ctb",
+   "ok": true
+  },
+  {
+   "sheet": "ES-101",
+   "file": "ES-101_Electrical_Site_Plan",
+   "dwg_kb": 56,
+   "pdf": "1 p., 36 x 24 in.",
+   "audit_built": "0 found, 0 fixed",
+   "audit_reopened": "0 errors",
+   "xref": "loaded",
+   "scale": "1:240, 1\" = 20'",
+   "style": "NYS-E-Monochrome.ctb",
+   "ok": true
+  },
+  {
+   "sheet": "ED-101",
+   "file": "ED-101_Demolition_Plan",
+   "dwg_kb": 60,
+   "pdf": "1 p., 36 x 24 in.",
+   "audit_built": "0 found, 0 fixed",
+   "audit_reopened": "0 errors",
+   "xref": "loaded",
+   "scale": "1:96, 1/8\" = 1'-0\"",
+   "style": "NYS-E-Monochrome.ctb",
+   "ok": true
+  },
+  {
+   "sheet": "ED-601",
+   "file": "ED-601_Existing_One-Line",
+   "dwg_kb": 45,
+   "pdf": "1 p., 36 x 24 in.",
+   "audit_built": "0 found, 0 fixed",
+   "audit_reopened": "0 errors",
+   "xref": "-",
+   "scale": "paper space only",
+   "style": "NYS-E-Monochrome.ctb",
+   "ok": true
+  },
+  {
+   "sheet": "E-601",
+   "file": "E-601_One-Line",
+   "dwg_kb": 44,
+   "pdf": "1 p., 36 x 24 in.",
+   "audit_built": "0 found, 0 fixed",
+   "audit_reopened": "0 errors",
+   "xref": "-",
+   "scale": "paper space only",
+   "style": "NYS-E-Monochrome.ctb",
+   "ok": true
+  }
+ ],
+ "set_pdf": {
+  "file": "30pct_Electrical_Set.pdf",
+  "pages": 5,
+  "mb": 0.99
+ }
+}

@@ -4,10 +4,11 @@
 
 | File | What it is |
 | --- | --- |
-| [30/](30/), [60/](60/), [90/](90/), [100/](100/) | One DXF per sheet at each milestone (AutoCAD 2018 DXF, model space in inches at full size), named by sheet number |
-| X-BASE in each folder | The base floor and site plan for that milestone. The plan sheets attach X-BASE.dwg as an xref at 0,0 by relative path, so it resolves wherever the folder is copied, and a change to the base shows on every plan. The AutoCAD build saves X-BASE.dxf as X-BASE.dwg first |
+| [30/](30/), [60/](60/), [90/](90/), [100/](100/) | One DXF and one DWG per sheet at each milestone, named by sheet number: the DXF from the generator (AutoCAD 2018 DXF, model space in inches at full size) and the DWG (AutoCAD 2018) that AutoCAD built from it |
+| X-BASE in each folder | The base floor and site plan for that milestone. The plan sheets attach X-BASE.dwg as an xref at 0,0 by relative path, so it resolves wherever the folder is copied, and a change to the base shows on every plan. Room names are not in the base: each plan sheet writes them at its own scale, clear of its own devices (abbreviated, or the number alone, in a small room with no clear spot) |
 | [TB-ARCH-D_24x36.dxf](TB-ARCH-D_24x36.dxf) | The title block drawn on every sheet: ARCH D (36 x 24 in.) in paper space at 1:1, with the sheet fields blank |
 | [NYS-E-Monochrome.ctb](NYS-E-Monochrome.ctb) | Color-dependent plot style: every color plots black at the object's lineweight, and existing work (color 8) is screened to 50% |
+| [autocad-build-log.md](autocad-build-log.md) | What the AutoCAD build checked for every sheet, read from the console logs in [logs/](logs/) |
 
 ## Conventions
 
@@ -17,4 +18,4 @@
 
 ## AutoCAD build
 
-The DXFs are written by the Python in [src/](../src/) from one design model, and [acad/build_jl.ps1](../acad/build_jl.ps1) runs them through the AutoCAD Core Console of AutoCAD Electrical 2027. X-BASE is saved as DWG first. Each sheet is audited and fixed, its model-space annotation scale is set to the plan scale, and it is plotted with NYS-E-Monochrome.ctb (the page setup is saved in the drawing) and saved as a 2018 DWG. Each DWG is then opened again read-only, audited and its xrefs listed. [src/jl_collect.py](../src/jl_collect.py) checks the logs, copies the DWGs here and joins the sheet PDFs into the milestone sets. That build has not run yet, so the PDFs in [milestones/](../milestones/) are rendered from these DXFs.
+The DXFs are written by the Python in [src/](../src/) from one design model, and [acad/build_jl.ps1](../acad/build_jl.ps1) runs them through the AutoCAD Core Console of AutoCAD Electrical 2027. X-BASE is saved as DWG first. Each sheet is audited and fixed, its model-space annotation scale is set to the plan scale, and it is plotted with NYS-E-Monochrome.ctb (the page setup is saved in the drawing) and saved as a 2018 DWG. Each DWG is then opened again read-only, audited and its xrefs listed. [src/jl_collect.py](../src/jl_collect.py) checks the logs, copies the DWGs here and joins the sheet PDFs into the milestone sets. The results are in [autocad-build-log.md](autocad-build-log.md).

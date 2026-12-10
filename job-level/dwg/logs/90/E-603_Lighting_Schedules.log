@@ -1,0 +1,148 @@
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc17282).
+AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
+AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
+
+Execution Path:
+C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe
+Current Directory: C:\Windows\System32
+
+Version Number: X.156.0.0 (UNICODE)
+LogFilePath has been set to the working folder.
+CoreHeartBeat
+Substituting [simplex.shx] for [OpenSans-Light.ttf].
+Substituting [simplex.shx] for [OpenSans-LightItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Regular.ttf].
+Substituting [simplex.shx] for [OpenSans-Italic.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBold.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Bold.ttf].
+Substituting [simplex.shx] for [OpenSans-BoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBold.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Bold.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Light.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-LightItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Regular.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Bold.ttf].
+Substituting [simplex.shx] for [LiberationSerif-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Italic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Regular.ttf].
+Substituting [simplex.shx] for [LiberationMono-Bold.ttf].
+Substituting [simplex.shx] for [LiberationMono-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Italic.ttf].
+Regenerating layout.
+
+**** System Variable Changed ****
+2 of the monitored system variables have changed from the preferred value. Use SYSVARMONITOR command to view changes.
+
+
+AutoCAD menu utilities loaded.
+Command:
+Command:
+
+Command:
+Command: (setvar "CMDECHO" 1)
+1
+
+Command: (setq n (getvar "DWGNAME") b (substr n 1 (- (strlen n) 4)) pre (getvar "DWGPREFIX") lay (getvar "CTAB"))
+"E-603"
+
+Command: (foreach p (dictsearch (namedobjdict) "ACAD_LAYOUT") (if (and (= (car p) 3) (/= (strcase (cdr p)) "MODEL")) (setq lay (cdr p))))
+nil
+
+Command: (command "_.AUDIT" "_Y")
+_.AUDIT
+Fix any errors detected? [Yes/No] <N>: _Y
+
+
+Auditing Header
+
+
+Auditing Tables
+
+
+Auditing Entities Pass 1
+
+Pass 1 1000    objects audited
+Auditing Entities Pass 2
+
+Pass 2 1000    objects audited
+Auditing Blocks
+
+ 57      Blocks audited
+
+
+
+Auditing AcDsRecords
+
+
+Total errors found 0 fixed 0
+
+Erased 0 objects
+
+
+Command: nil
+
+Command: (command "_.-SCALELISTEDIT" "_R" "_Y" "_E")
+_.-SCALELISTEDIT Enter option [?/Add/Delete/Reset/Exit] <Add>: _R Reset scale list to defaults? [Yes/No] <No>: _Y Scale list reset to default entries.
+Enter option [?/Add/Delete/Reset/Exit] <Add>: _E
+Command: nil
+
+Command: (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0)
+1.0
+
+Command: (if ss (repeat (sslength ss) (setq d (entget (ssname ss i)) i (1+ i)) (if (> (cdr (assoc 41 d)) 0.0) (setq r (max r (/ (cdr (assoc 45 d)) (cdr (assoc 41 d))))))))
+1.0
+
+Command: (setq sc (cond ((equal r 96.0 0.05) "1/8\" = 1'-0\"") ((equal r 48.0 0.05) "1/4\" = 1'-0\"") ((equal r 240.0 0.05) "1\" = 20'")))
+nil
+
+Command: (if (equal r 240.0 0.05) (command "_.-SCALELISTEDIT" "_A" sc "1:240" "_E"))
+nil
+
+Command: (if sc (progn (setvar "TILEMODE" 1) (setvar "CANNOSCALE" sc)))
+nil
+
+Command: (princ (strcat "\nSHEET " lay "  VIEWPORT SCALE 1:" (rtos r 2 1) "  ANNOTATION SCALE " (getvar "CANNOSCALE")))
+
+SHEET E-603  VIEWPORT SCALE 1:1  ANNOTATION SCALE 1:1"\nSHEET E-603  VIEWPORT SCALE 1:1  ANNOTATION SCALE 1:1"
+
+Command: (setvar "CTAB" lay)
+"E-603"
+
+Command: (command "_.ZOOM" "_E")
+_.ZOOM
+Specify corner of window, enter a scale factor (nX or nXP), or
+[All/Center/Dynamic/Extents/Previous/Scale/Window/Object] <real time>: _E
+Command: nil
+
+Command: (setq psd (getenv "PrinterStyleSheetDir"))
+"C:\\Users\\a\\AppData\\Roaming\\Autodesk\\AutoCAD Electrical 2027\\R26.0\\enu\\plotters\\Plot Styles"
+
+Command: (setq ctb (if (and psd (findfile (strcat psd "\\NYS-E-Monochrome.ctb"))) "NYS-E-Monochrome.ctb" "monochrome.ctb"))
+"NYS-E-Monochrome.ctb"
+
+Command: (princ (strcat "\nPLOT STYLE " ctb))
+
+PLOT STYLE NYS-E-Monochrome.ctb"\nPLOT STYLE NYS-E-Monochrome.ctb"
+
+Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" ctb "_Y" "_N" "_N" "_N" (strcat pre "..\\pdf\\" b ".pdf") "_Y" "_Y")
+_.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
+Enter a layout name or [?] <E-603>: E-603 Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: NYS-E-Monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
+Enter file name <C:\Users\Public\SVMF\job-level\runs\20261209-155516\90\dxf\E-603_Lighting_Schedules-E-603.pdf>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\90\dxf\..\pdf\E-603_Lighting_Schedules.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+
+Plotting viewport 1.
+CoreHeartBeat
+
+Command: nil
+
+Command: (command "_.SAVEAS" "2018" (strcat pre "..\\dwg\\" b ".dwg"))
+_.SAVEAS
+Current file format: AutoCAD 2018 Drawing
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261209-155516\90\dxf\E-603_Lighting_Schedules.dwg>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\90\dxf\..\dwg\E-603_Lighting_Schedules.dwg
+Command: nil
+
+Command: (princ "\nSHEET DONE")
+
+SHEET DONE"\nSHEET DONE"
+

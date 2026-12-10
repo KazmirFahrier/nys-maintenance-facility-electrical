@@ -113,11 +113,12 @@ def check(run, stage, build_log):
         aud = re.search(r"^Total errors found (\d+) fixed (\d+)", a, re.M)
         if not aud or aud.group(1) != "0":
             bad.append("AUDIT on the reopened DWG: " + (f"{aud.group(1)} errors" if aud else "no result"))
-        style = re.search(r"^PLOT STYLE (\S+)", t, re.M)
+        style = re.search(r'^PLOT STYLE ([^"\s]+)', t, re.M)
         if not style or style.group(1) != STYLE:
             bad.append("plot style " + (style.group(1) if style else "not reported"))
-        scale = re.search(r"^SHEET \S+  VIEWPORT SCALE 1:([\d.]+)  ANNOTATION SCALE (.*)$", t, re.M)
-        opened = re.search(r"^OPENED (\S+)  LAYOUT (\S+)  VERSION (.*)$", a, re.M)
+        # each princ line is followed on the same line by its echoed return value, "\n...": stop there
+        scale = re.search(r'^SHEET \S+  VIEWPORT SCALE 1:([\d.]+)  ANNOTATION SCALE (.*?)"\\nSHEET', t, re.M)
+        opened = re.search(r'^OPENED (\S+)  LAYOUT (\S+)  VERSION (.*?)"\\nOPENED', a, re.M)
         if not opened or opened.group(2) != num:
             bad.append("opens on layout " + (opened.group(2) if opened else "unknown"))
         if opened:

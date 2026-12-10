@@ -79,19 +79,128 @@ def draw_building(sp, stage):
     poly([(121, 33), (124, 33), (124, 36), (121, 36)], "A-EQPM", True)    # water heater
     x0, y0, x1, y1 = JM.RACK_109
     poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], "A-EQPM", True)        # radio / IT rack
-    labels = {"100": (40, 40.5), "101": (147, 29.0), "102": (126.2, 56.4), "103": (128.6, 37.6),
+    # Room names are not part of the background: each plan sheet writes them (room_names below), at its own
+    # scale and clear of its own devices, the way an electrical sheet annotates an architectural xref.
+
+
+ROOM_SPOTS = {"100": (40, 40.5), "101": (147, 29.0), "102": (126.2, 56.4), "103": (128.6, 37.6),
               "104": (139, 49.3), "105": (153, 49.3), "106": (130, 17.3), "107": (150, 15.8),
-              "108": (150, 10.3), "109": (127.6, 42.3)}
-    rooms = [r for r in D.ROOMS if r[0] != "103"] + [("103", "MECHANICAL", 120, 32, 132, 40), JM.ROOM_109[:6]]
-    for num, name, *_ in rooms:
-        cx, cy = labels[num]
-        h = 9 if num != "100" else 12
+              "108": (150, 10.3), "109": (127.6, 42.3)}      # preferred spots (ft); a sheet moves a name only if it must
+BAYS = [("BAY 1", 15, 57), ("BAY 2", 45, 57), ("BAY 3", 75, 57), ("BAY 4", 105, 57)]
+SHORT = {"ELECTRICAL": "ELEC", "MECHANICAL": "MECH", "RADIO / IT": "RADIO/IT"}   # when the full name can't clear (E-001)
+# Arial advance widths, 1/1000 em, for the characters room names use
+_ADV = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722,
+                                               778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611)))
+_ADV.update({c: 556 for c in "0123456789"}, **{" ": 278, "/": 278, "(": 333, ")": 333, "-": 333, ".": 278, "'": 191})
+
+
+def rooms():
+    """(number, name, x0, y0, x1, y1) in feet, with the survey's room 109 split out of mechanical 103."""
+    return [r[:6] for r in D.ROOMS if r[0] != "103"] + [("103", "MECHANICAL", 120, 32, 132, 40), JM.ROOM_109[:6]]
+
+
+def _width(s, h, bold=False):
+    """Width (model in.) of a TEXT line at height h with width factor 0.8; AutoCAD's height is about Arial's cap height."""
+    return sum(_ADV.get(c, 667) for c in s) / 1000 * (h / 0.716) * 0.8 * (1.04 if bold else 1.0)
+
+
+def _obstacles(entities, skip=("X-BASE",)):
+    """Boxes of text and symbols, and points sampled every 3 in. along linework, in model inches."""
+    import numpy as np
+    import ezdxf.bbox
+    import ezdxf.path
+    boxes, pts = [], []
+    for e in entities:
+        t = e.dxftype()
+        if t in ("HATCH", "VIEWPORT", "POINT") or e.dxf.get("layer", "") == "A-AREA-IDEN":
+            continue
+        if t == "INSERT" and e.dxf.name in skip:
+            continue
+        if t in ("TEXT", "MTEXT", "INSERT", "DIMENSION"):
+            for x in [e] + (list(e.attribs) if t == "INSERT" else []):
+                if x.dxftype() in ("TEXT", "ATTRIB") and not x.dxf.text.strip():
+                    continue
+                bb = ezdxf.bbox.extents([x], fast=True)
+                if bb.has_data:
+                    boxes.append((bb.extmin.x, bb.extmin.y, bb.extmax.x, bb.extmax.y))
+            continue
+        try:
+            v = list(ezdxf.path.make_path(e).flattening(1.0))
+        except Exception:
+            continue
+        for a, b in zip(v, v[1:]):
+            n = max(1, int(a.distance(b) / 3.0))
+            pts.extend((a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n) for i in range(n + 1))
+    return np.array(boxes).reshape(-1, 4), np.array(pts).reshape(-1, 2)
+
+
+def room_names(msp, base_entities, ms=96.0, report=None):
+    """Write room names and bay labels in a plan sheet's model space at the sheet's scale (ms model in. per paper
+    in.), each at its preferred spot or, if that spot is taken by the sheet's devices, tags or linework or by the
+    background's doors and equipment, at the nearest clear spot inside the room."""
+    import numpy as np
+    k = ms / 96.0
+    boxes, pts = _obstacles(list(msp) + list(base_entities))
+    pad = 3.0 * k                                                   # 3 in. at 1/8 in. scale, about 1/32 in. on paper
+    labels = []
+    for num, name, x0, y0, x1, y1 in rooms():
         words = name.split(" / ") if len(name) > 16 and num != "100" else [name]
-        for i, wd in enumerate(words):
-            _text(sp, wd, cx, cy + (len(words) - 1 - i) * 1.25 + 0.6, h)
-        _text(sp, num, cx, cy - 0.9, h, bold=True)
-    for s, x, y in [("BAY 1", 15, 57), ("BAY 2", 45, 57), ("BAY 3", 75, 57), ("BAY 4", 105, 57)]:
-        _text(sp, s, x, y, 9)
+        labels.append((words, num, (12 if num == "100" else 9) * k, ROOM_SPOTS[num], (x0, y0, x1, y1)))
+    for b, x, y in BAYS:
+        labels.append(([b], None, 9 * k, (x, y), (x - 14, 53, x + 14, 59.6)))
+    placed = []
+    X = lambda v: v * 12
+
+    def search(words, num, h, px, py, x0, y0, x1, y1):
+        rows = [(w, ((len(words) - 1 - i) * 1.25 + (0.6 if num else 0.0)) * k * 12) for i, w in enumerate(words)]
+        if num:
+            rows.append((num, (-0.9 if words else -0.15) * k * 12))
+        w = max(_width(r, h, r == num) for r, _ in rows)
+        top, bot = max(dy for _, dy in rows) + h / 2, min(dy for _, dy in rows) - h / 2
+        X0, Y0, X1, Y1 = X(x0), X(y0), X(x1), X(y1)
+        m = 6.0 * k                                                  # stay 6 in. off the room's walls
+        sel_b = boxes[(boxes[:, 2] > X0) & (boxes[:, 0] < X1) & (boxes[:, 3] > Y0) & (boxes[:, 1] < Y1)] if len(boxes) else boxes
+        sel_p = pts[(pts[:, 0] > X0) & (pts[:, 0] < X1) & (pts[:, 1] > Y0) & (pts[:, 1] < Y1)] if len(pts) else pts
+        step = 3.0 * k if (x1 - x0) * (y1 - y0) < 400 else 12.0 * k
+        xs = np.arange(X0 + m + w / 2, X1 - m - w / 2 + 1e-6, step)
+        ys = np.arange(Y0 + m - bot, Y1 - m - top + 1e-6, step)
+        cands = [(X(px), X(py))] + sorted(((cx, cy) for cx in xs for cy in ys),
+                                          key=lambda c: (c[0] - X(px)) ** 2 + (c[1] - X(py)) ** 2)
+
+        def hits(cx, cy):
+            a, b, c, d = cx - w / 2 - pad, cy + bot - pad, cx + w / 2 + pad, cy + top + pad
+            n = 0
+            if len(sel_b):
+                n += int(np.count_nonzero((sel_b[:, 2] > a) & (sel_b[:, 0] < c) & (sel_b[:, 3] > b) & (sel_b[:, 1] < d)))
+            if len(sel_p):
+                n += int(np.count_nonzero((sel_p[:, 0] > a) & (sel_p[:, 0] < c) & (sel_p[:, 1] > b) & (sel_p[:, 1] < d)))
+            n += sum(1 for (e, f, g, i) in placed if g > a and e < c and i > b and f < d)
+            return n
+
+        best = None
+        for cx, cy in cands:
+            n = hits(cx, cy)
+            if best is None or n < best[0]:
+                best = (n, cx, cy)
+            if n == 0:
+                break
+        return best + (rows, w, top, bot)
+
+    for words, num, h, (px, py), (x0, y0, x1, y1) in labels:
+        n, cx, cy, rows, w, top, bot = search(words, num, h, px, py, x0, y0, x1, y1)
+        # a small room with no clear spot: the short name, else the number alone (the name is on E-401)
+        for alt_words in ([[SHORT[" ".join(words)]]] if " ".join(words) in SHORT else []) + ([[]] if num else []):
+            if n:
+                alt = search(alt_words, num, h, px, py, x0, y0, x1, y1)
+                if alt[0] < n:
+                    n, cx, cy, rows, w, top, bot = alt
+        if report is not None:
+            report.append((num or words[0], round(cx / 12 - px, 2), round(cy / 12 - py, 2), n, rows[0][0]))
+        for r, dy in rows:
+            t = msp.add_text(r, dxfattribs={"layer": "A-AREA-IDEN", "height": h, "width": 0.8,
+                                            "style": "E-TXT-B" if r == num else "E-TXT"})
+            t.set_placement((cx, cy + dy), align=TA.MIDDLE_CENTER)
+        placed.append((cx - w / 2, cy + bot, cx + w / 2, cy + top))
 
 
 def draw_site(sp, stage):

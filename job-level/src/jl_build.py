@@ -59,8 +59,14 @@ def plot_style(path):
     from struct import pack
     mem = StringIO()
     ctb.write_content(mem)
-    mem.write(chr(0))
+    # ezdxf writes black as color=0xC2000000 with color_policy=1, which AutoCAD reads as "use object color"
+    # (the first test plots came out in color). Write it the way AutoCAD's own monochrome.ctb does:
+    # color=-16777216 (0xFF000000, black) with color_policy=5 (dithering + explicit color), no mode_color.
+    import re
     body = mem.getvalue()
+    body = re.sub(r"^  color=-?\d+$", "  color=-16777216", body, flags=re.M)
+    body = re.sub(r"^  mode_color=-?\d+\n", "", body, flags=re.M)
+    body = re.sub(r"^  color_policy=\d+$", "  color_policy=5", body, flags=re.M)
     comp = zlib.compress(body.encode())
     with open(path, "wb") as f:
         f.write(b"PIAFILEVERSION_2.0,CTBVER1,compress\r\npmzlibcodec")

@@ -1,0 +1,101 @@
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc81323).
+AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
+AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
+
+Execution Path:
+C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe
+Current Directory: C:\Windows\System32
+
+Version Number: X.156.0.0 (UNICODE)
+LogFilePath has been set to the working folder.
+CoreHeartBeat
+Substituting [simplex.shx] for [OpenSans-Light.ttf].
+Substituting [simplex.shx] for [OpenSans-LightItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Regular.ttf].
+Substituting [simplex.shx] for [OpenSans-Italic.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBold.ttf].
+Substituting [simplex.shx] for [OpenSans-SemiBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-Bold.ttf].
+Substituting [simplex.shx] for [OpenSans-BoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBold.ttf].
+Substituting [simplex.shx] for [OpenSans-ExtraBoldItalic.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Bold.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-Light.ttf].
+Substituting [simplex.shx] for [OpenSansCondensed-LightItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Regular.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Bold.ttf].
+Substituting [simplex.shx] for [LiberationSerif-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationSerif-Italic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Regular.ttf].
+Substituting [simplex.shx] for [LiberationMono-Bold.ttf].
+Substituting [simplex.shx] for [LiberationMono-BoldItalic.ttf].
+Substituting [simplex.shx] for [LiberationMono-Italic.ttf].
+
+Resolve Xref "X-BASE": X-BASE.dwg
+"X-BASE" loaded: C:\Users\Public\SVMF\job-level\runs\20261209-155516\90\dwg\X-BASE.dwg
+Regenerating layout.
+Regenerating model.
+
+**** System Variable Changed ****
+2 of the monitored system variables have changed from the preferred value. Use SYSVARMONITOR command to view changes.
+
+
+AutoCAD menu utilities loaded.
+Command:
+Command:
+
+Command:
+Command: (setvar "CMDECHO" 1)
+1
+
+Command: (command "_.AUDIT" "_N")
+_.AUDIT
+Fix any errors detected? [Yes/No] <N>: _N
+
+
+Auditing Header
+
+
+Auditing Tables
+
+
+Auditing Entities Pass 1
+
+Pass 1 1100    objects audited
+Auditing Entities Pass 2
+
+Pass 2 1100    objects audited
+Auditing Blocks
+
+ 61      Blocks audited
+
+
+
+Auditing AcDsRecords
+
+
+Total errors found 0 fixed 0
+
+Erased 0 objects
+
+
+Command: nil
+
+Command: (command "_.-XREF" "_?" "*")
+_.-XREF
+Enter an option [?/Bind/Detach/Path/pathType/Unload/Reload/Overlay/Attach/Show] <Attach>: _?
+Enter xref name(s) to list <*>: *
+
+Xref name                         Xref Type    Path
+----------------------            ---------    ----------
+
+"X-BASE"                          Attach       X-BASE.dwg
+
+Total Xref(s): 1
+
+Command: nil
+
+Command: (princ (strcat "\nOPENED " (getvar "DWGNAME") "  LAYOUT " (getvar "CTAB") "  VERSION " (getvar "ACADVER")))
+
+OPENED ES-101_Electrical_Site_Plan.dwg  LAYOUT ES-101  VERSION 26.0"\nOPENED ES-101_Electrical_Site_Plan.dwg  LAYOUT ES-101  VERSION 26.0"
+

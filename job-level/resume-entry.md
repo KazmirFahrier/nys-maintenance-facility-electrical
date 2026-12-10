@@ -11,4 +11,4 @@ Use this in place of the seven-sheet entry once the job-level set is published. 
 
 **Interview talking point.** I chose 3-pole transfer switches. With the neutral solid from the service through both transfer switches to the generator, the generator is not a separately derived system, so the neutral is bonded to ground only at the service. Bonding it again at the generator, as the 60% detail did, puts neutral current on the grounding conductors and conduits. 4-pole switches would make the generator separately derived, with its own bond and grounding electrode, at about $6,000 more and with neutral contacts to maintain; at 208 V there was no ground-fault protection reason to need them.
 
-Replace [Month Year] with the month you publish, and keep the AutoCAD claim only after the DXFs are built into DWG sheets in AutoCAD.
+Replace [Month Year] with the month you publish.
