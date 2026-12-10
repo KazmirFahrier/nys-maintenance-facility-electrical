@@ -1,4 +1,4 @@
-Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc131922).
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc60522).
 AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
 AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
 
@@ -94,4 +94,14 @@ Xref name                         Xref Type    Path
 Total Xref(s): 0
 
 Command: nil
+
+Command: (setq st (ssget "X" (quote ((0 . "ACAD_TABLE") (410 . "Model")))))
+nil
+
+Command: (princ (strcat "\nCOUNT TABLES IN MODEL: " (itoa (if st (sslength st) 0))))
+
+COUNT TABLES IN MODEL: 0"\nCOUNT TABLES IN MODEL: 0"
+
+Command: (if st (foreach x (entget (ssname st 0)) (if (and (member (car x) (quote (1 2 3 300 301 302 303 304))) (= (type (cdr x)) (quote STR))) (princ (strcat "\nTABLE TEXT " (itoa (car x)) " " (cdr x))))))
+nil
 

@@ -29,23 +29,25 @@ If the brief changes, update the model in `src/`, rebuild the sheets and run `re
 ## 2. AutoCAD file checks
 
 Each DWG was opened in AutoCAD 2027 (accoreconsole) after it was saved, and the build ran AUDIT, listed the
-xrefs, and counted the annotative text in model space. The results below are read from `build/log/`.
+xrefs, and counted the annotative text and COUNT tables in model space. The results below are read from `build/log/`.
 
-| Drawing | AUDIT | Xrefs (type, path) | Annotative text in model space |
-| --- | --- | --- | ---: |
-| E-001_Symbols_Notes_Index | 0 errors, 0 fixed | none | 0 |
-| E-101_Lighting_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 7 |
-| E-102_Power_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 13 |
-| E-102_Power_Plan_R1_Record | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 14 |
-| E-501_Details | 0 errors, 0 fixed | none | 0 |
-| E-601_One_Line | 0 errors, 0 fixed | none | 0 |
-| E-602_Schedules | 0 errors, 0 fixed | none | 0 |
-| ED-101_Demolition_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 4 |
-| X-FLOOR | 0 errors, 0 fixed | none | 0 |
+| Drawing | AUDIT | Xrefs (type, path) | Annotative text in model space | COUNT tables |
+| --- | --- | --- | ---: | ---: |
+| E-001_Symbols_Notes_Index | 0 errors, 0 fixed | none | 0 | 0 |
+| E-101_Lighting_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 7 | 1 |
+| E-102_Power_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 13 | 1 |
+| E-102_Power_Plan_R1_Record | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 14 | 1 |
+| E-501_Details | 0 errors, 0 fixed | none | 0 | 0 |
+| E-601_One_Line | 0 errors, 0 fixed | none | 0 | 0 |
+| E-602_Schedules | 0 errors, 0 fixed | none | 0 | 0 |
+| ED-101_Demolition_Plan | 0 errors, 0 fixed | X-FLOOR (attach, X-FLOOR.dwg) | 4 | 1 |
+| X-FLOOR | 0 errors, 0 fixed | none | 0 | 0 |
 
 All files audit clean. The plan sheets attach the floor plan as
 a relative xref, so the set opens from any folder. Sheets with no model-space text keep their
-notes in paper space, so 0 is expected there.
+notes in paper space, so 0 is expected there. Each plan sheet carries one COUNT table, made by AutoCAD's
+COUNTTABLE command during the build and placed in model space left of the plan, outside the viewport, so it is in
+the DWG but not on the plotted sheet.
 
 ## 3. Take-off cross-check
 

@@ -92,7 +92,7 @@ Division 26 sections:
 | Annotative text | Plan notes are annotative at 1/8" = 1'-0" (counts per sheet in the audit log) |
 | Paper-space layouts | Each sheet is a 24 x 36 in. (ARCH D) layout with the title block and a 1/8" = 1'-0" viewport |
 | Monochrome plot style | Every PDF is plotted with monochrome.ctb |
-| COUNT take-offs | The take-off tables on ED-101, E-101 and E-102 count the blocks, and AutoCAD's count during the build matches every row |
+| COUNT take-offs | Each plan DWG (ED-101, E-101, E-102 and the record sheet) carries an AutoCAD COUNT table in model space beside the plan; the take-off tables on the sheets count the same blocks, and AutoCAD's count during the build matches every row |
 | Record drawing | E-102 R1 shows the as-built changes with a revision cloud, delta and revision block |
 
 ## How the set is built
@@ -100,7 +100,8 @@ Division 26 sections:
 `src/design.py` is the design model: loads, circuits, panels and every sizing rule. `src/floor.py`,
 `src/plans.py` and `src/diagrams.py` write each sheet as DXF with ezdxf, using the sheet template in
 `src/cad.py` (title block, layers, text styles). AutoCAD Electrical 2027 then runs `acad/sheet.scr` on each
-sheet through accoreconsole: it sets the annotation scale, makes the notes annotative, counts the blocks, saves
+sheet through accoreconsole: it sets the annotation scale, makes the notes annotative, counts the blocks, places
+a COUNT table beside each plan, saves
 the DWG and plots the PDF. `acad/audit.scr` runs AUDIT on every DWG. `src/reports.py` writes every document in
 `docs/` and this README from the same model, so a design change flows through the drawings, the calculations
 and the estimate together, and it stops if any design check fails.

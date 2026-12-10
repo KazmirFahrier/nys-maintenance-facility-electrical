@@ -260,3 +260,17 @@ Handholes HH-1 to HH-4 on ES-101 are 17 x 30 in. (Tier 15), above the angle-pull
 ## 9. Coordination and arc flash
 
 Part of the 90% package, once the devices are final. The device choices in this package are the ones review comment 2 found cannot coordinate.
+
+## 10. Energy and cost (preliminary)
+
+**Inputs:** the existing fixtures from the survey and this package's lighting layout; 3,120 h a year in the garage and 2,600 h in the office wing, with the sensors cutting those hours to 70% and 80%; exits and emergency units on 8,760 h; $0.16/kWh and $15.58/kW-month (assumed, as in the 90% memo).  
+**Method:** connected kW times hours, before and after, the method of the energy memo.  
+**Result:** interior lighting falls from 11.8 kW to 5.8 kW and from 35,884 to 13,030 kWh a year, about $4,781 a year in energy and demand charges. The office layout here is the one review comment 8 found over the lighting power allowance, so the office figure falls further at 90%. Lot lighting, EV charging energy, demand charges and the simple payback follow in the 90% [energy and cost memo](energy-memo.md).  
+**Shown on:** no sheet at 60%; the 90% memo carries the final figures.
+
+| Area | Existing kW | Existing kWh/yr | New kW | New kWh/yr |
+| --- | ---: | ---: | ---: | ---: |
+| Repair garage (100) | 9.62 | 30,008 | 4.44 | 9,697 |
+| Office and crew wing | 2.16 | 5,613 | 1.28 | 2,658 |
+| Exits, emergency units, exterior egress | 0.030 | 263 | 0.077 | 675 |
+| **Total** | **11.81** | **35,884** | **5.79** | **13,030** |

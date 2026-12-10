@@ -1,4 +1,4 @@
-Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc40323).
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc55923).
 AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
 AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
 
@@ -88,11 +88,11 @@ _.-SCALELISTEDIT Enter option [?/Add/Delete/Reset/Exit] <Add>: _R Reset scale li
 Enter option [?/Add/Delete/Reset/Exit] <Add>: _E
 Command: nil
 
-Command: (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0)
-1.0
+Command: (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0 rmin nil)
+nil
 
-Command: (if ss (repeat (sslength ss) (setq d (entget (ssname ss i)) i (1+ i)) (if (> (cdr (assoc 41 d)) 0.0) (setq r (max r (/ (cdr (assoc 45 d)) (cdr (assoc 41 d))))))))
-1.0
+Command: (if ss (repeat (sslength ss) (setq d (entget (ssname ss i)) i (1+ i)) (if (> (cdr (assoc 41 d)) 0.0) (progn (setq q (/ (cdr (assoc 45 d)) (cdr (assoc 41 d))) r (max r q)) (if (and (> q 1.5) (/= (cdr (assoc 69 d)) 1)) (setq rmin (if rmin (min rmin q) q)))))))
+nil
 
 Command: (setq sc (cond ((equal r 96.0 0.05) "1/8\" = 1'-0\"") ((equal r 48.0 0.05) "1/4\" = 1'-0\"") ((equal r 240.0 0.05) "1\" = 20'")))
 nil
@@ -103,12 +103,43 @@ nil
 Command: (if sc (progn (setvar "TILEMODE" 1) (setvar "CANNOSCALE" sc)))
 nil
 
+Command: (setq nconv 0)
+0
+
+Command: (defun jl-just (j72 j73) (cond ((and (= j72 0) (= j73 0)) nil) ((and (= j72 1) (= j73 0)) "_C") ((and (= j72 2) (= j73 0)) "_R") ((= j72 4) "_M") ((and (= j72 0) (= j73 1)) "_BL") ((and (= j72 1) (= j73 1)) "_BC") ((and (= j72 2) (= j73 1)) "_BR") ((and (= j72 0) (= j73 2)) "_ML") ((and (= j72 1) (= j73 2)) "_MC") ((and (= j72 2) (= j73 2)) "_MR") ((and (= j72 0) (= j73 3)) "_TL") ((and (= j72 1) (= j73 3)) "_TC") ((and (= j72 2) (= j73 3)) "_TR") (T "_MC")))
+JL-JUST
+
+Command: (defun jl-conv (e / d tl h rot str wf sty just ap ne) (setq d (entget e) tl (cdr (assoc 8 d))) (if (wcmatch (strcase tl) "E-*,A-AREA-IDEN") (progn (setq h (/ (cdr (assoc 40 d)) r) rot (* 180.0 (/ (cdr (assoc 50 d)) pi)) str (cdr (assoc 1 d)) wf (if (assoc 41 d) (cdr (assoc 41 d)) 1.0) sty (if (wcmatch (strcase (cdr (assoc 7 d))) "*-B") "E-ANNO-B" "E-ANNO") just (jl-just (if (assoc 72 d) (cdr (assoc 72 d)) 0) (if (assoc 73 d) (cdr (assoc 73 d)) 0)) ap (if just (cdr (assoc 11 d)) (cdr (assoc 10 d)))) (setvar "CLAYER" tl) (if just (command "_.-TEXT" "_S" sty "_J" just ap h rot str) (command "_.-TEXT" "_S" sty ap h rot str)) (setq ne (entget (entlast)) ne (subst (cons 41 wf) (assoc 41 ne) ne)) (foreach g (quote (6 62 370 420)) (if (assoc g d) (setq ne (if (assoc g ne) (subst (assoc g d) (assoc g ne) ne) (append ne (list (assoc g d))))))) (entmod ne) (entdel e) T)))
+JL-CONV
+
+Command: (if (and sc rmin (equal r rmin 0.05)) (progn (command "_.-STYLE" "E-ANNO" "arial.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N") (command "_.-STYLE" "E-ANNO-B" "arialbd.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N") (setq ss (ssget "X" (quote ((0 . "TEXT") (410 . "Model")))) i 0) (if ss (repeat (sslength ss) (if (jl-conv (ssname ss i)) (setq nconv (1+ nconv))) (setq i (1+ i)))) (setvar "CLAYER" "0")))
+nil
+
+Command: (princ (strcat "\nANNOTATIVE TEXT CONVERTED: " (itoa nconv)))
+
+ANNOTATIVE TEXT CONVERTED: 0"\nANNOTATIVE TEXT CONVERTED: 0"
+
+Command: (setq ss (ssget "X" '((0 . "INSERT") (410 . "Model"))) i 0 cnt nil)
+nil
+
+Command: (if ss (repeat (sslength ss) (setq nm (cdr (assoc 2 (entget (ssname ss i)))) i (1+ i)) (if (assoc nm cnt) (setq cnt (subst (cons nm (1+ (cdr (assoc nm cnt)))) (assoc nm cnt) cnt)) (setq cnt (cons (cons nm 1) cnt)))))
+nil
+
+Command: (foreach p cnt (princ (strcat "\nCOUNT " (car p) " " (itoa (cdr p)))))
+nil
+
+Command: (if (assoc "X-BASE" cnt) (progn (setq tm0 (getvar "TILEMODE")) (setvar "TILEMODE" 1) (command "_.ZOOM" "_E") (setq e0 (entlast) mn (getvar "EXTMIN") mx (getvar "EXTMAX") k (if (> r 1.0) r 1.0)) (setq tp (if (and (< (abs (car mn)) 1e9) (< (abs (cadr mx)) 1e9)) (list (- (car mn) (* 30.0 k)) (cadr mx) 0.0) (list (* -30.0 k) 0.0 0.0))) (command "_.COUNTTABLE" "" tp) (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command ""))) (if (> (getvar "CMDACTIVE") 0) (command)) (setq et (entlast)) (if (and et (not (equal et e0)) (= (cdr (assoc 0 (entget et))) "ACAD_TABLE")) (progn (command "_.SCALE" et "" tp k) (princ (strcat "\nCOUNT TABLE PLACED " (rtos (car tp) 2 0) "," (rtos (cadr tp) 2 0) " SCALE " (rtos k 2 0)))) (princ "\nCOUNT TABLE NOT PLACED")) (setvar "TILEMODE" tm0)))
+nil
+
 Command: (princ (strcat "\nSHEET " lay "  VIEWPORT SCALE 1:" (rtos r 2 1) "  ANNOTATION SCALE " (getvar "CANNOSCALE")))
 
 SHEET E-001  VIEWPORT SCALE 1:1  ANNOTATION SCALE 1:1"\nSHEET E-001  VIEWPORT SCALE 1:1  ANNOTATION SCALE 1:1"
 
 Command: (setvar "CTAB" lay)
 "E-001"
+
+Command: (if (> nconv 0) (progn (command "_.MSPACE") (setq vs (ssget "X" (list (quote (0 . "VIEWPORT")) (cons 410 lay))) i 0) (if vs (repeat (sslength vs) (setq d (entget (ssname vs i)) i (1+ i) id (cdr (assoc 69 d))) (if (and id (> id 1)) (progn (setvar "CVPORT" id) (setvar "CANNOSCALE" sc) (princ (strcat "\nVIEWPORT " (itoa id) " ANNOTATION SCALE " (getvar "CANNOSCALE"))))))) (command "_.PSPACE")))
+nil
 
 Command: (command "_.ZOOM" "_E")
 _.ZOOM
@@ -129,7 +160,7 @@ PLOT STYLE NYS-E-Monochrome.ctb"\nPLOT STYLE NYS-E-Monochrome.ctb"
 Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" ctb "_Y" "_N" "_N" "_N" (strcat pre "..\\pdf\\" b ".pdf") "_Y" "_Y")
 _.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
 Enter a layout name or [?] <E-001>: E-001 Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: NYS-E-Monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
-Enter file name <C:\Users\Public\SVMF\job-level\runs\20261209-155516\60\dxf\E-001_Symbols_Notes_Index-E-001.pdf>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\60\dxf\..\pdf\E-001_Symbols_Notes_Index.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+Enter file name <C:\Users\Public\SVMF\job-level\runs\20261210-073435\60\dxf\E-001_Symbols_Notes_Index-E-001.pdf>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\60\dxf\..\pdf\E-001_Symbols_Notes_Index.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
 
 Plotting viewport 1.
 CoreHeartBeat
@@ -139,7 +170,7 @@ Command: nil
 Command: (command "_.SAVEAS" "2018" (strcat pre "..\\dwg\\" b ".dwg"))
 _.SAVEAS
 Current file format: AutoCAD 2018 Drawing
-Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261209-155516\60\dxf\E-001_Symbols_Notes_Index.dwg>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\60\dxf\..\dwg\E-001_Symbols_Notes_Index.dwg
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261210-073435\60\dxf\E-001_Symbols_Notes_Index.dwg>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\60\dxf\..\dwg\E-001_Symbols_Notes_Index.dwg
 Command: nil
 
 Command: (princ "\nSHEET DONE")

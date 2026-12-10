@@ -28,6 +28,9 @@ import jl_model as JM
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE = "NYS-E-Monochrome.ctb"
+# Each plan sheet (one that attaches X-BASE) gets an AutoCAD COUNT table in model space, beside the plan and
+# outside every viewport (jl_sheet.scr, COUNTTABLE). Sheets built before the tables were added have none.
+REQUIRE_COUNT_TABLE = True
 
 
 def tool(name):
@@ -132,6 +135,7 @@ def check(run, stage, build_log):
             if not reopened or not reopened.group(1).lower().endswith("\\dwg\\x-base.dwg"):
                 bad.append("X-BASE not loaded when reopened")
         ann = re.search(r"^ANNOTATIVE TEXT CONVERTED: (\d+)", t, re.M)
+        ann_re = re.search(r"^ANNOTATIVE TEXT IN MODEL: (\d+)", a, re.M)
         acad_n = {m.group(1): int(m.group(2)) for m in re.finditer(r"^COUNT (\S+) (\d+)", t, re.M)}
         dxf_n = dxf_counts(ROOT / "dwg" / stage / f"{stem}.dxf")
         miss = sorted(k for k in set(acad_n) | set(dxf_n) if acad_n.get(k, 0) != dxf_n.get(k, 0))
@@ -139,6 +143,18 @@ def check(run, stage, build_log):
             bad.append("no AutoCAD block count")
         elif miss:
             bad.append("block counts differ from the DXF: " + ", ".join(miss[:5]))
+        if ann and (not ann_re or ann_re.group(1) != ann.group(1)):
+            bad.append(f"annotative text: {ann.group(1)} converted, "
+                       f"{ann_re.group(1) if ann_re else 'none'} found in the reopened DWG")
+        placed = re.search(r"^COUNT TABLE PLACED (\S+) SCALE (\d+)", t, re.M)
+        tables = re.search(r"^COUNT TABLES IN MODEL: (\d+)", a, re.M)
+        cells = re.findall(r"^TABLE TEXT \d+ (.*?)(?:\"\\n.*)?$", a, re.M)
+        named = sorted(k for k in dxf_n if any(k == c.strip() for c in cells))
+        if REQUIRE_COUNT_TABLE and "X-BASE" in dxf_n:
+            if not placed:
+                bad.append("no COUNT table placed")
+            elif not tables or tables.group(1) != "1":
+                bad.append(f"COUNT tables in the reopened DWG: {tables.group(1) if tables else 'none'}")
         fails += [f"{stage}% {num}: {b}" for b in bad]
         rows.append({
             "sheet": num, "file": stem,
@@ -151,6 +167,9 @@ def check(run, stage, build_log):
             "style": style.group(1) if style else "?",
             "annotative": int(ann.group(1)) if ann else None,
             "counted": f"{sum(acad_n.values())} in {len(acad_n)} blocks, {len(miss)} differ" if acad_n else "-",
+            "annotative_reopened": int(ann_re.group(1)) if ann_re else None,
+            "count_table": (f"yes, {len(named)} block names listed" if placed and tables and tables.group(1) == "1"
+                            else "-"),
             "ok": not bad,
         })
     stamp = run.name
@@ -205,20 +224,26 @@ def build_log_md():
              "Each DXF in this folder was opened in the AutoCAD Core Console (accoreconsole.exe, installed with "
              "AutoCAD Electrical 2027) by "
              "[build_jl.ps1](../acad/build_jl.ps1), audited and fixed, given its annotation scale, plotted with "
-             f"{STYLE} and saved as an AutoCAD 2018 DWG; each DWG was then opened again read-only and audited, "
-             "and its xrefs listed. The table is read from the console logs in [logs/](logs/).", ""]
+             f"{STYLE} and saved as an AutoCAD 2018 DWG. On each single-scale sheet the model-space notes and room "
+             "names became annotative text at the sheet scale, and the viewport took the same annotation scale. "
+             "AutoCAD counted every block in model space, and the count had to match the DXF the sheet was built "
+             "from. Each plan sheet got a COUNT table (COUNTTABLE) in model space, left of the plan and outside the "
+             "viewport, so it is in the DWG but not on the plot. Each DWG was then opened again read-only, audited, "
+             "its xrefs listed and its annotative text and COUNT table counted. The table is read from the console "
+             "logs in [logs/](logs/).", ""]
     for s in sums:
         n_ok = sum(r["ok"] for r in s["sheets"])
         lines += [f"## {s['stage']}% set", "",
                   f"Run {s['run']}, {s['version'] or 'AutoCAD version not reported'}. {n_ok} of {len(s['sheets'])} "
                   f"sheets passed every check. Set PDF: [{s['set_pdf']['file']}](../milestones/{s['stage']}/"
                   f"{s['set_pdf']['file']}), {s['set_pdf']['pages']} pages, {s['set_pdf']['mb']} MB.", "",
-                  "| Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | Plot style |",
-                  "| --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- |"]
+                  "| Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | COUNT table | Plot style |",
+                  "| --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- |"]
         for r in s["sheets"]:
             lines.append(f"| [{r['sheet']}]({s['stage']}/{r['file']}.dwg) | {r['dwg_kb']} KB | {r['pdf']} | "
                          f"{r['audit_built']} | {r['audit_reopened']} | {r['xref']} | {r['scale']} | "
-                         f"{'-' if r.get('annotative') is None else r['annotative']} | {r.get('counted', '-')} | {r['style']} |")
+                         f"{'-' if r.get('annotative') is None else r['annotative']} | {r.get('counted', '-')} | "
+                         f"{r.get('count_table', '-')} | {r['style']} |")
         lines.append("")
     (ROOT / "dwg" / "autocad-build-log.md").write_text("\n".join(lines), encoding="utf-8")
     print("wrote dwg/autocad-build-log.md")

@@ -24,7 +24,7 @@ it is there but a method the brief names was replaced. **Gap** means it is missi
 | Bid form, lump-sum base bid and one add alternate (two more chargers), estimate priced from drawing counts | [docs/bid-form.md](../docs/bid-form.md), [docs/engineers-estimate.md](../docs/engineers-estimate.md), [docs/takeoff.csv](../docs/takeoff.csv) | Pass |
 | Energy memo, submittal review log, record-drawing revision of one sheet (E-102 R1 with clouds and revision block) | [docs/](../docs/), E-102_Power_Plan_R1_Record | Pass |
 | AutoCAD practice: floor plan as an xref, NCS layers with -D/-E/-N, attribute blocks, annotative text, paper-space layouts, monochrome plot style | [dwg/](../dwg/), [docs/audit-log.md](../docs/audit-log.md) | Pass |
-| COUNT tables for take-offs | Blocks were counted in AutoCAD and matched to the take-off (0 mismatches), but no COUNT table is placed in the drawings | **Gap** |
+| COUNT tables for take-offs | A COUNT table (COUNTTABLE) in model space beside the plan in ED-101, E-101, E-102 and E-102 R1; blocks counted in AutoCAD and matched to the take-off (0 mismatches) | Pass |
 | README opens with the project description, labelled self-directed, links the repository; DWG, PDF and calculations published | [README.md](../README.md) | Pass |
 | IES illuminance by lumen method or DIALux evo | Lumen method | Pass |
 
@@ -38,7 +38,7 @@ it is there but a method the brief names was replaced. **Gap** means it is missi
 | Four milestone sets, each a complete package with a transmittal; 30% survey, existing one-line, two transfer-switch concepts, site plan, utility request | [milestones/](milestones/) | Pass |
 | Estimate at every milestone with 20, 15, 10 and 5% contingency, compared with the $1.5M budget; escalation, allowance, value-engineering options | [bid/](bid/) | Pass |
 | Estimate priced with RSMeans and the Albany city cost index | Assumed unit costs; labor checked at the Albany County prevailing wage | **Partial** |
-| Studies at every milestone: load, short circuit, coordination, arc flash, generator sizing, voltage drop, raceway and box fill, grounding, lighting, energy and cost | [calcs/](calcs/) | Pass |
+| Studies at every milestone: load, short circuit, coordination, arc flash, generator sizing, voltage drop, raceway and box fill, grounding, lighting, energy and cost | [calcs/](calcs/); the energy estimate starts at 60% and the full memo follows at 90% | Pass |
 | Study tools the brief names: Eaton FC2, manufacturers' coordination and generator-sizing software, DIALux evo | Hand methods in Python (point-to-point, published curves, step loading, point-by-point); each package lists the open check | **Partial** |
 | 34 specification sections numbered and titled as in MF24, plus the 60% outline | [specs/](specs/) | Pass |
 | Contract E bid form: base bid, Alternates E-1 and E-2, unit prices (trench, PCB ballast), National Grid allowance, prevailing wage, participation goals | [bid/bid-form.md](bid/bid-form.md) | Pass |
@@ -46,19 +46,22 @@ it is there but a method the brief names was replaced. **Gap** means it is missi
 | Construction phase: 4 submittal reviews, 3 RFIs, change order for 80 ft of trench, method of procedure, testing and closeout | [construction/](construction/) | Pass |
 | Portfolio folders milestones/, dwg/, calcs/, specs/, bid/, reviews/, construction/ and a README that says the data are fictional and lists tools and code basis | this folder | Pass |
 | AutoCAD build of every sheet: audit, xref, plot style, 2018 DWG | [dwg/autocad-build-log.md](dwg/autocad-build-log.md) (62 sheets and 4 base plans pass) | Pass |
-| Annotative text on the plan sheets (Tab 1 AutoCAD practice) | Annotation scale is set per sheet, but the notes are not yet annotative objects | **Gap** |
-| COUNT take-off in AutoCAD | Quantities come from the design model that draws the sheets; AutoCAD has not yet counted the job-level drawings | **Gap** |
+| Annotative text on the plan sheets (Tab 1 AutoCAD practice) | Notes and room names on every single-scale plan are annotative text at the sheet scale, and still annotative when the DWG is reopened ([dwg/autocad-build-log.md](dwg/autocad-build-log.md)) | Pass |
+| COUNT take-off in AutoCAD | AutoCAD counted every block in all 62 DWGs and matched each DXF; each plan DWG carries a COUNT table (29 in all) | Pass |
 
-## Closing the gaps
+## How the gaps were closed
 
-The three gaps are all in the AutoCAD build and need the Windows VM:
+The first audit found three AutoCAD gaps. All three were closed by rebuilding both sets in AutoCAD Electrical 2027:
 
-1. [acad/jl_sheet.scr](acad/jl_sheet.scr) has been changed to convert the model-space notes and room names on single-scale
-   sheets to annotative text at the sheet scale, and logs a block count for every sheet; it has not run in AutoCAD yet.
-   [src/jl_collect.py](src/jl_collect.py) fails a sheet whose AutoCAD count differs from its DXF.
-2. A COUNT table (COUNTTABLE, AutoCAD 2022 and later) goes into model space beside the plan in each plan DWG of
-   both sets, outside the viewport so the plotted sheets do not change.
-3. Both sets are then rebuilt and re-checked, and this page is updated.
+1. [acad/jl_sheet.scr](acad/jl_sheet.scr) converts the model-space notes and room names on single-scale sheets to
+   annotative text at the sheet scale and gives the viewport the same annotation scale. The reopened DWGs keep it.
+2. AutoCAD counts every block on every sheet, and [src/jl_collect.py](src/jl_collect.py) fails a sheet whose count
+   differs from its DXF. None did.
+3. Each plan DWG gets a COUNT table (COUNTTABLE) in model space, left of the plan and outside the viewport: 29 in the
+   job-level sets and 4 in the seven-sheet set.
+
+Every plotted sheet of both sets was compared with the build before these changes, and none changed by a pixel.
+The second pass also found that the 60% study package had no energy and cost study; it now has a preliminary one.
 
 The two partial items need licensed data or software that is not available here (RSMeans, Eaton FC2,
 manufacturers' tools, DIALux evo). They are disclosed in each estimate and study package.

@@ -38,10 +38,10 @@ December 2026 · github.com/KazmirFahrier/nys-maintenance-facility-electrical
 | 10 sections | docs/specifications: 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26, 26 27 43, 26 51 19 |
 | $421,500 | Base bid in docs/engineers-estimate.md. Quantities come from the block take-offs, which AutoCAD's own block count matches (docs/takeoff.csv) |
 
-A note on "COUNT take-offs": the take-off tables on the sheets are counted from the drawing blocks, and the
-build has AutoCAD count every block in each DWG as a check. AutoCAD's interactive COUNT palette gives the same
-numbers when a DWG is opened, so the wording holds. If an interviewer asks, say the counts were generated from
-the blocks and checked in AutoCAD.
+A note on "COUNT take-offs": the take-off tables on the sheets are counted from the drawing blocks, the build
+has AutoCAD count every block in each DWG as a check, and each plan DWG carries a COUNT table that AutoCAD's
+COUNTTABLE command placed beside the plan. If an interviewer asks, say the counts were generated from the blocks
+and checked in AutoCAD, with AutoCAD's own COUNT table in each plan drawing.
 
 ## Cover letter sentence
 

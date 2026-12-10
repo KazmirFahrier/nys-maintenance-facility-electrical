@@ -517,7 +517,9 @@ def estimate_doc(st, T, prev=None):
             "- **Quantities** come from the design model that draws the sheets: luminaires, devices and equipment by "
             "count, conduit and wire by routed length plus 10 ft of make-up for each feeder and 6 ft for each branch "
             "circuit, branch-circuit conduit at 70 % of the circuit length for shared home runs, trenches by "
-            "measured length. The full takeoff is in the CSV next to this file.",
+            "measured length. The full takeoff is in the CSV next to this file. AutoCAD counted the blocks in every "
+            "DWG during the build and matched the drawings block for block, and each plan DWG carries a COUNT table "
+            "(dwg/autocad-build-log.md).",
             "- **Unit costs are assumptions.** The brief calls for RSMeans unit costs adjusted with the Albany city "
             "cost index. RSMeans was not available, so material prices are typical mid-2024 distributor prices and "
             "labor units are typical installation hours, both set by judgment. Replace them with RSMeans "

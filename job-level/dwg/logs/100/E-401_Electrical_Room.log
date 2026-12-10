@@ -1,4 +1,4 @@
-Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc117882).
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc54725).
 AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
 AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
 
@@ -32,7 +32,7 @@ Substituting [simplex.shx] for [LiberationMono-BoldItalic.ttf].
 Substituting [simplex.shx] for [LiberationMono-Italic.ttf].
 
 Resolve Xref "X-BASE": X-BASE.dwg
-"X-BASE" loaded: C:\Users\Public\SVMF\job-level\runs\20261209-155516\100\dxf\X-BASE.dwg
+"X-BASE" loaded: C:\Users\Public\SVMF\job-level\runs\20261210-073435\100\dxf\X-BASE.dwg
 "X-BASE" reference file may have changed since host drawing was last saved.
 Regenerating layout.
 Regenerating model.
@@ -93,11 +93,11 @@ _.-SCALELISTEDIT Enter option [?/Add/Delete/Reset/Exit] <Add>: _R Reset scale li
 Enter option [?/Add/Delete/Reset/Exit] <Add>: _E
 Command: nil
 
-Command: (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0)
-1.0
+Command: (setq ss (ssget "X" '((0 . "VIEWPORT"))) i 0 r 1.0 rmin nil)
+nil
 
-Command: (if ss (repeat (sslength ss) (setq d (entget (ssname ss i)) i (1+ i)) (if (> (cdr (assoc 41 d)) 0.0) (setq r (max r (/ (cdr (assoc 45 d)) (cdr (assoc 41 d))))))))
-48.0
+Command: (if ss (repeat (sslength ss) (setq d (entget (ssname ss i)) i (1+ i)) (if (> (cdr (assoc 41 d)) 0.0) (progn (setq q (/ (cdr (assoc 45 d)) (cdr (assoc 41 d))) r (max r q)) (if (and (> q 1.5) (/= (cdr (assoc 69 d)) 1)) (setq rmin (if rmin (min rmin q) q)))))))
+nil
 
 Command: (setq sc (cond ((equal r 96.0 0.05) "1/8\" = 1'-0\"") ((equal r 48.0 0.05) "1/4\" = 1'-0\"") ((equal r 240.0 0.05) "1\" = 20'")))
 "1/4\" = 1'-0\""
@@ -110,13 +110,511 @@ Regenerating model - caching viewports.
 CoreHeartBeat
 "1/4\" = 1'-0\""
 
+Command: (setq nconv 0)
+0
+
+Command: (defun jl-just (j72 j73) (cond ((and (= j72 0) (= j73 0)) nil) ((and (= j72 1) (= j73 0)) "_C") ((and (= j72 2) (= j73 0)) "_R") ((= j72 4) "_M") ((and (= j72 0) (= j73 1)) "_BL") ((and (= j72 1) (= j73 1)) "_BC") ((and (= j72 2) (= j73 1)) "_BR") ((and (= j72 0) (= j73 2)) "_ML") ((and (= j72 1) (= j73 2)) "_MC") ((and (= j72 2) (= j73 2)) "_MR") ((and (= j72 0) (= j73 3)) "_TL") ((and (= j72 1) (= j73 3)) "_TC") ((and (= j72 2) (= j73 3)) "_TR") (T "_MC")))
+JL-JUST
+
+Command: (defun jl-conv (e / d tl h rot str wf sty just ap ne) (setq d (entget e) tl (cdr (assoc 8 d))) (if (wcmatch (strcase tl) "E-*,A-AREA-IDEN") (progn (setq h (/ (cdr (assoc 40 d)) r) rot (* 180.0 (/ (cdr (assoc 50 d)) pi)) str (cdr (assoc 1 d)) wf (if (assoc 41 d) (cdr (assoc 41 d)) 1.0) sty (if (wcmatch (strcase (cdr (assoc 7 d))) "*-B") "E-ANNO-B" "E-ANNO") just (jl-just (if (assoc 72 d) (cdr (assoc 72 d)) 0) (if (assoc 73 d) (cdr (assoc 73 d)) 0)) ap (if just (cdr (assoc 11 d)) (cdr (assoc 10 d)))) (setvar "CLAYER" tl) (if just (command "_.-TEXT" "_S" sty "_J" just ap h rot str) (command "_.-TEXT" "_S" sty ap h rot str)) (setq ne (entget (entlast)) ne (subst (cons 41 wf) (assoc 41 ne) ne)) (foreach g (quote (6 62 370 420)) (if (assoc g d) (setq ne (if (assoc g ne) (subst (assoc g d) (assoc g ne) ne) (append ne (list (assoc g d))))))) (entmod ne) (entdel e) T)))
+JL-CONV
+
+Command: (if (and sc rmin (equal r rmin 0.05)) (progn (command "_.-STYLE" "E-ANNO" "arial.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N") (command "_.-STYLE" "E-ANNO-B" "arialbd.ttf" "_A" "_Y" "_N" "0" "0.85" "0" "_N" "_N") (setq ss (ssget "X" (quote ((0 . "TEXT") (410 . "Model")))) i 0) (if ss (repeat (sslength ss) (if (jl-conv (ssname ss i)) (setq nconv (1+ nconv))) (setq i (1+ i)))) (setvar "CLAYER" "0")))
+_.-STYLE Enter name of text style or [?] <OpenSans>: E-ANNO
+New style.
+Specify font name or font filename (for SHX) <txt>: arial.ttf Specify height of text or [Annotative] <0'-0">: _A Create annotative text style [Yes/No] <Yes>: _Y Match text orientation to layout? [Yes/No] <No>: _N Specify height of text or [Annotative] <0'-0">: 0 Specify width factor <1.0000>: 0.85
+Specify obliquing angle <0.00>: 0 Display text backwards? [Yes/No] <No>: _N Display text upside-down? [Yes/No] <No>: _N
+"E-ANNO" is now the current text style.
+
+Command: _.-STYLE Enter name of text style or [?] <E-ANNO>: E-ANNO-B
+New style.
+Specify font name or font filename (for SHX) <txt>: arialbd.ttf Specify height of text or [Annotative] <0'-0">: _A Create annotative text style [Yes/No] <Yes>: _Y Match text orientation to layout? [Yes/No] <No>: _N Specify height of text or [Annotative] <0'-0">: 0 Specify width factor <1.0000>: 0.85
+Specify obliquing angle <0.00>: 0 Display text backwards? [Yes/No] <No>: _N Display text upside-down? [Yes/No] <No>: _N
+"E-ANNO-B" is now the current text style.
+
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  10'-0"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  10'-0"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-2 1/2">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: BAY 4
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: BAY 3
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: BAY 2
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: BAY 1
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  10'-0"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-2 1/2">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 109
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: RADIO / IT
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 103
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: MECHANICAL
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 108
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: RECORDS / OFFICE
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 107
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: SUPERVISOR
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 106
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: CREW ROOM
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 105
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: TOILET
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: WOMEN'S LOCKER
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 104
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: TOILET
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: MEN'S LOCKER
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 102
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: ELECTRICAL
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: 101
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.09375
+Specify rotation angle of text <0.00>: 0
+Enter text: CORRIDOR
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.125
+Specify rotation angle of text <0.00>: 0
+Enter text: 100
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-6"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO
+Current text style:  "E-ANNO-B"  Text height:  0'-4 1/2"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.125
+Specify rotation angle of text <0.00>: 0
+Enter text: REPAIR GARAGE (4 BAYS)
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-6"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-6"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/8">: 0.055
+Specify rotation angle of text <0.00>: 0
+Enter text: UPS-1 / RACK
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 5/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 5/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: DOOR OUT, PANIC HARDWARE
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: EUH-1, BOTTOM 7'-6" AFF
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: PP-2 (E)
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: SWBD (E)
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: WORKING SPACE
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 0
+Enter text: 7'-6" (MSB WIDTH)
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.06
+Specify rotation angle of text <0.00>: 90
+Enter text: 3'-0"
+Command: _.-TEXT
+Current text style:  "E-ANNO"  Text height:  0'-2 7/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO>: E-ANNO-B
+Current text style:  "E-ANNO"  Text height:  0'-6"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/8">: 0.07
+Specify rotation angle of text <90.00>: 0
+Enter text: LCP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: EP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _ML
+Specify middle-left point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: ATS-E
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: EVP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: PP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: LP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: SP-1
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MR
+Specify middle-right point of text:
+Specify paper height <0'-0 1/16">: 0.07
+Specify rotation angle of text <0.00>: 0
+Enter text: ATS-S
+Command: _.-TEXT
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _S
+Enter style name or [?] <E-ANNO-B>: E-ANNO-B
+Current text style:  "E-ANNO-B"  Text height:  0'-3 3/8"  Annotative:  Yes  Justify:  Left
+Specify start point of text or [Justify/Style]: _J Enter an option [Left/Center/Right/Align/Middle/Fit/TL/TC/TR/ML/MC/MR/BL/BC/BR]: _MC
+Specify middle point of text:
+Specify paper height <0'-0 1/16">: 0.08
+Specify rotation angle of text <0.00>: 0
+Enter text: MSB
+Command: "0"
+
+Command: (princ (strcat "\nANNOTATIVE TEXT CONVERTED: " (itoa nconv)))
+
+ANNOTATIVE TEXT CONVERTED: 43"\nANNOTATIVE TEXT CONVERTED: 43"
+
+Command: (setq ss (ssget "X" '((0 . "INSERT") (410 . "Model"))) i 0 cnt nil)
+nil
+
+Command: (if ss (repeat (sslength ss) (setq nm (cdr (assoc 2 (entget (ssname ss i)))) i (1+ i)) (if (assoc nm cnt) (setq cnt (subst (cons nm (1+ (cdr (assoc nm cnt)))) (assoc nm cnt) cnt)) (setq cnt (cons (cons nm 1) cnt)))))
+(("X-BASE" . 1))
+
+Command: (foreach p cnt (princ (strcat "\nCOUNT " (car p) " " (itoa (cdr p)))))
+
+COUNT X-BASE 1"\nCOUNT X-BASE 1"
+
+Command: (if (assoc "X-BASE" cnt) (progn (setq tm0 (getvar "TILEMODE")) (setvar "TILEMODE" 1) (command "_.ZOOM" "_E") (setq e0 (entlast) mn (getvar "EXTMIN") mx (getvar "EXTMAX") k (if (> r 1.0) r 1.0)) (setq tp (if (and (< (abs (car mn)) 1e9) (< (abs (cadr mx)) 1e9)) (list (- (car mn) (* 30.0 k)) (cadr mx) 0.0) (list (* -30.0 k) 0.0 0.0))) (command "_.COUNTTABLE" "" tp) (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command ""))) (if (> (getvar "CMDACTIVE") 0) (command)) (setq et (entlast)) (if (and et (not (equal et e0)) (= (cdr (assoc 0 (entget et))) "ACAD_TABLE")) (progn (command "_.SCALE" et "" tp k) (princ (strcat "\nCOUNT TABLE PLACED " (rtos (car tp) 2 0) "," (rtos (cadr tp) 2 0) " SCALE " (rtos k 2 0)))) (princ "\nCOUNT TABLE NOT PLACED")) (setvar "TILEMODE" tm0)))
+_.ZOOM
+Specify corner of window, enter a scale factor (nX or nXP), or
+[All/Center/Dynamic/Extents/Previous/Scale/Window/Object] <real time>: _E Regenerating model.
+
+Command: _.COUNTTABLE Enter block name(s) to include or [?] <all blocks>:
+Specify insertion point or [Layer]:
+Command: _HELP
+
+Command: _HELP
+
+Command: _HELP
+
+Command:
+Command: _.SCALE
+Select objects:   1 found
+
+Select objects:
+Specify base point:
+Specify scale factor or [Copy/Reference]: 48.00000000000001
+Command:
+COUNT TABLE PLACED -1512,1032 SCALE 481
+
 Command: (princ (strcat "\nSHEET " lay "  VIEWPORT SCALE 1:" (rtos r 2 1) "  ANNOTATION SCALE " (getvar "CANNOSCALE")))
 
 SHEET E-401  VIEWPORT SCALE 1:48  ANNOTATION SCALE 1/4" = 1'-0""\nSHEET E-401  VIEWPORT SCALE 1:48  ANNOTATION SCALE 1/4\" = 1'-0\""
 
 Command: (setvar "CTAB" lay)
 Restoring cached viewports - Regenerating layout.
+Regenerating 44 modified entities.
 "E-401"
+
+Command: (if (> nconv 0) (progn (command "_.MSPACE") (setq vs (ssget "X" (list (quote (0 . "VIEWPORT")) (cons 410 lay))) i 0) (if vs (repeat (sslength vs) (setq d (entget (ssname vs i)) i (1+ i) id (cdr (assoc 69 d))) (if (and id (> id 1)) (progn (setvar "CVPORT" id) (setvar "CANNOSCALE" sc) (princ (strcat "\nVIEWPORT " (itoa id) " ANNOTATION SCALE " (getvar "CANNOSCALE"))))))) (command "_.PSPACE")))
+_.MSPACE
+Command:
+VIEWPORT 2 ANNOTATION SCALE 1/4" = 1'-0"_.PSPACE
+Command: nil
 
 Command: (command "_.ZOOM" "_E")
 _.ZOOM
@@ -137,10 +635,11 @@ PLOT STYLE NYS-E-Monochrome.ctb"\nPLOT STYLE NYS-E-Monochrome.ctb"
 Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" ctb "_Y" "_N" "_N" "_N" (strcat pre "..\\pdf\\" b ".pdf") "_Y" "_Y")
 _.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
 Enter a layout name or [?] <E-401>: E-401 Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: NYS-E-Monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
-Enter file name <C:\Users\Public\SVMF\job-level\runs\20261209-155516\100\dxf\E-401_Electrical_Room-E-401.pdf>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\100\dxf\..\pdf\E-401_Electrical_Room.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+Enter file name <C:\Users\Public\SVMF\job-level\runs\20261210-073435\100\dxf\E-401_Electrical_Room-E-401.pdf>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\100\dxf\..\pdf\E-401_Electrical_Room.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
 Effective plotting area:  5.00 wide by 12.55 high
 
 Plotting viewport 2.
+CoreHeartBeat
 
 Plotting viewport 1.
 
@@ -149,7 +648,7 @@ Command: nil
 Command: (command "_.SAVEAS" "2018" (strcat pre "..\\dwg\\" b ".dwg"))
 _.SAVEAS
 Current file format: AutoCAD 2018 Drawing
-Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261209-155516\100\dxf\E-401_Electrical_Room.dwg>: C:\Users\Public\SVMF\job-level\runs\20261209-155516\100\dxf\..\dwg\E-401_Electrical_Room.dwg
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261210-073435\100\dxf\E-401_Electrical_Room.dwg>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\100\dxf\..\dwg\E-401_Electrical_Room.dwg
 Command: nil
 
 Command: (princ "\nSHEET DONE")

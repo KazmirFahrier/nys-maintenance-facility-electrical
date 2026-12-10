@@ -756,16 +756,17 @@ def study_package(st):
     if st == "30":
         items = [("load", sec_load(M, st)), ("ems", sec_ems(M)), ("concepts", sec_concepts()),
                  ("later", "## 4. Studies that start at 60 %\n\nShort circuit, generator sizing, voltage drop, "
-                           "raceway fill, grounding and lighting start in the 60 % package, once the 30 % concepts "
-                           "are decided. Coordination and arc flash follow in the 90 % package, after the devices "
-                           "are chosen.\n")]
+                           "raceway fill, grounding, lighting and a first energy estimate start in the 60 % package, "
+                           "once the 30 % concepts are decided. Coordination and arc flash follow in the 90 % package, "
+                           "after the devices are chosen, with the full energy and cost memo.\n")]
     elif st == "60":
         items = [("load", sec_load(M, st)), ("ems", sec_ems(M)), ("fault", sec_fault(M, st)),
                  ("gen", sec_gen(M, st)), ("vd", sec_vd(M, st)), ("raceway", sec_raceway(M, st)),
                  ("ground", sec_ground(M, st)), ("light", sec_lighting(M, st)),
                  ("later", "## 9. Coordination and arc flash\n\nPart of the 90 % package, once the devices are "
                            "final. The device choices in this package are the ones review comment 2 found cannot "
-                           "coordinate.\n")]
+                           "coordinate.\n"),
+                 ("energy", sec_energy_prelim(st))]
     else:
         items = [("load", sec_load(M, st)), ("ems", sec_ems(M)), ("fault", sec_fault(M, st)),
                  ("coord", sec_coord(M, st)), ("arc", sec_arc(M, st)), ("gen", sec_gen(M, st)),
@@ -781,6 +782,51 @@ def study_package(st):
 # ---------------------------------------------------------------------------------------------------------------
 # energy memo
 # ---------------------------------------------------------------------------------------------------------------
+def lighting_kw(st):
+    """Existing and new interior lighting kW (garage, office, life safety) for the stage's layout."""
+    lc = JM.lum_counts(st)
+    old = JM.D.EXISTING_LIGHTS
+    old_kw = (sum(w * n for t, d, w, n, r in old if t == "E1") / 1000,
+              sum(w * n for t, d, w, n, r in old if t in ("E2", "E3", "E4")) / 1000,
+              sum(w * n for t, d, w, n, r in old if t == "E5") / 1000)
+    new_kw = tuple(sum(lc[t]["w"] * lc[t]["n"] for t in grp if t in lc) / 1000
+                   for grp in (("A", "AE"), ("B", "C", "CE", "D", "DE"), ("X", "EM", "XL")))
+    return old_kw, new_kw
+
+
+def sec_energy_prelim(st):
+    """A first lighting-energy estimate on the stage's layout, by the energy memo's method."""
+    (og, oo, ol), (ng, no, nl) = lighting_kw(st)
+    kwh_old = og * HOURS["garage"] + oo * HOURS["office"] + ol * HOURS["life"]
+    kwh_new = ng * HOURS["garage"] * CTRL["garage"] + no * HOURS["office"] * CTRL["office"] + nl * HOURS["life"]
+    d_kw = (og + oo + ol) - (ng + no + nl)
+    save = (kwh_old - kwh_new) * RATE_KWH + d_kw * RATE_KW * 12
+    rows = [("Repair garage (100)", f"{og:.2f}", f"{og * HOURS['garage']:,.0f}", f"{ng:.2f}",
+             f"{ng * HOURS['garage'] * CTRL['garage']:,.0f}"),
+            ("Office and crew wing", f"{oo:.2f}", f"{oo * HOURS['office']:,.0f}", f"{no:.2f}",
+             f"{no * HOURS['office'] * CTRL['office']:,.0f}"),
+            ("Exits, emergency units, exterior egress", f"{ol:.3f}", f"{ol * 8760:,.0f}", f"{nl:.3f}",
+             f"{nl * 8760:,.0f}"),
+            ("**Total**", f"**{og + oo + ol:.2f}**", f"**{kwh_old:,.0f}**", f"**{ng + no + nl:.2f}**",
+             f"**{kwh_new:,.0f}**")]
+    out = ["## 10. Energy and cost (preliminary)", "",
+           "**Inputs:** the existing fixtures from the survey and this package's lighting layout; "
+           f"{HOURS['garage']:,} h a year in the garage and {HOURS['office']:,} h in the office wing, with the "
+           f"sensors cutting those hours to {CTRL['garage']:.0%} and {CTRL['office']:.0%}; exits and emergency units "
+           f"on 8,760 h; ${RATE_KWH:.2f}/kWh and ${RATE_KW:.2f}/kW-month (assumed, as in the 90 % memo).  ",
+           "**Method:** connected kW times hours, before and after, the method of the energy memo.  ",
+           f"**Result:** interior lighting falls from {og + oo + ol:.1f} kW to {ng + no + nl:.1f} kW and from "
+           f"{kwh_old:,.0f} to {kwh_new:,.0f} kWh a year, about {money(save)} a year in energy and demand charges. "
+           "The office layout here is the one review comment 8 found over the lighting power allowance, so the "
+           "office figure falls further at 90 %. Lot lighting, EV charging energy, demand charges and the simple "
+           "payback follow in the 90 % [energy and cost memo](energy-memo.md).  ",
+           "**Shown on:** no sheet at 60 %; the 90 % memo carries the final figures.", "",
+           "| Area | Existing kW | Existing kWh/yr | New kW | New kWh/yr |",
+           "| --- | ---: | ---: | ---: | ---: |"]
+    out += [f"| {' | '.join(r)} |" for r in rows]
+    return "\n".join(out) + "\n"
+
+
 RATE_KWH = 0.16          # $/kWh blended (assumed; same as the seven-sheet memo)
 RATE_KW = 15.58          # $/kW-month distribution delivery demand (National Grid Upstate rates page; column to confirm)
 HOURS = {"garage": 3120, "office": 2600, "life": 8760}

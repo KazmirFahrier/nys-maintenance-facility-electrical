@@ -876,7 +876,7 @@ def readme(sms, n_specs, co_total):
                 ("[acad/](acad/)", "AutoCAD Core Console scripts that build the DXFs into DWG sheets and plot "
                                    "the PDF sets"),
                 ("[audit-against-brief.md](audit-against-brief.md)", "Requirement-by-requirement check of both sets "
-                                                                     "against the project description, with open gaps"),
+                                                                     "against the project description, with the two partial items"),
                 ("[calcs/](calcs/)", "Study packages for each milestone, time-current curves and the energy memo"),
                 ("[specs/](specs/)", "The 60 % outline and the 34 Contract E sections, numbered as in OGS MF24"),
                 ("[bid/](bid/)", "Bid form, alternates, unit prices and the estimate at each milestone"),
@@ -903,7 +903,8 @@ def readme(sms, n_specs, co_total):
             + ("." if built else "; a small PDF writer (src/pdfout.py) renders the sets from the DXFs with the "
                "text kept as text, about 0.4 MB a set."),
             ("- **AutoCAD Electrical 2027** builds the published sheets: its Core Console audits each DXF, "
-             "re-attaches the X-BASE xref, sets the annotation scale, saves the drawing as a 2018 DWG and plots it "
+             "re-attaches the X-BASE xref, makes the plan notes annotative at the sheet scale, counts every block "
+             "against the DXF, places a COUNT table beside each plan, saves the drawing as a 2018 DWG and plots it "
              "with the NYS-E-Monochrome.ctb plot style ([acad/](acad/)). The milestone PDFs are those plots, "
              "joined in sheet order; [dwg/autocad-build-log.md](dwg/autocad-build-log.md) lists the checks for "
              "every sheet.") if built else
@@ -966,11 +967,15 @@ def dwg_readme():
                                                                    "sheet, read from the console logs in "
                                                                    "[logs/](logs/)"))
     steps = ("[acad/build_jl.ps1](../acad/build_jl.ps1) runs them through the AutoCAD Core Console of AutoCAD "
-             "Electrical 2027. X-BASE is saved as DWG first. Each sheet is audited and fixed, its model-space "
-             "annotation scale is set to the plan scale, and it is plotted with NYS-E-Monochrome.ctb (the page setup "
-             "is saved in the drawing) and saved as a 2018 DWG. Each DWG is then opened again read-only, audited "
-             "and its xrefs listed. [src/jl_collect.py](../src/jl_collect.py) checks the logs, copies the DWGs "
-             "here and joins the sheet PDFs into the milestone sets.")
+             "Electrical 2027. X-BASE is saved as DWG first. Each sheet is audited and fixed and its model-space "
+             "annotation scale is set to the plan scale. On single-scale sheets the notes and room names become "
+             "annotative text and the viewport takes the same annotation scale. AutoCAD counts every block, and "
+             "each plan sheet gets a COUNT table in model space, left of the plan and outside the viewport. The "
+             "sheet is plotted with NYS-E-Monochrome.ctb (the page setup is saved in the drawing) and saved as a "
+             "2018 DWG. Each DWG is then opened again read-only, audited, its xrefs listed and its annotative text "
+             "and COUNT table counted. [src/jl_collect.py](../src/jl_collect.py) checks the logs, fails a sheet "
+             "whose AutoCAD block count differs from its DXF, copies the DWGs here and joins the sheet PDFs into "
+             "the milestone sets.")
     write("dwg/README.md", "\n".join([
         "# Drawing files", "",
         NOTICE, "",

@@ -90,4 +90,4 @@ With 3-pole switches the neutral runs solid from the service to the generator, s
 
 ## 4. Studies that start at 60%
 
-Short circuit, generator sizing, voltage drop, raceway fill, grounding and lighting start in the 60% package, once the 30% concepts are decided. Coordination and arc flash follow in the 90% package, after the devices are chosen.
+Short circuit, generator sizing, voltage drop, raceway fill, grounding, lighting and a first energy estimate start in the 60% package, once the 30% concepts are decided. Coordination and arc flash follow in the 90% package, after the devices are chosen, with the full energy and cost memo.

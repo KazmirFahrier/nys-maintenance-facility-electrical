@@ -1,6 +1,6 @@
 {
  "stage": "30",
- "run": "20261209-155516",
+ "run": "20261210-073435",
  "version": "AutoCAD 2027 Core Console, ACADVER 26.0",
  "sheets": [
   {
@@ -13,30 +13,42 @@
    "xref": "-",
    "scale": "paper space only",
    "style": "NYS-E-Monochrome.ctb",
+   "annotative": 0,
+   "counted": "-",
+   "annotative_reopened": 0,
+   "count_table": "-",
    "ok": true
   },
   {
    "sheet": "ES-101",
    "file": "ES-101_Electrical_Site_Plan",
-   "dwg_kb": 56,
+   "dwg_kb": 66,
    "pdf": "1 p., 36 x 24 in.",
    "audit_built": "0 found, 0 fixed",
    "audit_reopened": "0 errors",
    "xref": "loaded",
    "scale": "1:240, 1\" = 20'",
    "style": "NYS-E-Monochrome.ctb",
+   "annotative": 17,
+   "counted": "38 in 9 blocks, 0 differ",
+   "annotative_reopened": 17,
+   "count_table": "yes, 8 block names listed",
    "ok": true
   },
   {
    "sheet": "ED-101",
    "file": "ED-101_Demolition_Plan",
-   "dwg_kb": 60,
+   "dwg_kb": 76,
    "pdf": "1 p., 36 x 24 in.",
    "audit_built": "0 found, 0 fixed",
    "audit_reopened": "0 errors",
    "xref": "loaded",
    "scale": "1:96, 1/8\" = 1'-0\"",
    "style": "NYS-E-Monochrome.ctb",
+   "annotative": 32,
+   "counted": "110 in 17 blocks, 0 differ",
+   "annotative_reopened": 32,
+   "count_table": "yes, 16 block names listed",
    "ok": true
   },
   {
@@ -49,6 +61,10 @@
    "xref": "-",
    "scale": "paper space only",
    "style": "NYS-E-Monochrome.ctb",
+   "annotative": 0,
+   "counted": "-",
+   "annotative_reopened": 0,
+   "count_table": "-",
    "ok": true
   },
   {
@@ -61,6 +77,10 @@
    "xref": "-",
    "scale": "paper space only",
    "style": "NYS-E-Monochrome.ctb",
+   "annotative": 0,
+   "counted": "-",
+   "annotative_reopened": 0,
+   "count_table": "-",
    "ok": true
   }
  ],

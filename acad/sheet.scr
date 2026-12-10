@@ -10,6 +10,7 @@
 (setq ss (ssget "X" '((0 . "INSERT") (410 . "Model"))) i 0 cnt nil)
 (if ss (repeat (sslength ss) (setq nm (cdr (assoc 2 (entget (ssname ss i)))) i (1+ i)) (if (assoc nm cnt) (setq cnt (subst (cons nm (1+ (cdr (assoc nm cnt)))) (assoc nm cnt) cnt)) (setq cnt (cons (cons nm 1) cnt)))))
 (foreach p cnt (princ (strcat "\nCOUNT " (car p) " " (itoa (cdr p)))))
+(if (assoc "X-FLOOR" cnt) (progn (setq tm0 (getvar "TILEMODE")) (setvar "TILEMODE" 1) (command "_.ZOOM" "_E") (setq e0 (entlast) mn (getvar "EXTMIN") mx (getvar "EXTMAX") k 96.0) (setq tp (if (and (< (abs (car mn)) 1e9) (< (abs (cadr mx)) 1e9)) (list (- (car mn) (* 30.0 k)) (cadr mx) 0.0) (list (* -30.0 k) 0.0 0.0))) (command "_.COUNTTABLE" "" tp) (repeat 3 (if (> (getvar "CMDACTIVE") 0) (command ""))) (if (> (getvar "CMDACTIVE") 0) (command)) (setq et (entlast)) (if (and et (not (equal et e0)) (= (cdr (assoc 0 (entget et))) "ACAD_TABLE")) (progn (command "_.SCALE" et "" tp k) (princ (strcat "\nCOUNT TABLE PLACED " (rtos (car tp) 2 0) "," (rtos (cadr tp) 2 0) " SCALE " (rtos k 2 0)))) (princ "\nCOUNT TABLE NOT PLACED")) (setvar "TILEMODE" tm0)))
 (setq n (getvar "DWGNAME"))
 (setq b (substr n 1 (- (strlen n) 4)))
 (setq lay (car (layoutlist)))

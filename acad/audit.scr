@@ -3,3 +3,6 @@ _.AUDIT _N
 (if ss (repeat (sslength ss) (setq e (ssname ss i) i (1+ i)) (if (and (= (cdr (assoc 410 (entget e))) "Model") (assoc -3 (entget e '("AcadAnnotative")))) (setq na (1+ na)))))
 (princ (strcat "\nANNOTATIVE TEXT IN MODEL: " (itoa na)))
 (command "_.-XREF" "_?" "*")
+(setq st (ssget "X" (quote ((0 . "ACAD_TABLE") (410 . "Model")))))
+(princ (strcat "\nCOUNT TABLES IN MODEL: " (itoa (if st (sslength st) 0))))
+(if st (foreach x (entget (ssname st 0)) (if (and (member (car x) (quote (1 2 3 300 301 302 303 304))) (= (type (cdr x)) (quote STR))) (princ (strcat "\nTABLE TEXT " (itoa (car x)) " " (cdr x))))))

@@ -1,4 +1,4 @@
-Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc21922).
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc25123).
 AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
 AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
 
@@ -93,4 +93,24 @@ Command: nil
 Command: (princ (strcat "\nOPENED " (getvar "DWGNAME") "  LAYOUT " (getvar "CTAB") "  VERSION " (getvar "ACADVER")))
 
 OPENED E-604_Feeder_Equipment_Schedules.dwg  LAYOUT E-604  VERSION 26.0"\nOPENED E-604_Feeder_Equipment_Schedules.dwg  LAYOUT E-604  VERSION 26.0"
+
+Command: (setq ss (ssget "X" (quote ((0 . "TEXT,MTEXT") (410 . "Model")))) i 0 na 0)
+0
+
+Command: (if ss (repeat (sslength ss) (if (assoc -3 (entget (ssname ss i) (quote ("AcadAnnotative")))) (setq na (1+ na))) (setq i (1+ i))))
+nil
+
+Command: (princ (strcat "\nANNOTATIVE TEXT IN MODEL: " (itoa na)))
+
+ANNOTATIVE TEXT IN MODEL: 0"\nANNOTATIVE TEXT IN MODEL: 0"
+
+Command: (setq st (ssget "X" (quote ((0 . "ACAD_TABLE") (410 . "Model")))))
+nil
+
+Command: (princ (strcat "\nCOUNT TABLES IN MODEL: " (itoa (if st (sslength st) 0))))
+
+COUNT TABLES IN MODEL: 0"\nCOUNT TABLES IN MODEL: 0"
+
+Command: (if st (foreach x (entget (ssname st 0)) (if (and (member (car x) (quote (1 2 3 300 301 302 303 304))) (= (type (cdr x)) (quote STR))) (princ (strcat "\nTABLE TEXT " (itoa (car x)) " " (cdr x))))))
+nil
 

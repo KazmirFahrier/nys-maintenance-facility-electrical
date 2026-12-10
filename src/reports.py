@@ -1131,10 +1131,10 @@ December 2026 · github.com/KazmirFahrier/nys-maintenance-facility-electrical
 | 10 sections | docs/specifications: 26 05 19, 26 05 26, 26 05 33, 26 05 53, 26 09 23, 26 24 13, 26 24 16, 26 27 26, 26 27 43, 26 51 19 |
 | {money(round_bid(B_TOTAL))} | Base bid in docs/engineers-estimate.md. Quantities come from the block take-offs, which AutoCAD's own block count matches (docs/takeoff.csv) |
 
-A note on "COUNT take-offs": the take-off tables on the sheets are counted from the drawing blocks, and the
-build has AutoCAD count every block in each DWG as a check. AutoCAD's interactive COUNT palette gives the same
-numbers when a DWG is opened, so the wording holds. If an interviewer asks, say the counts were generated from
-the blocks and checked in AutoCAD.
+A note on "COUNT take-offs": the take-off tables on the sheets are counted from the drawing blocks, the build
+has AutoCAD count every block in each DWG as a check, and each plan DWG carries a COUNT table that AutoCAD's
+COUNTTABLE command placed beside the plan. If an interviewer asks, say the counts were generated from the blocks
+and checked in AutoCAD, with AutoCAD's own COUNT table in each plan drawing.
 
 ## Cover letter sentence
 
@@ -1285,10 +1285,11 @@ def audit_log():
         m = re.search(r"Total errors found (\d+) fixed (\d+)", t)
         x = re.search(r"Total Xref\(s\): (\d+)", t)
         a = re.search(r"ANNOTATIVE TEXT IN MODEL: (\d+)", t)
+        ct = re.search(r"COUNT TABLES IN MODEL: (\d+)", t)
         xr = re.findall(r'"([^"]+)"\s+(Attach|Overlay)\s+(\S+)', t)
         acad.append((f.name.replace(".audit.log", ""), f"{m.group(1)} errors, {m.group(2)} fixed" if m else "not found",
                      ", ".join(f"{n} ({k.lower()}, {pth})" for n, k, pth in xr) or ("none" if x else "?"),
-                     a.group(1) if a else "?"))
+                     a.group(1) if a else "?", ct.group(1) if ct else "?"))
     n_err = sum(1 for r in acad if not r[1].startswith("0 errors"))
     mism = [r for r in TO if r["block_total_autocad"] != "" and r["block_total_autocad"] != r["block_total_dxf"]]
     txt = f"""# Audit log
@@ -1322,13 +1323,15 @@ If the brief changes, update the model in `src/`, rebuild the sheets and run `re
 ## 2. AutoCAD file checks
 
 Each DWG was opened in AutoCAD 2027 (accoreconsole) after it was saved, and the build ran AUDIT, listed the
-xrefs, and counted the annotative text in model space. The results below are read from `build/log/`.
+xrefs, and counted the annotative text and COUNT tables in model space. The results below are read from `build/log/`.
 
-{table(["Drawing", "AUDIT", "Xrefs (type, path)", "Annotative text in model space"], acad, ["l", "l", "l", "r"])}
+{table(["Drawing", "AUDIT", "Xrefs (type, path)", "Annotative text in model space", "COUNT tables"], acad, ["l", "l", "l", "r", "r"])}
 
 {"All files audit clean." if n_err == 0 else f"**{n_err} files have AUDIT errors.**"} The plan sheets attach the floor plan as
 a relative xref, so the set opens from any folder. Sheets with no model-space text keep their
-notes in paper space, so 0 is expected there.
+notes in paper space, so 0 is expected there. Each plan sheet carries one COUNT table, made by AutoCAD's
+COUNTTABLE command during the build and placed in model space left of the plan, outside the viewport, so it is in
+the DWG but not on the plotted sheet.
 
 ## 3. Take-off cross-check
 
@@ -1485,7 +1488,7 @@ Division 26 sections:
 | Annotative text | Plan notes are annotative at 1/8" = 1'-0" (counts per sheet in the audit log) |
 | Paper-space layouts | Each sheet is a 24 x 36 in. (ARCH D) layout with the title block and a 1/8" = 1'-0" viewport |
 | Monochrome plot style | Every PDF is plotted with monochrome.ctb |
-| COUNT take-offs | The take-off tables on ED-101, E-101 and E-102 count the blocks, and AutoCAD's count during the build matches every row |
+| COUNT take-offs | Each plan DWG (ED-101, E-101, E-102 and the record sheet) carries an AutoCAD COUNT table in model space beside the plan; the take-off tables on the sheets count the same blocks, and AutoCAD's count during the build matches every row |
 | Record drawing | E-102 R1 shows the as-built changes with a revision cloud, delta and revision block |
 
 ## How the set is built
@@ -1493,7 +1496,8 @@ Division 26 sections:
 `src/design.py` is the design model: loads, circuits, panels and every sizing rule. `src/floor.py`,
 `src/plans.py` and `src/diagrams.py` write each sheet as DXF with ezdxf, using the sheet template in
 `src/cad.py` (title block, layers, text styles). AutoCAD Electrical 2027 then runs `acad/sheet.scr` on each
-sheet through accoreconsole: it sets the annotation scale, makes the notes annotative, counts the blocks, saves
+sheet through accoreconsole: it sets the annotation scale, makes the notes annotative, counts the blocks, places
+a COUNT table beside each plan, saves
 the DWG and plots the PDF. `acad/audit.scr` runs AUDIT on every DWG. `src/reports.py` writes every document in
 `docs/` and this README from the same model, so a design change flows through the drawings, the calculations
 and the estimate together, and it stops if any design check fails.
