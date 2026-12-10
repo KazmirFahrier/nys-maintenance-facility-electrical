@@ -26,6 +26,7 @@ A self-directed portfolio project: the electrical design of a fictional state ve
 | [milestones/](milestones/) | The 30, 60, 90 and 100% sets as PDFs, each with a transmittal; the 30% survey report and National Grid service request |
 | [dwg/](dwg/README.md) | Drawing files for each milestone, DXF from the generator and DWG (AutoCAD 2018) from the AutoCAD build, with the base-plan xref, the title block template, the plot style and the build log |
 | [acad/](acad/) | AutoCAD Core Console scripts that build the DXFs into DWG sheets and plot the PDF sets |
+| [audit-against-brief.md](audit-against-brief.md) | Requirement-by-requirement check of both sets against the project description, with open gaps |
 | [calcs/](calcs/) | Study packages for each milestone, time-current curves and the energy memo |
 | [specs/](specs/) | The 60% outline and the 34 Contract E sections, numbered as in OGS MF24 |
 | [bid/](bid/) | Bid form, alternates, unit prices and the estimate at each milestone |

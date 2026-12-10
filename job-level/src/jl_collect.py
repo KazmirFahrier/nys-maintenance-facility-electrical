@@ -131,6 +131,14 @@ def check(run, stage, build_log):
                 bad.append("X-BASE not loaded when built")
             if not reopened or not reopened.group(1).lower().endswith("\\dwg\\x-base.dwg"):
                 bad.append("X-BASE not loaded when reopened")
+        ann = re.search(r"^ANNOTATIVE TEXT CONVERTED: (\d+)", t, re.M)
+        acad_n = {m.group(1): int(m.group(2)) for m in re.finditer(r"^COUNT (\S+) (\d+)", t, re.M)}
+        dxf_n = dxf_counts(ROOT / "dwg" / stage / f"{stem}.dxf")
+        miss = sorted(k for k in set(acad_n) | set(dxf_n) if acad_n.get(k, 0) != dxf_n.get(k, 0))
+        if not acad_n and dxf_n:
+            bad.append("no AutoCAD block count")
+        elif miss:
+            bad.append("block counts differ from the DXF: " + ", ".join(miss[:5]))
         fails += [f"{stage}% {num}: {b}" for b in bad]
         rows.append({
             "sheet": num, "file": stem,
@@ -141,10 +149,21 @@ def check(run, stage, build_log):
             "xref": "-" if not xref else ("NOT loaded" if any("X-BASE" in b for b in bad) else "loaded"),
             "scale": scale_text(scale),
             "style": style.group(1) if style else "?",
+            "annotative": int(ann.group(1)) if ann else None,
+            "counted": f"{sum(acad_n.values())} in {len(acad_n)} blocks, {len(miss)} differ" if acad_n else "-",
             "ok": not bad,
         })
     stamp = run.name
     return {"stage": stage, "run": stamp, "version": version, "sheets": rows}, fails
+
+
+def dxf_counts(path):
+    """Model-space block references by name in the DXF the sheet was built from (the AutoCAD log must match)."""
+    import collections
+    import ezdxf
+    if not path.exists():
+        return {}
+    return dict(collections.Counter(e.dxf.name for e in ezdxf.readfile(path).modelspace().query("INSERT")))
 
 
 def collect(run, stage, summary):
@@ -194,11 +213,12 @@ def build_log_md():
                   f"Run {s['run']}, {s['version'] or 'AutoCAD version not reported'}. {n_ok} of {len(s['sheets'])} "
                   f"sheets passed every check. Set PDF: [{s['set_pdf']['file']}](../milestones/{s['stage']}/"
                   f"{s['set_pdf']['file']}), {s['set_pdf']['pages']} pages, {s['set_pdf']['mb']} MB.", "",
-                  "| Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Plot style |",
-                  "| --- | ---: | --- | --- | --- | --- | --- | --- |"]
+                  "| Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | Plot style |",
+                  "| --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- |"]
         for r in s["sheets"]:
             lines.append(f"| [{r['sheet']}]({s['stage']}/{r['file']}.dwg) | {r['dwg_kb']} KB | {r['pdf']} | "
-                         f"{r['audit_built']} | {r['audit_reopened']} | {r['xref']} | {r['scale']} | {r['style']} |")
+                         f"{r['audit_built']} | {r['audit_reopened']} | {r['xref']} | {r['scale']} | "
+                         f"{'-' if r.get('annotative') is None else r['annotative']} | {r.get('counted', '-')} | {r['style']} |")
         lines.append("")
     (ROOT / "dwg" / "autocad-build-log.md").write_text("\n".join(lines), encoding="utf-8")
     print("wrote dwg/autocad-build-log.md")

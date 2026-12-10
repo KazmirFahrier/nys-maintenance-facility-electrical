@@ -875,6 +875,8 @@ def readme(sms, n_specs, co_total):
                                            "base-plan xref, the title block template and the plot style")),
                 ("[acad/](acad/)", "AutoCAD Core Console scripts that build the DXFs into DWG sheets and plot "
                                    "the PDF sets"),
+                ("[audit-against-brief.md](audit-against-brief.md)", "Requirement-by-requirement check of both sets "
+                                                                     "against the project description, with open gaps"),
                 ("[calcs/](calcs/)", "Study packages for each milestone, time-current curves and the energy memo"),
                 ("[specs/](specs/)", "The 60 % outline and the 34 Contract E sections, numbered as in OGS MF24"),
                 ("[bid/](bid/)", "Bid form, alternates, unit prices and the estimate at each milestone"),
