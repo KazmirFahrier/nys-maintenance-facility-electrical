@@ -953,6 +953,74 @@ def arc_flash(fs, F, dev, stage, maintenance=False):
     return out
 
 
+# Generator source: decaying fault current (assumed typical constants for a small PMG-excited set)
+GEN_T2, GEN_T1 = 0.015, 0.15            # subtransient and transient time constants, s (assumed)
+GEN_SUSTAIN = 3.0                       # sustained short-circuit current, x rated (PMG excitation support)
+GEN_PATH = {"ATS-E": ["GEN-ATS-E"], "EP-1": ["GEN-ATS-E", "EP-1"], "ATS-S": ["GEN-ATS-S"],
+            "SP-1": ["GEN-ATS-S", "SP-1"], "FIP-1": ["GEN-ATS-S", "SP-1", "FIP-1"]}
+
+
+def gen_source_current(gen, t):
+    """Bolted three-phase current at the generator terminals, A, t seconds after the fault."""
+    ir = gen["i_rated"]
+    i2, i1, iss = ir / XD_2PRIME, ir / XD_PRIME, GEN_SUSTAIN * ir
+    from math import exp
+    return (i2 - i1) * exp(-t / GEN_T2) + (i1 - iss) * exp(-t / GEN_T1) + iss
+
+
+def at_bus(F, path, i_src):
+    """Point-to-point from the generator terminals along the feeders in path."""
+    i = i_src
+    for k in path:
+        fd = F[k]
+        cmap = D.C_NONMAG if fd["route"] == "PVC" else D.C_STEEL
+        f = SQ3 * fd["length"] * i / (cmap[fd["wire"]] * fd["sets"] * V_LL)
+        i = i / (1 + f)
+    return i
+
+
+def gen_arc_flash(F, dev, gen):
+    """IEEE 1584-2018 on generator power, stepped in time as the fault current decays.
+
+    Each millisecond the bolted current at the bus is recomputed from the decrement curve; the arcing
+    current, the incident-energy rate and the device's progress toward clearing (sum of dt / t_clear) follow
+    from it. Done for Iarc and Iarc,min; the larger energy is kept. Capped at 2 s (IEEE 1584-2018, B.1.2)."""
+    out = {}
+    for bus, path in GEN_PATH.items():
+        cls = BUS_EQUIP[bus][0]
+        eq = AF.EQUIP_CLASS[cls]
+        if bus == "FIP-1":
+            o = F["FIP-1"]["ocpd"]
+            up = dict(type="TM", In=o, Im=10, desc=f"{o} A TM")
+        else:
+            up = dev["cb_ge"] if bus in ("ATS-E", "EP-1") else dev["cb_gs"]
+        etype, w1, h1, ees, cf = AF.enclosure_cf("VCB", 0.208, eq["h"], eq["w"], eq["d"])
+        res = {}
+        for case in ("max", "min"):
+            t, dt, prog, e = 0.0, 0.001, 0.0, 0.0
+            ibf0 = at_bus(F, path, gen_source_current(gen, 0.0)) / 1000
+            while t < 2.0 and prog < 1.0:
+                ibf = at_bus(F, path, gen_source_current(gen, t + dt / 2)) / 1000
+                ia600 = AF.iarc_600("VCB", ibf, eq["G"])
+                ia = AF.iarc_lv(0.208, ia600, ibf)
+                if case == "min":
+                    ia *= 1 - 0.5 * AF.var_cf("VCB", 0.208)
+                e += AF.energy_lv("VCB", eq["G"], eq["D"], dt * 1000, ia600, ia, ibf, cf)
+                tc = tcc(up, ia * 1000, "clear")
+                if tc:
+                    prog += dt / tc
+                t += dt
+            res[case] = dict(t=t, e=e, ibf_end=ibf, ia_end=ia)
+        k = "max" if res["max"]["e"] >= res["min"]["e"] else "min"
+        e = res[k]["e"]
+        out[bus] = dict(bus=bus, cls=cls, device=up.get("desc", f"{up['In']} A {up['type']}"),
+                        ibf0=ibf0, ibf_end=res[k]["ibf_end"], iarc_end=res[k]["ia_end"], t=res[k]["t"],
+                        capped=res[k]["t"] >= 1.999, e=e, e_cal=e / AF.J_PER_CAL,
+                        afb=AF.afb_from_energy("VCB", eq["D"], e), dist=eq["D"], governs=k,
+                        in_range=res[k]["ibf_end"] >= 0.5)
+    return out
+
+
 def worst_case(a, b):
     """Per bus, keep the transformer case (225 or 300 kVA) that gives the higher incident energy."""
     out = {}
@@ -1030,8 +1098,9 @@ def model(stage):
     af_m = (worst_case(arc_flash(fs, F, dev, stage, True), arc_flash(fs300, F, dev, stage, True))
             if fixed(stage) else {})
     sel = selectivity(dev, fs300, gen)
+    af_g = gen_arc_flash(F, dev, gen) if stage_n(stage) >= 60 else {}
     return dict(stage=stage, circuits=C, panels=P, feeders=F, gen=gen, load=ls, fault=fs, fault300=fs300,
-                devices=dev, arcflash=af, arcflash_erms=af_m, selectivity=sel, ems=ems_check(),
+                devices=dev, arcflash=af, arcflash_erms=af_m, arcflash_gen=af_g, selectivity=sel, ems=ems_check(),
                 std=standard_method(C, stage), lums=lum_counts(stage))
 
 

@@ -830,7 +830,7 @@ def readme(sms, n_specs, co_total):
     text = [f"# {P['name']}: job-level design (fictional)", "",
             "A self-directed portfolio project: the electrical design of a fictional state vehicle maintenance "
             "facility near Albany, New York, carried through 30, 60, 90 and 100 % submissions the way an "
-            "engineer trainee at a state agency would support it. It expands the [seven-sheet set](../) in this "
+            "engineer trainee at a state agency would support it. It expands the [original rehabilitation study](../README.md#original-rehabilitation-study-7-sheets) (seven sheets) in this "
             "repository with standby and emergency power, a fuel island, fire alarm, studies, a separate electrical "
             "bid package and construction-phase work.",
             "",
@@ -854,7 +854,8 @@ def readme(sms, n_specs, co_total):
                                    f"the full fleet in {ems['hours']:.0f} h overnight"),
                 ("Arc flash", f"MSB load side {af['e_cal']:.1f} cal/cm2 at 24 in. ({af['case']} case), "
                               f"{M90['arcflash_erms']['MSB']['e_cal']:.1f} cal/cm2 with ERMS on; panels under "
-                              "1.2 cal/cm2"),
+                              "1.2 cal/cm2 on utility or generator power (the generator case governs the standby "
+                              "and emergency buses; to confirm with the vendor's decrement curve)"),
                 ("Lighting", f"{JM.lighting('90')['total_w']:,.0f} W against {JM.lighting('90')['total_allow']:,.0f} "
                              "W allowed; 50 fc in the bays, 30 fc in the offices"),
                 ("Estimate (100 %)", f"{money(sm['total'])} base bid against the {money(P['budget_e'])} budget"),

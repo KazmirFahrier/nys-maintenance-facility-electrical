@@ -78,6 +78,11 @@ def feeder_text(k, f):
     return f"{sets}{n} {wire(f['wire'])}{egc} Cu, {f['conduit']} in. {f['route']}"
 
 
+def andlist(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
 def room_name(n):
     return string.capwords(n.lower()).replace(" It", " IT")
 
@@ -459,9 +464,39 @@ def sec_arc(M, st):
                          f"{r2['t1'] * 1000:.0f} ms", f"{r2['dist'] / 25.4:.0f}", f"{r2['e_cal']:.2f}",
                          f"{r2['afb'] / 25.4:.0f}", r2["case"], JM.ppe_category_note(r2["e_cal"])))
     m = af["MSB"]
+    afg = M.get("arcflash_gen", {})
+    gen_rows, gov_gen, low = [], [], []
+    for bus, g in afg.items():
+        u = af[bus]["e_cal"]
+        src = "Generator" if g["e_cal"] > u else "Utility"
+        if src == "Generator":
+            gov_gen.append(bus)
+        if not g["in_range"]:
+            low.append(bus)
+        gen_rows.append((bus, f"{g['ibf0']:.2f}", f"{g['ibf_end']:.2f}", f"{g['iarc_end']:.2f}",
+                         g["device"].replace(" on GEN-1", ""), "2 s (cap)" if g["capped"] else f"{g['t'] * 1000:.0f} ms",
+                         f"{g['e_cal']:.2f}", f"{g['afb'] / 25.4:.0f}", f"{u:.2f}", src))
+    worst = max(afg.values(), key=lambda g: g["e_cal"]) if afg else None
+    gen_text = (
+        f"On generator power the arcing current at {andlist(gov_gen)} is too low to reach the instantaneous or "
+        "short-time pickup of the clearing device, and its long-time band needs more than 2 s, so the arc runs to "
+        "the 2 s cap. The incident energy there is "
+        "higher than on utility power, so **the generator case governs those buses** and their labels carry the "
+        f"generator value. The highest is {worst['e_cal']:.2f} cal/cm2 at {worst['bus']}"
+        + (", above 1.2 cal/cm2, so arc-rated PPE is needed there on either source until the devices change."
+           if worst["e_cal"] > 1.2 else ", still below 1.2 cal/cm2.")
+        + (" The utility case still governs " + andlist([b for b in afg if b not in gov_gen]) + "."
+           if len(gov_gen) < len(afg) else "")
+        + (f" **Limits:** at {andlist(low)} the bolted current falls below 0.5 kA, the bottom of the IEEE "
+           "1584-2018 range, before the 2 s cap; those values are extrapolated. The decrement constants are typical, "
+           "not GEN-1's. Both stay open until the generator vendor's decrement curve and the breaker's trip curve "
+           "are entered in the 26 05 73.19 study; the labels for these buses are to be issued from that study."
+           if low else " The decrement constants are typical, not GEN-1's; confirm with the vendor's decrement curve.")
+    ) if afg else ""
     return "\n".join([
         "## 6. Arc-flash hazard analysis (IEEE 1584-2018, NFPA 70E)", "",
-        "**Inputs.** Bolted fault currents from [[sec:fault]] (both transformer cases, utility contribution), the "
+        "**Inputs.** Bolted fault currents from [[sec:fault]] (both transformer cases on utility power; the generator "
+        "case is computed separately below), the "
         "clearing times of the protective devices in [[sec:coord]], and IEEE 1584-2018 equipment classes: switchboard VCB, 32 mm gap, "
         "508 mm enclosure, 610 mm (24 in.) working distance; panelboards VCB, 25 mm gap, 355 x 305 x 250 mm "
         "(FIP-1 is a shallow enclosure), 457 mm (18 in.) working distance.",
@@ -488,9 +523,29 @@ def sec_arc(M, st):
         "has not supplied; with the 2 s cap it is above 40 cal/cm2. The label says no energized work there.",
         "3. FIP-1's bolted fault current is about 1 kA. IEEE 1584-2018 notes that sustained arcs are possible but "
         "less likely below 2 kA at 240 V or less; the value is reported, not discounted.",
-        "4. On generator power the fault current at EP-1 is about 1.2 kA, so the utility case governs every bus.",
+        "4. The buses that can be fed from GEN-1 are checked on generator power below. Lower fault current does not "
+        "mean lower incident energy: it can push the arcing current below a device's short-time or instantaneous "
+        "pickup, and the arc then lasts much longer.",
         "",
-        "**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label gives the nominal voltage (208Y/120 V), the "
+        "**On generator power.** GEN-1 is "
+        f"{M['gen']['kw']} kW ({M['gen']['i_rated']:.0f} A rated). Its fault current decays from the subtransient "
+        f"value (X''d = {JM.XD_2PRIME}) through the transient value (X'd = {JM.XD_PRIME}) to a sustained "
+        f"{JM.GEN_SUSTAIN:.0f} x rated, held by the permanent-magnet excitation, with time constants "
+        f"T''d = {JM.GEN_T2 * 1000:.0f} ms and T'd = {JM.GEN_T1 * 1000:.0f} ms (typical values, assumed). The study "
+        "steps through the fault one millisecond at a time: the bolted current at the bus is recomputed from the "
+        "decrement curve, then the IEEE 1584-2018 arcing current, the incident-energy rate, and the device's "
+        "progress toward clearing (the sum of dt over its clearing time at that current). This is done for Iarc "
+        "and Iarc,min, and the larger energy is kept. The 2 s cap applies.",
+        "",
+        table(["Bus", "Bolted kA at fault start", "Bolted kA at clearing", "Arcing kA at clearing",
+               "Clearing device", "Time", "Incident energy (cal/cm2)", "Arc-flash boundary (in.)",
+               "Utility case (cal/cm2)", "Governing source"], gen_rows,
+              ["l", "r", "r", "r", "l", "r", "r", "r", "r", "l"]),
+        "",
+        gen_text,
+        "",
+        "**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label carries the larger result of the utility and "
+        "generator cases. It gives the nominal voltage (208Y/120 V), the "
         "available fault current, the clearing time of the protective device, the date of the study, the "
         "incident energy and its working distance, the arc-flash boundary, the limited approach boundary "
         "(3 ft 6 in. for exposed fixed parts) and the restricted approach boundary (1 ft 0 in.). Example for the "

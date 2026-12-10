@@ -1387,6 +1387,40 @@ error if any check fails.
     return fails
 
 
+def front():
+    """Lead with the 19-sheet job-level design; facts are read from its README so the two never disagree."""
+    jl = (ROOT / "job-level" / "README.md").read_text()
+    res = dict(re.findall(r"^\| ([^|]+?) \| ([^|]+?) \|$", jl, re.M))
+    pdf = "job-level/milestones/100/100pct_Electrical_Set.pdf"
+    n = len(list((ROOT / "job-level" / "milestones" / "100" / "previews").glob("*.png")))
+    rows = [(k, res[k]) for k in ("Service", "Generator", "Emergency system", "Fleet charging", "Arc flash",
+                                  "Estimate (100%)", "Review and construction") if k in res]
+    return f"""# Electrical Design Portfolio: State Vehicle Maintenance Facility (AutoCAD)
+
+> **Self-directed portfolio project.** The facility is fictional. The sets are not for construction and have not
+> been reviewed by a licensed engineer or an authority having jurisdiction.
+
+This repository holds two designs for the same fictional facility near Albany, NY. Start with the first.
+
+## Start here: the {n}-sheet job-level design
+
+**[{pdf}]({pdf})** ({n} sheets, 100% bid set). The design is carried through 30, 60, 90 and 100% submissions:
+studies, a Contract E bid package, a mock 60% review whose comments are clouded on the 90% set, and
+construction-phase work. A decision can be followed from its calculation to the drawing, the specification and
+the estimate. Everything is in **[job-level/](job-level/README.md)**.
+
+{table(["Item", "Result"], rows, ["l", "l"])}
+
+![E-601 one-line diagram, 100% set](job-level/milestones/100/previews/E-601_One-Line.png)
+
+## Original rehabilitation study (7 sheets)
+
+The first, smaller design: a lighting and distribution rehabilitation with four EV chargers, a 400 A service and
+no standby power. The job-level design above expands it. It is kept as a complete set of its own.
+
+"""
+
+
 def readme():
     svc, alt = R["service"][2], R["service_alt"][2]
     ex, ex_alt = R["existing"]["amps"], R["existing_alt"]["amps"]
@@ -1412,12 +1446,7 @@ def readme():
         num, name = title.split(": ", 1)
         name = name.capitalize().replace("Led ", "LED ").replace("(level 2)", "(Level 2)").replace("ac level 1 and level 2", "AC Level 1 and Level 2")
         spec_rows.append(f"- [{num}](docs/specifications/{f.name}) {name}")
-    txt = f"""# Electrical Rehabilitation Design Package: State Vehicle Maintenance Facility (AutoCAD)
-
-> **Self-directed portfolio project.** The facility is fictional. The set is not for construction and has not
-> been reviewed by a licensed engineer or an authority having jurisdiction.
-
-**Summary:** A complete electrical design package for rehabilitating a fictional 9,600 sq ft state vehicle
+    txt = f"""**Summary:** A complete electrical design package for rehabilitating a fictional 9,600 sq ft state vehicle
 maintenance facility near Albany, NY. The design replaces end-of-life distribution equipment and HID and
 fluorescent lighting, and adds four Level 2 EV chargers for the agency fleet. It is drawn in AutoCAD and
 designed to the 2023 NEC (adopted through the 2025 NYS Uniform Code) and the 2025 NYS Energy Code.
@@ -1513,8 +1542,9 @@ Then, on Windows with AutoCAD 2027, copy `dxf/` and `acad/` into one folder and 
 writes `runs\\<time>\\dwg`, `pdf` and `log`. Copy the logs to `build/log/` and run
 `cd src && ../venv/bin/python reports.py ..`.
 """
+    txt = txt.replace("\n## ", "\n### ")
     p = ROOT / "README.md"
-    p.write_text(txt.rstrip() + "\n")
+    p.write_text((front() + txt).rstrip() + "\n")
     print("wrote", p.relative_to(ROOT))
 
 

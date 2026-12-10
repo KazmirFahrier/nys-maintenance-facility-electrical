@@ -1,7 +1,33 @@
-# Electrical Rehabilitation Design Package: State Vehicle Maintenance Facility (AutoCAD)
+# Electrical Design Portfolio: State Vehicle Maintenance Facility (AutoCAD)
 
-> **Self-directed portfolio project.** The facility is fictional. The set is not for construction and has not
+> **Self-directed portfolio project.** The facility is fictional. The sets are not for construction and have not
 > been reviewed by a licensed engineer or an authority having jurisdiction.
+
+This repository holds two designs for the same fictional facility near Albany, NY. Start with the first.
+
+## Start here: the 19-sheet job-level design
+
+**[job-level/milestones/100/100pct_Electrical_Set.pdf](job-level/milestones/100/100pct_Electrical_Set.pdf)** (19 sheets, 100% bid set). The design is carried through 30, 60, 90 and 100% submissions:
+studies, a Contract E bid package, a mock 60% review whose comments are clouded on the 90% set, and
+construction-phase work. A decision can be followed from its calculation to the drawing, the specification and
+the estimate. Everything is in **[job-level/](job-level/README.md)**.
+
+| Item | Result |
+| --- | --- |
+| Service | 800 A, 208Y/120 V, from a load study of 209 kVA plus 25% spare (220.87, interval data) |
+| Generator | 40 kW diesel, sized in five starting steps (worst dip 11.9%), 175 gal sub-base tank for 50 h (NFPA 110 Class 48) |
+| Emergency system | Separate Article 700 and 702 transfer switches; fused emergency panel selectively coordinated on both sources (700.32) |
+| Fleet charging | 8 ports now, 8 on an alternate; EMS limit 125 A recharges the full fleet in 10 h overnight |
+| Arc flash | MSB load side 6.1 cal/cm2 at 24 in. (225 kVA case), 1.1 cal/cm2 with ERMS on; panels under 1.2 cal/cm2 on utility or generator power (the generator case governs the standby and emergency buses; to confirm with the vendor's decrement curve) |
+| Estimate (100%) | $969,424 base bid against the $1,500,000 budget |
+| Review and construction | 12-comment mock review closed; 4 submittal reviews, 3 RFIs, change order CO-01 ($2,591), cutover procedure, closeout |
+
+![E-601 one-line diagram, 100% set](job-level/milestones/100/previews/E-601_One-Line.png)
+
+## Original rehabilitation study (7 sheets)
+
+The first, smaller design: a lighting and distribution rehabilitation with four EV chargers, a 400 A service and
+no standby power. The job-level design above expands it. It is kept as a complete set of its own.
 
 **Summary:** A complete electrical design package for rehabilitating a fictional 9,600 sq ft state vehicle
 maintenance facility near Albany, NY. The design replaces end-of-life distribution equipment and HID and
@@ -18,7 +44,7 @@ Repository: https://github.com/KazmirFahrier/nys-maintenance-facility-electrical
 
 This set matches the project brief as of 2026-12-09 19:34 UTC (revision 5 of the brief's main tab).
 
-## The drawings
+### The drawings
 
 Start with the combined set: **[pdf/SVMF-Electrical-Set.pdf](pdf/SVMF-Electrical-Set.pdf)** (7 sheets,
 24 x 36 in., 1/8" = 1'-0").
@@ -41,7 +67,7 @@ same folder. The DWGs are saved in AutoCAD 2018 format.
 
 ![E-601 one-line diagram](docs/images/E-601_One_Line.png)
 
-## Results
+### Results
 
 | Item | Result |
 | --- | --- |
@@ -55,7 +81,7 @@ same folder. The DWGs are saved in AutoCAD 2018 format.
 | Energy | 35,884 to 10,552 kWh a year, about $5,066 a year saved; simple payback 17.9 years (15.4 counting avoided relamping) |
 | Estimate | Base bid $421,500; add alternate 1 $31,600 |
 
-## Documents
+### Documents
 
 | Document | What it covers |
 | --- | --- |
@@ -82,7 +108,7 @@ Division 26 sections:
 - [26 27 43](docs/specifications/26-27-43-ev-service-equipment.md) Electric-vehicle service equipment, AC Level 1 and Level 2
 - [26 51 19](docs/specifications/26-51-19-led-interior-lighting.md) LED interior lighting
 
-## AutoCAD practices
+### AutoCAD practices
 
 | Practice | Where it shows |
 | --- | --- |
@@ -95,7 +121,7 @@ Division 26 sections:
 | COUNT take-offs | Each plan DWG (ED-101, E-101, E-102 and the record sheet) carries an AutoCAD COUNT table in model space beside the plan; the take-off tables on the sheets count the same blocks, and AutoCAD's count during the build matches every row |
 | Record drawing | E-102 R1 shows the as-built changes with a revision cloud, delta and revision block |
 
-## How the set is built
+### How the set is built
 
 `src/design.py` is the design model: loads, circuits, panels and every sizing rule. `src/floor.py`,
 `src/plans.py` and `src/diagrams.py` write each sheet as DXF with ezdxf, using the sheet template in

@@ -404,16 +404,18 @@ S("26 05 73.19", "Arc-Flash Hazard Analysis", {
     "1.1 Summary": ["Incident energy analysis and labels for the equipment furnished."],
     "1.2 References": ["- IEEE 1584-2018.", "- NFPA 70E (2024).", f"- {REF_NEC}: 110.16."],
     "1.3 Submittals": ["Study report with the input data, each bus's incident energy and arc-flash boundary for "
-                       "both transformer cases and with ERMS on and off, and sample labels."],
+                       "both transformer cases, on generator power and with ERMS on and off, and sample labels."],
 }, {
     "2.1 Labels": ["Durable, UV-resistant, 4 x 6 in. minimum, with: nominal voltage, available fault current, "
                    "clearing time of the protective device, incident energy and working distance, arc-flash "
                    "boundary, limited and restricted approach boundaries, and the study date."],
 }, {
     "3.1 Study": ["- IEEE 1584-2018 model with the equipment classes and dimensions of the equipment furnished.",
-                  "- Both transformer cases; report the larger incident energy at each bus.",
+                  "- Both transformer cases on utility power, and generator power at every bus GEN-1 can feed, using the "
+                  "generator vendor's decrement curve; report the larger incident energy at each bus.",
                   f"- The design study found {af['MSB']['e_cal']:.1f} cal/cm2 at the MSB load side (ERMS off) and "
-                  f"{M['arcflash_erms']['MSB']['e_cal']:.1f} cal/cm2 with ERMS on; panels under 1.2 cal/cm2. The MSB "
+                  f"{M['arcflash_erms']['MSB']['e_cal']:.1f} cal/cm2 with ERMS on; panels under 1.2 cal/cm2 on either "
+                  "source, with the generator case governing the standby and emergency buses. The MSB "
                   "line side is labeled for no energized work.",
                   "- Update the study and labels when the utility data or the settings change, and at least every "
                   "5 years (NFPA 70E 130.5(G))."],

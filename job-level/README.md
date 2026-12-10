@@ -1,6 +1,6 @@
 # Electrical Rehabilitation and Fleet Charging: job-level design (fictional)
 
-A self-directed portfolio project: the electrical design of a fictional state vehicle maintenance facility near Albany, New York, carried through 30, 60, 90 and 100% submissions the way an engineer trainee at a state agency would support it. It expands the [seven-sheet set](../) in this repository with standby and emergency power, a fuel island, fire alarm, studies, a separate electrical bid package and construction-phase work.
+A self-directed portfolio project: the electrical design of a fictional state vehicle maintenance facility near Albany, New York, carried through 30, 60, 90 and 100% submissions the way an engineer trainee at a state agency would support it. It expands the [original rehabilitation study](../README.md#original-rehabilitation-study-7-sheets) (seven sheets) in this repository with standby and emergency power, a fuel island, fire alarm, studies, a separate electrical bid package and construction-phase work.
 
 > **Fictional.** The facility, the owner, National Grid's answers, the contractor's submittals and all data are invented. The work is not for construction and has not been reviewed by a licensed engineer or an authority having jurisdiction.
 
@@ -13,7 +13,7 @@ A self-directed portfolio project: the electrical design of a fictional state ve
 | Emergency system | Separate Article 700 and 702 transfer switches; fused emergency panel selectively coordinated on both sources (700.32) |
 | Transfer-switch decision | 3-pole switches with a solid neutral, so the generator is not a separately derived system and the only neutral bond is at the service (250.30) |
 | Fleet charging | 8 ports now, 8 on an alternate; EMS limit 125 A recharges the full fleet in 10 h overnight |
-| Arc flash | MSB load side 6.1 cal/cm2 at 24 in. (225 kVA case), 1.1 cal/cm2 with ERMS on; panels under 1.2 cal/cm2 |
+| Arc flash | MSB load side 6.1 cal/cm2 at 24 in. (225 kVA case), 1.1 cal/cm2 with ERMS on; panels under 1.2 cal/cm2 on utility or generator power (the generator case governs the standby and emergency buses; to confirm with the vendor's decrement curve) |
 | Lighting | 5,391 W against 5,621 W allowed; 50 fc in the bays, 30 fc in the offices |
 | Estimate (100%) | $969,424 base bid against the $1,500,000 budget |
 | Bid package | 34 specification sections, bid form with Alternates E-1 and E-2, two unit prices, a National Grid allowance |

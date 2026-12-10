@@ -138,7 +138,7 @@ Every rating exceeds the higher case by at least 10%. The generator alone delive
 
 ## 5. Arc-flash hazard analysis (IEEE 1584-2018, NFPA 70E)
 
-**Inputs.** Bolted fault currents from section 3 (both transformer cases, utility contribution), the clearing times of the protective devices in section 4, and IEEE 1584-2018 equipment classes: switchboard VCB, 32 mm gap, 508 mm enclosure, 610 mm (24 in.) working distance; panelboards VCB, 25 mm gap, 355 x 305 x 250 mm (FIP-1 is a shallow enclosure), 457 mm (18 in.) working distance.
+**Inputs.** Bolted fault currents from section 3 (both transformer cases on utility power; the generator case is computed separately below), the clearing times of the protective devices in section 4, and IEEE 1584-2018 equipment classes: switchboard VCB, 32 mm gap, 508 mm enclosure, 610 mm (24 in.) working distance; panelboards VCB, 25 mm gap, 355 x 305 x 250 mm (FIP-1 is a shallow enclosure), 457 mm (18 in.) working distance.
 
 **Method.** The IEEE 1584-2018 model at 208 V: intermediate arcing currents at 600 V, interpolated to 208 V, with the arcing-current variation factor for the reduced current. The clearing time is read from the device curve at both the full and the reduced arcing current, incident energy is computed for both and the larger is kept, for each transformer case. Times are capped at 2 s (IEEE 1584-2018, B.1.2). The model used here reproduces the standard's low-voltage worked example (Annex D.2). The motor contribution (about 0.4 kA) is left out of the arcing current because it decays within a few cycles; leaving it out lowers the arcing current and lengthens the breaker clearing times, the conservative direction here. At the MSB it changes the result by less than 2%.
 
@@ -161,9 +161,21 @@ Every rating exceeds the higher case by at least 10%. The generator alone delive
 1. The MSB is worse with the smaller transformer: at 225 kVA the reduced arcing current (9.0 kA) falls below the main's instantaneous pickup with tolerance, so the arc lasts the full 0.35 s short-time band. ERMS (240.87) brings the MSB to about 1.1 cal/cm2 while it is on.
 2. The line side of the MSB main is cleared only by the utility's primary fuse, whose curve National Grid has not supplied; with the 2 s cap it is above 40 cal/cm2. The label says no energized work there.
 3. FIP-1's bolted fault current is about 1 kA. IEEE 1584-2018 notes that sustained arcs are possible but less likely below 2 kA at 240 V or less; the value is reported, not discounted.
-4. On generator power the fault current at EP-1 is about 1.2 kA, so the utility case governs every bus.
+4. The buses that can be fed from GEN-1 are checked on generator power below. Lower fault current does not mean lower incident energy: it can push the arcing current below a device's short-time or instantaneous pickup, and the arc then lasts much longer.
 
-**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label gives the nominal voltage (208Y/120 V), the available fault current, the clearing time of the protective device, the date of the study, the incident energy and its working distance, the arc-flash boundary, the limited approach boundary (3 ft 6 in. for exposed fixed parts) and the restricted approach boundary (1 ft 0 in.). Example for the MSB load side:
+**On generator power.** GEN-1 is 40 kW (139 A rated). Its fault current decays from the subtransient value (X''d = 0.12) through the transient value (X'd = 0.25) to a sustained 3 x rated, held by the permanent-magnet excitation, with time constants T''d = 15 ms and T'd = 150 ms (typical values, assumed). The study steps through the fault one millisecond at a time: the bolted current at the bus is recomputed from the decrement curve, then the IEEE 1584-2018 arcing current, the incident-energy rate, and the device's progress toward clearing (the sum of dt over its clearing time at that current). This is done for Iarc and Iarc,min, and the larger energy is kept. The 2 s cap applies.
+
+| Bus | Bolted kA at fault start | Bolted kA at clearing | Arcing kA at clearing | Clearing device | Time | Incident energy (cal/cm2) | Arc-flash boundary (in.) | Utility case (cal/cm2) | Governing source |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| ATS-E | 0.93 | 0.38 | 0.13 | 40 A electronic LSI, STPU 8x, STD 0.3 s, inst. OFF | 2 s (cap) | 0.53 | 11 | 0.03 | Generator |
+| EP-1 | 0.90 | 0.38 | 0.13 | 40 A electronic LSI, STPU 8x, STD 0.3 s, inst. OFF | 2 s (cap) | 0.53 | 11 | 0.02 | Generator |
+| ATS-S | 1.05 | 0.40 | 0.14 | 100 A electronic LSI, instantaneous OFF | 2 s (cap) | 0.57 | 11 | 0.46 | Generator |
+| SP-1 | 1.04 | 0.40 | 0.14 | 100 A electronic LSI, instantaneous OFF | 2 s (cap) | 0.56 | 11 | 0.39 | Generator |
+| FIP-1 | 0.52 | 0.29 | 0.10 | 30 A TM | 2 s (cap) | 0.26 | 7 | 0.80 | Utility |
+
+On generator power the arcing current at ATS-E, EP-1, ATS-S and SP-1 is too low to reach the instantaneous or short-time pickup of the clearing device, and its long-time band needs more than 2 s, so the arc runs to the 2 s cap. The incident energy there is higher than on utility power, so **the generator case governs those buses** and their labels carry the generator value. The highest is 0.57 cal/cm2 at ATS-S, still below 1.2 cal/cm2. The utility case still governs FIP-1. **Limits:** at ATS-E, EP-1, ATS-S, SP-1 and FIP-1 the bolted current falls below 0.5 kA, the bottom of the IEEE 1584-2018 range, before the 2 s cap; those values are extrapolated. The decrement constants are typical, not GEN-1's. Both stay open until the generator vendor's decrement curve and the breaker's trip curve are entered in the 26 05 73.19 study; the labels for these buses are to be issued from that study.
+
+**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label carries the larger result of the utility and generator cases. It gives the nominal voltage (208Y/120 V), the available fault current, the clearing time of the protective device, the date of the study, the incident energy and its working distance, the arc-flash boundary, the limited approach boundary (3 ft 6 in. for exposed fixed parts) and the restricted approach boundary (1 ft 0 in.). Example for the MSB load side:
 
 ```
 WARNING - ARC FLASH AND SHOCK HAZARD
