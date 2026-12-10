@@ -18,7 +18,7 @@ Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 5 of 5 sheets pass
 
 ## 60% set
 
-Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [60pct_Electrical_Set.pdf](../milestones/60/60pct_Electrical_Set.pdf), 19 pages, 3.91 MB.
+Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [60pct_Electrical_Set.pdf](../milestones/60/60pct_Electrical_Set.pdf), 19 pages, 3.85 MB.
 
 | Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | COUNT table | Plot style |
 | --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
@@ -44,7 +44,7 @@ Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets pa
 
 ## 90% set
 
-Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [90pct_Electrical_Set.pdf](../milestones/90/90pct_Electrical_Set.pdf), 19 pages, 3.97 MB.
+Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [90pct_Electrical_Set.pdf](../milestones/90/90pct_Electrical_Set.pdf), 19 pages, 3.91 MB.
 
 | Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | COUNT table | Plot style |
 | --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
@@ -70,7 +70,7 @@ Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets pa
 
 ## 100% set
 
-Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [100pct_Electrical_Set.pdf](../milestones/100/100pct_Electrical_Set.pdf), 19 pages, 3.91 MB.
+Run 20261210-073435, AutoCAD 2027 Core Console, ACADVER 26.0. 19 of 19 sheets passed every check. Set PDF: [100pct_Electrical_Set.pdf](../milestones/100/100pct_Electrical_Set.pdf), 19 pages, 3.85 MB.
 
 | Sheet | DWG | PDF | AUDIT when built | AUDIT reopened | X-BASE xref | Viewport, annotation scale | Annotative text | Blocks counted by AutoCAD | COUNT table | Plot style |
 | --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- | --- |

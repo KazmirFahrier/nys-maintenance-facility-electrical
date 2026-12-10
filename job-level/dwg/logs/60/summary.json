@@ -225,7 +225,8 @@
    "counted": "-",
    "annotative_reopened": 0,
    "count_table": "-",
-   "ok": true
+   "ok": true,
+   "run": "20261210-141741"
   },
   {
    "sheet": "E-602",
@@ -311,6 +312,6 @@
  "set_pdf": {
   "file": "60pct_Electrical_Set.pdf",
   "pages": 19,
-  "mb": 3.91
+  "mb": 3.85
  }
 }

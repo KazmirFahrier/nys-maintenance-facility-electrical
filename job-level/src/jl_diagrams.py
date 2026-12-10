@@ -84,10 +84,11 @@ def spd(s, x, y, side=1):
     s.T("SPD", x + 0.45 * side, y, 0.07, "MC", True)
 
 
-def panel_box(s, x, y, w, h, lines, lay="E-DIAG-N", bold_first=True):
+def panel_box(s, x, y, w, h, lines, lay="E-DIAG-N", bold_first=True, lh=0.075):
     s.R(x - w / 2, y - h, x + w / 2, y, lay, lw=50)
     for i, ln in enumerate(lines):
-        s.T(ln, x, y - 0.17 - i * 0.16, 0.1 if (i == 0 and bold_first) else 0.075, "MC", i == 0 and bold_first,
+        s.T(ln, x, y - 0.17 - i * (0.16 if lh <= 0.08 else 0.19), max(0.1, lh) if (i == 0 and bold_first) else lh,
+            "MC", i == 0 and bold_first,
             maxw=w - 0.1)
 
 
@@ -436,8 +437,8 @@ def e601(out, stage):
     spd(s, 1.9, 18.7, -1)
     s.L(1.25, 18.7, 1.25, 17.6, "E-GRND-N")
     ground(s, 1.25, 17.6)
-    T("MBJ 2/0 + GEC" if fx else "MBJ + GEC", 1.45, 17.3, 0.075, "ML")
-    T("(ONLY N-G BOND)" if fx else "", 1.45, 17.13, 0.075, "ML")
+    T("MBJ 2/0 + GEC" if fx else "MBJ + GEC", 1.45, 17.3, 0.09, "ML")
+    T("(ONLY N-G BOND)" if fx else "", 1.45, 17.1, 0.09, "ML")
     cols = [("LP-1", 3.4), ("PP-1", 6.0), ("EVP-1", 8.6), ("RTU-1", 11.2), ("ATS-E", 14.0), ("HP-1", 16.3),
             ("SPARE", 18.0), ("SPACE", 19.7), ("ATS-S", 22.0)]
     for name, x in cols:
@@ -446,29 +447,29 @@ def e601(out, stage):
         if name == "ATS-E":
             switch(s, x, 18.15, 17.8)
             if fx:
-                fuse(s, x, 17.45, "60 A SWITCH\n40 A CLASS J TD", h=0.075)
+                fuse(s, x, 17.45, "60 A SWITCH\n40 A CLASS J TD", h=0.095)
             else:
-                brk(s, x, 17.45, f"{F['ATS-E']['ocpd']} A 3P TM", h=0.075)
+                brk(s, x, 17.45, f"{F['ATS-E']['ocpd']} A 3P TM", h=0.095)
         elif name == "HP-1":
-            brk(s, x, 17.95, "225 A 3P SPACE\nFUTURE HEAT PUMP", h=0.075, lay="E-DIAG-FUTR")
+            brk(s, x, 17.95, "225 A 3P SPACE\nFUTURE HEAT PUMP", h=0.095, lay="E-DIAG-FUTR")
         elif name == "SPARE":
-            brk(s, x, 17.95, "100 A 3P\nSPARE", h=0.075)
+            brk(s, x, 17.95, "100 A 3P\nSPARE", h=0.095)
         elif name == "SPACE":
-            brk(s, x, 17.95, "SPACE", h=0.075, lay="E-DIAG-FUTR")
+            brk(s, x, 17.95, "SPACE", h=0.095, lay="E-DIAG-FUTR")
         else:
-            brk(s, x, 17.95, f"{F[name]['ocpd']} A 3P", h=0.075)
+            brk(s, x, 17.95, f"{F[name]['ocpd']} A 3P", h=0.095)
         if name in ("HP-1", "SPARE", "SPACE"):
             continue
         y_leave = 17.2 if name == "ATS-E" else 17.8
         s.L(x, y_leave, x, 14.0 if name not in ("ATS-E", "ATS-S") else 13.2, DN, lw=35)
-        vtext(s, x - 0.13, 14.25 if name not in ("ATS-E", "ATS-S") else 13.45,
-              fdr(name, "3" if name == "RTU-1" else "4"))
+        vtext(s, x - 0.15, 14.25 if name not in ("ATS-E", "ATS-S") else 13.45,
+              fdr(name, "3" if name == "RTU-1" else "4"), h=0.105)
     meter(s, 8.6, 15.6, "SM-1")
     for name, x in (("LP-1", 3.4), ("PP-1", 6.0), ("EVP-1", 8.6)):
         sp = spec[name]
         panel_box(s, x, 14.0, 2.3, 1.3, [name, f"{sp['bus']} A MLO, {sp['spaces']} SPACES",
-                                         f"{sp['aic'] // 1000} kAIC" if fx else "", afc(name)])
-    panel_box(s, 11.2, 14.0, 2.3, 1.0, ["RTU-1", "60 A NF DISCONNECT AT UNIT", afc("RTU-1")])
+                                         f"{sp['aic'] // 1000} kAIC" if fx else "", afc(name)], lh=0.09)
+    panel_box(s, 11.2, 14.0, 2.3, 1.0, ["RTU-1", "60 A NF DISCONNECT AT UNIT", afc("RTU-1")], lh=0.09)
     T("EMS-1 LIMITS EVP-1 TO 125 A (750.30)", 8.6, 12.45, 0.08, "MC")
     # ---- transfer switches ---------------------------------------------------------------
     g = M["gen"]
@@ -476,26 +477,26 @@ def e601(out, stage):
     def ats(x, name, rating, art, e_side):
         s.R(x - 0.6, 11.9, x + 0.6, 13.2, DN, lw=50)
         T(name, x, 12.85, 0.1, "MC", True)
-        T(rating, x, 12.6, 0.075, "MC")
-        T(art, x, 12.4, 0.075, "MC")
+        T(rating, x, 12.6, 0.09, "MC")
+        T(art, x, 12.38, 0.09, "MC")
         T("N", x - 0.35, 13.05, 0.07, "MC", True)
         T("E", x + 0.45 * e_side, 12.55, 0.07, "MC", True)
         s.L(x, 11.9, x, 10.9, DN, lw=35)
     ats(14.0, "ATS-E", "40 A, 3-POLE" if fx else "40 A", "ART. 700, 10 S", 1)
     ats(22.0, "ATS-S", "100 A, 3-POLE" if fx else "100 A", "ART. 702", -1)
     sp = spec["EP-1"]
-    panel_box(s, 14.0, 10.9, 2.6, 1.15, ["EP-1 EMERGENCY", f"{sp['bus']} A, {sp['main'].upper()}",
-                                         (f"200 kA SCCR  " + afc("EP-1")) if fx else "60 A TM MAIN, TM BRANCHES"])
-    spd(s, 15.3, 10.3, 1)
+    panel_box(s, 14.0, 10.9, 3.0, 1.15, ["EP-1 EMERGENCY", f"{sp['bus']} A, {sp['main'].upper()}",
+                                         (f"200 kA SCCR  " + afc("EP-1")) if fx else "60 A TM MAIN, TM BRANCHES"], lh=0.09)
+    spd(s, 15.5, 10.3, 1)
     T("TO EGRESS LIGHTING, EXITS, FACP-1", 14.0, 9.55, 0.08, "MC")
     sp = spec["SP-1"]
-    panel_box(s, 22.0, 10.9, 2.6, 1.15, ["SP-1 STANDBY", f"{sp['bus']} A MLO, {sp['spaces']} SPACES",
-                                         (f"{sp['aic'] // 1000} kAIC  " + afc("SP-1")) if fx else ""])
+    panel_box(s, 22.0, 10.9, 3.0, 1.15, ["SP-1 STANDBY", f"{sp['bus']} A MLO, {sp['spaces']} SPACES",
+                                         (f"{sp['aic'] // 1000} kAIC  " + afc("SP-1")) if fx else ""], lh=0.09)
     s.L(22.0, 9.75, 22.0, 7.4, DN, lw=35)
-    brk(s, 22.0, 9.3, f"{F['FIP-1']['ocpd']} A 3P", h=0.075)
-    vtext(s, 21.87, 7.6, fdr("FIP-1"))
+    brk(s, 22.0, 9.3, f"{F['FIP-1']['ocpd']} A 3P", h=0.095)
+    T(fdr("FIP-1"), 22.15, 8.4, 0.095, "ML")
     panel_box(s, 22.0, 7.4, 3.0, 1.15, ["FIP-1 FUEL ISLAND", "125 A, 30 A MCB, LOCKABLE, NEMA 4X",
-                                        "C-FI 4-POLE CONTACTOR, ESS-1 / ESS-2"])
+                                        "C-FI 4-POLE CONTACTOR, ESS-1 / ESS-2"], lh=0.09)
     # ---- generator -----------------------------------------------------------------------
     gx, gy = 18.0, 5.4
     gen(s, gx, gy, r=0.4)
@@ -515,12 +516,12 @@ def e601(out, stage):
         parts = lab.split(", ")
         for i, ln in enumerate([parts[0], ", ".join(parts[1:])] if len(parts) > 1 else [lab]):
             if ln:
-                T(ln, x + (-0.15 if side == "L" else 0.15), 7.85 - i * 0.16, 0.075, "MR" if side == "L" else "ML")
+                T(ln, x + (-0.15 if side == "L" else 0.15), 7.83 - i * 0.18, 0.09, "MR" if side == "L" else "ML")
     s.L(17.4, 12.55, 14.6, 12.55, DN, lw=35)
     s.L(18.6, 12.55, 21.4, 12.55, DN, lw=35)
-    T(fdr("GEN-ATS-E"), 16.0, 12.68, 0.075, "MC")
-    T(fdr("GEN-ATS-S"), 20.0, 12.68, 0.075, "MC")
-    T("CB-GE IN ITS OWN COMPARTMENT (700.10(B)(5))", 17.25, 8.6, 0.075, "MR")
+    T(fdr("GEN-ATS-E"), 16.0, 12.7, 0.095, "MC")
+    T(fdr("GEN-ATS-S"), 20.0, 12.7, 0.095, "MC")
+    T("CB-GE IN ITS OWN COMPARTMENT (700.10(B)(5))", 17.25, 8.6, 0.09, "MR")
     if fx:
         T("GEN-1 IS NOT A SEPARATELY DERIVED SYSTEM: SOLID NEUTRAL THROUGH 3-POLE TRANSFER SWITCHES, NO N-G BOND AT "
           "GEN-1 (250.30, 250.35(B))", 6.0, 4.3, 0.08, "ML", True)
@@ -542,8 +543,8 @@ def e601(out, stage):
         cloud_table(s, 1)
         s.rc_cloud(9.4, 20.55, 17.6, 21.08, 1, label_at=(17.75, 21.3), arc=0.2)
         s.rc_cloud(13.2, 17.15, 15.5, 18.1, 2, label_at=(15.55, 18.05))
-        s.rc_cloud(14.7, 7.4, 17.7, 8.9, 2, label_at=(14.0, 8.75), arc=0.22)
-        s.rc_cloud(21.65, 7.5, 22.25, 9.0, 6, label_at=(21.0, 8.7))
+        s.rc_cloud(14.35, 7.4, 17.7, 8.9, 2, label_at=(13.65, 8.75), arc=0.22)
+        s.rc_cloud(21.75, 8.1, 24.45, 8.7, 6, label_at=(21.0, 8.7))
         s.rc_cloud(5.75, 4.0, 23.9, 4.6, 7, label_at=(24.0, 4.5), arc=0.22)
     wnotes(s, "NOTES", [
         "1. Fault current by the point-to-point method from T-1 (225 kVA, 2.5 % Z x 0.9, infinite primary) plus motor "

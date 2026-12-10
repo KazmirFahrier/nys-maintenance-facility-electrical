@@ -1,10 +1,10 @@
-Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc98923).
+Redirect stdout (file: C:\Users\a\AppData\Local\Temp\accc92802).
 AcCoreConsole: StdOutConsoleMode: processed-output: disabled,auto
 AutoCAD Core Engine Console - Copyright 2026 Autodesk, Inc.  All rights reserved. (X.156.0.0)
 
 Execution Path:
 C:\Program Files\Autodesk\AutoCAD 2027\accoreconsole.exe
-Current Directory: C:\Windows\System32
+Current Directory: C:\WINDOWS\system32
 
 Version Number: X.156.0.0 (UNICODE)
 LogFilePath has been set to the working folder.
@@ -69,6 +69,7 @@ Auditing Entities Pass 2
 Pass 2 900     objects audited
 Auditing Blocks
 
+CoreHeartBeat
  57      Blocks audited
 
 
@@ -160,7 +161,7 @@ PLOT STYLE NYS-E-Monochrome.ctb"\nPLOT STYLE NYS-E-Monochrome.ctb"
 Command: (command "_.-PLOT" "_Y" lay "DWG To PDF.pc3" "ARCH full bleed D (36.00 x 24.00 Inches)" "_I" "_L" "_N" "_L" "1:1" "0,0" "_Y" ctb "_Y" "_N" "_N" "_N" (strcat pre "..\\pdf\\" b ".pdf") "_Y" "_Y")
 _.-PLOT Detailed plot configuration? [Yes/No] <No>: _Y
 Enter a layout name or [?] <E-601>: E-601 Enter an output device name or [?] <DWG To PDF.pc3>: DWG To PDF.pc3 Enter paper size or [?] <ANSI A (11.00 x 8.50 Inches)>: ARCH full bleed D (36.00 x 24.00 Inches) Enter paper units [Inches/Millimeters] <Inches>: _I Enter drawing orientation [Portrait/Landscape] <Landscape>: _L Plot upside down? [Yes/No] <No>: _N Enter plot area [Display/Extents/Layout/View/Window] <Layout>: _L Enter plot scale (Plotted Inches=Drawing Units) or [Fit] <1=1>: 1:1 Enter plot offset (x,y) <0.00,0.00>: 0,0 Plot with plot styles? [Yes/No] <Yes>: _Y Enter plot style table name or [?] (enter . for none) <>: NYS-E-Monochrome.ctb Plot with lineweights? [Yes/No] <Yes>: _Y Scale lineweights with plot scale? [Yes/No] <No>: _N Plot paper space first? [Yes/No] <No>: _N Hide paperspace objects? [Yes/No] <No>: _N
-Enter file name <C:\Users\Public\SVMF\job-level\runs\20261210-073435\90\dxf\E-601_One-Line-E-601.pdf>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\90\dxf\..\pdf\E-601_One-Line.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
+Enter file name <C:\Users\Public\FacilityLabels_4f1531d\runs\20261210-141741\90\dxf\E-601_One-Line-E-601.pdf>: C:\Users\Public\FacilityLabels_4f1531d\runs\20261210-141741\90\dxf\..\pdf\E-601_One-Line.pdf Save changes to page setup [Yes/No]? <N> _Y Proceed with plot [Yes/No] <Y>: _Y Effective plotting area:  36.00 wide by 24.00 high
 
 Plotting viewport 1.
 CoreHeartBeat
@@ -170,7 +171,7 @@ Command: nil
 Command: (command "_.SAVEAS" "2018" (strcat pre "..\\dwg\\" b ".dwg"))
 _.SAVEAS
 Current file format: AutoCAD 2018 Drawing
-Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\SVMF\job-level\runs\20261210-073435\90\dxf\E-601_One-Line.dwg>: C:\Users\Public\SVMF\job-level\runs\20261210-073435\90\dxf\..\dwg\E-601_One-Line.dwg
+Enter file format [R14(LT98&LT97)/2000(LT2000)/2004(LT2004)/2007(LT2007)/2010(LT2010)/2013(LT2013)/2018(LT2018)/Standards/DXF/Template] <2018>: 2018 Save drawing as <C:\Users\Public\FacilityLabels_4f1531d\runs\20261210-141741\90\dxf\E-601_One-Line.dwg>: C:\Users\Public\FacilityLabels_4f1531d\runs\20261210-141741\90\dxf\..\dwg\E-601_One-Line.dwg
 Command: nil
 
 Command: (princ "\nSHEET DONE")
