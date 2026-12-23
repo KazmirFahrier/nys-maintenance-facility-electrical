@@ -374,7 +374,8 @@ def submittals():
                        "Class J fuses", "3-pole, 40 A, 200 kA with Class J fuses", "Complies"),
              ("ATS-S withstand", f"At least {kA(F90['ATS-S']['total'])} with the MSB feeder breaker",
               "14 kA any-breaker rating", "**Provide** the specific-breaker rating for the MSB's breaker"),
-             ("TGC-1 and MTS-1", "60 A, 3-pole double-throw, UL 1008, cam-type inlets, contact to RA-1 (700.3(F))",
+             ("TGC-1 and MTS-1", "60 A, 3-pole double-throw, UL 1008, cam-type inlets, start terminals, contact to RA-1 "
+                                 "(700.3(F))",
               "As specified", "Complies"),
              ("Annunciator and FA contacts", "Remote annunciator; dry contacts for running, trouble and transfer",
               "Included", "Complies"),
@@ -653,8 +654,8 @@ def closeout():
                 "building steel bond"),
                ("Transfer switches", "ANSI/NETA ATS, NFPA 110",
                 "Transfer and retransfer times, time delays, in-phase or delayed transition, engine-start "
-                "contacts, alarms to the fire alarm panel; MTS-1 cannot close on both sources, phase rotation at the "
-                "TGC-1 inlets"),
+                "contacts, alarms to the fire alarm panel; MTS-1 cannot close on both sources, phase "
+                "rotation and the start signal at TGC-1"),
                ("Generator acceptance", "NFPA 110",
                 "Cold start and transfer of the emergency loads within 10 s; the building-load test in the E-604 "
                 "steps; a 2-hour full-load run on a load bank; shutdown alarms; fuel tank leak detection"),
@@ -828,7 +829,8 @@ def addendum(sms):
          "ES-101, E-501; 26 05 43"),
         ("Permanent connection for a temporary generator: TGC-1 with manual transfer switch MTS-1",
          "The emergency system has one alternate source. 700.3(F) asks for a permanent means to connect a temporary one "
-         "while GEN-1 is out for maintenance or repair.", "E-001, ES-101, E-601, E-604, E-605; 26 36 00"),
+         "while GEN-1 is out for maintenance or repair. A second start contact on ATS-E starts the temporary "
+         "generator, so that it picks up the emergency loads within 10 s.", "E-001, ES-101, E-601, E-604, E-605; 26 36 00"),
         (f"CB-GS short-time pickup: 3 x ({c['pickup_new']:.0f} A) in place of 6 x ({c['pickup_old']:.0f} A)",
          f"GEN-1 sustains about {GA['i_sustained']:.0f} A into a bolted fault, below the old pickup, so the breaker would have "
          f"waited about {c['t_old']:.0f} s on its long-time curve. At 3 x it clears in about {c['t_new']:.2f} s.",

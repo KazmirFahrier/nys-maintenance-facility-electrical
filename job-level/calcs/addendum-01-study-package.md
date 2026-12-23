@@ -242,9 +242,12 @@ The worst step stays under the 15% limit with a 40 kW set, and the running load 
 | What 700.3(F) asks for | How it is met |
 | --- | --- |
 | Connecting the temporary source needs no change to the permanent wiring | Cam-type inlets on the cabinet |
+| The emergency loads transfer to it as 700.12 asks, within 10 s | A second engine-start contact on ATS-E goes to TGC-1, so a loss of power starts the temporary generator (E-605) |
 | Phase rotation and system bonding are marked at the connection | Sign: A-B-C rotation; neutral bonded at the service, so the portable unit's neutral-to-ground bond is removed |
 | The two sources cannot feed each other | One double-throw switch: only one position can be closed |
 | A contact signals away from the switch that the permanent source is disconnected | MTS-1's auxiliary contact lights 'GEN-1 disconnected' on RA-1 in corridor 101 (E-605) |
+
+**Start signal.** ATS-E calls for a generator by closing an engine-start contact, which is wired to GEN-1. A second contact is wired to two terminals beside the inlets, for the start input of the temporary generator. GEN-1's own start circuit is not touched. The temporary generator needs an automatic start, a battery charger and an engine heater. One without an automatic start has to run the whole time GEN-1 is out of service.
 
 **Coordination.** On the temporary source EP-1's 20 A Class CF fuses sit behind the same 40 A Class J fuses as on the normal source, so the 2:1 ratio holds (700.32). MTS-1 stays in the GEN-1 position in normal use, and moving it does not affect ATS-E's transfer. The emergency load is 1.8 kVA, small enough for a towable set of 10 kW or more.
 

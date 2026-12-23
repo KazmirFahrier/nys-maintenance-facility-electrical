@@ -687,12 +687,19 @@ def sec_temporary(M):
         "",
         table(["What 700.3(F) asks for", "How it is met"], [
             ("Connecting the temporary source needs no change to the permanent wiring", "Cam-type inlets on the cabinet"),
+            ("The emergency loads transfer to it as 700.12 asks, within 10 s",
+             "A second engine-start contact on ATS-E goes to TGC-1, so a loss of power starts the temporary generator (E-605)"),
             ("Phase rotation and system bonding are marked at the connection",
              "Sign: A-B-C rotation; neutral bonded at the service, so the portable unit's neutral-to-ground bond is removed"),
             ("The two sources cannot feed each other", "One double-throw switch: only one position can be closed"),
             ("A contact signals away from the switch that the permanent source is disconnected",
              "MTS-1's auxiliary contact lights 'GEN-1 disconnected' on RA-1 in corridor 101 (E-605)"),
         ]),
+        "",
+        "**Start signal.** ATS-E calls for a generator by closing an engine-start contact, which is wired to GEN-1. A second "
+        "contact is wired to two terminals beside the inlets, for the start input of the temporary generator. GEN-1's own "
+        "start circuit is not touched. The temporary generator needs an automatic start, a battery charger and an engine "
+        "heater. One without an automatic start has to run the whole time GEN-1 is out of service.",
         "",
         "**Coordination.** On the temporary source EP-1's 20 A Class CF fuses sit behind the same 40 A Class J fuses as on "
         "the normal source, so the 2:1 ratio holds (700.32). MTS-1 stays in the GEN-1 position in normal use, and moving it "
@@ -1029,6 +1036,9 @@ def energy_memo(lighting_cost=None):
                + new_l * HOURS["life"])
     d_kw = (old_g + old_o + old_l) - (new_g + new_o + new_l)
     save = (kwh_old - kwh_new) * RATE_KWH + d_kw * RATE_KW * 12
+    # Addendum No. 1's second strip in room 103 (32 W), noted under the assumptions; the totals stay the 100 % set's
+    strip = JM.lighting(JM.ADDENDUM)["total_w"] / 1000 - JM.lighting("100")["total_w"] / 1000
+    strip_kwh = strip * HOURS["office"] * CTRL["office"]
     # lot lighting: 6 x 400 W MH (458 W input) to 6 x 150 W LED, dusk to dawn 4,100 h
     lot_old, lot_new = 6 * 0.458, 6 * lc["S1"]["w"] / 1000
     lot_save = (lot_old - lot_new) * 4100 * RATE_KWH
@@ -1110,6 +1120,9 @@ def energy_memo(lighting_cost=None):
         "rates page. Confirm the service classification (SC-3 applies above 100 kW) and the column with National "
         "Grid before using this figure.",
         "- Lot lighting: dusk to dawn, about 4,100 h a year, photocell and time clock.",
+        f"- Addendum No. 1 adds a second {strip * 1000:.0f} W strip in mechanical room 103. It is not in the totals above. It "
+        f"uses about {strip_kwh:.0f} kWh and {money(strip_kwh * RATE_KWH + strip * RATE_KW * 12)} a year, too little to "
+        "change a conclusion here.",
         "- The 2x4 troffers and the 4 ft strips are taken at their T8 wattages, 86 W and 59 W. On ED-101 six of the "
         "fourteen troffers and all five strips are T12 units, which draw about 120 W and 86 W, so the existing load, and "
         "the savings, are about 0.3 kW low.",
