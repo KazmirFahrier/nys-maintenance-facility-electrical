@@ -692,7 +692,7 @@ def service_calc(C, include_alt=False):
     nrec = sum(1 for r in RECEPTACLES if r[0] in ("DUP", "GFI", "WP", "CR"))
     rec = 180 * nrec
     rec_d = min(rec, 10000) + 0.5 * max(0, rec - 10000)
-    items.append((f"Receptacles, {nrec} x 180 VA (220.14(I)), 220.44 first 10 kVA at 100 %", rec, rec_d))
+    items.append((f"Receptacles, {nrec} x 180 VA (220.14(I)), 220.47 first 10 kVA at 100 %", rec, rec_d))
     ded = sum(DEDICATED_VA.values())
     items.append(("Dedicated outlets (microwave, refrigerator, copier, IT rack) at nameplate", ded,
                   ded + 0.25 * DEDICATED_VA["IT rack (existing, reconnect)"]))

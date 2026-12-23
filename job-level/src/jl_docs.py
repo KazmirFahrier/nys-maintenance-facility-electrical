@@ -17,7 +17,7 @@ BRIEF_REV = "revision 5 of the brief (2026-12-09 19:34 UTC)"
 NOTICE = ("> Self-directed portfolio project. The facility, the owner, the utility's responses and all data are "
           "fictional. Not for construction; not reviewed by a licensed engineer or an authority having jurisdiction.")
 STAGE_LABEL = {"30": "30% schematic design", "60": "60% design development", "90": "90% construction documents",
-               "100": "100% bid set"}
+               "100": "100% bid set", JM.ADDENDUM: "Addendum No. 1"}
 SQ3, V = JM.SQ3, JM.V_LL
 
 
@@ -40,8 +40,8 @@ def head(title, stage=None, subtitle=None):
            f"Project {p['number']}, Contract E (Electrical)."]
     if stage:
         out[-1] += "  "
-        out.append(f"{STAGE_LABEL[stage][0].upper() + STAGE_LABEL[stage][1:]} submission, "
-                   f"{JM.STAGE_DATE[stage]}.")
+        out.append(f"{STAGE_LABEL[stage][0].upper() + STAGE_LABEL[stage][1:]}"
+                   f"{'' if stage == JM.ADDENDUM else ' submission'}, {JM.STAGE_DATE[stage]}.")
     if subtitle:
         out += ["", subtitle]
     out += ["", NOTICE, ""]
@@ -87,13 +87,13 @@ def room_name(n):
     return string.capwords(n.lower()).replace(" It", " IT")
 
 
-def assemble(items):
+def assemble(items, top=""):
     """items: (key, text) with each text starting '## N. Title'; renumber and resolve [[sec:key]] references."""
     nums, out = {}, []
     for i, (k, t) in enumerate(items, 1):
         nums[k] = i
         out.append(re.sub(r"^## [0-9]+\. ", f"## {i}. ", t, count=1))
-    text = "\n".join(out)
+    text = top + "\n".join(out)
     return re.sub(r"\[\[sec:(\w+)\]\]", lambda m: f"section {nums[m.group(1)]}", text)
 
 
@@ -170,12 +170,14 @@ def sec_ems(M):
         "panel and service are sized for the setpoint rather than the sum of the ports.",
         "",
         table(["Item", "Value"], [
-            ("Unmanaged load, 16 ports x 32 A x 208 V x 1.25 / 1000 (continuous)",
+            (f"Unmanaged load, {JM.EV_PORTS} ports x {JM.D.EV_CALC_VA / 1000:.1f} kVA (220.57: 7,200 VA or the nameplate, "
+             "whichever is larger)",
              f"{e['unmanaged_kva']:.1f} kVA"),
             ("Energy needed each night, 16 x 25 kWh / 0.90", f"{e['need_kwh']:.0f} kWh"),
             (f"EMS setpoint, {JM.EMS_AMPS:.0f} A per phase at 208 V", f"{e['setpoint_kva']:.1f} kVA"),
             ("Hours to deliver the nightly energy at the setpoint", f"{e['hours']:.1f} h (dwell {JM.EV_DWELL_H:.0f} h)"),
-            ("Average current per port with all 16 charging", f"{e['per_port_a']:.1f} A"),
+            (f"Average current per port with all {JM.EV_PORTS} charging, {e['setpoint_kva']:.1f} kVA / {JM.EV_PORTS} / "
+             "208 V", f"{e['per_port_a']:.1f} A"),
         ], ["l", "r"]),
         "",
         f"The {JM.EMS_AMPS:.0f} A setpoint recharges the full fleet in about {e['hours']:.0f} hours, inside the "
@@ -358,8 +360,25 @@ def tcc_figure(path, title, devices, marks, note=None):
     plt.close(fig)
 
 
+def tcc_cb_gs(path):
+    """CB-GS at the bid set's 6 x and the addendum's 3 x short-time pickup, against what GEN-1 can sustain."""
+    M = JM.model(JM.ADDENDUM)
+    g, c = M["gen"], JM.cb_gs_check(M)
+    tcc_figure(path, "CB-GS, 100 A LSI: short-time pickup 6 x (bid set) and 3 x (Addendum No. 1)",
+               [("6 x", "Bid set: short-time pickup 6 x (600 A)", JM.devices("100", g)["cb_gs"]),
+                ("3 x", "Addendum No. 1: short-time pickup 3 x (300 A)", M["devices"]["cb_gs"])],
+               [(c["load"], f"Largest load, motors starting {c['load']:.0f} A", "L", 0.012),
+                (g["i_sustained"], f"GEN-1 sustained fault {g['i_sustained']:.0f} A", "R", 0.012)])
+
+
+def tcc_stage(st):
+    """The stage whose time-current figures apply: the emergency system's devices are final from 90 % on."""
+    return "90" if JM.fixed(st) else st
+
+
 def make_tccs():
     figs = {}
+    tcc_cb_gs(ROOT / "calcs" / "figures" / f"tcc-{JM.ADDENDUM}-cb-gs.png")
     for st in ("60", "90"):
         M = JM.model(st)
         dv, g = M["devices"], M["gen"]
@@ -407,9 +426,27 @@ def sec_coord(M, st):
                                               "when switched on"),
         ("ATS-E feeder (MSB)", dv["ats_e_feed"]["desc"], "60 A fused switch, Class J time-delay 40 A"),
         ("CB-GE (on GEN-1)", dv["cb_ge"]["desc"], "LT 1.0 x In; STPU 8 x; STD 0.3 s (I2t off); INST off"),
-        ("CB-GS (on GEN-1)", dv["cb_gs"]["desc"], "LT 1.0 x In; STPU 6 x; STD 0.3 s; INST off"),
+        ("CB-GS (on GEN-1)", dv["cb_gs"]["desc"], f"LT 1.0 x In; STPU {dv['cb_gs'].get('Isd', '-')} x; STD 0.3 s; INST off"),
         ("EP-1 branches", dv["ep1_branch"]["desc"], "Fusible panelboard, Class CF time-delay, 20 A"),
     ]
+    gs_text = []
+    if JM.corrected(st):
+        c, g = JM.cb_gs_check(M), M["gen"]
+        gs_text = [
+            f"**CB-GS's short-time pickup (Addendum No. 1).** The bid set had CB-GS at 6 x, {c['pickup_old']:.0f} A. GEN-1 "
+            f"starts a bolted fault at {kA(g['i_fault'])}, but its current falls below {c['pickup_old']:.0f} A in about "
+            f"{c['t_below'] * 1000:.0f} ms and settles at {g['i_sustained']:.0f} A, so the breaker would wait on its "
+            f"long-time band, about {c['t_old']:.0f} s. At 3 x, {c['pickup_new']:.0f} A, the sustained current is above the "
+            f"pickup with tolerance and the breaker clears in about {c['t_new']:.2f} s. The largest load it carries, every "
+            f"standby load running plus the largest starting step, is about {c['load']:.0f} A, under half the new pickup.",
+            "",
+            "The lower setting has one cost. Between about 270 and 360 A a fault on the 30 A feeder to FIP-1 can open CB-GS "
+            "before the feeder breaker. SP-1 is optional standby (Article 702), which has no selective coordination rule, "
+            "and a generator breaker that clears a fault matters more here. Confirm both settings with the generator's "
+            "decrement curve and the breaker's curves (26 05 73.16).",
+            "",
+            f"![CB-GS at 6 x and 3 x short-time pickup](figures/tcc-{JM.ADDENDUM}-cb-gs.png)",
+            ""]
     return "\n".join([
         "## 5. Selective coordination of the emergency system (700.32)", "",
         "**Inputs.** The overcurrent devices on both sources of EP-1, the available fault current at each device "
@@ -425,9 +462,9 @@ def sec_coord(M, st):
         "",
         table(["Source", "Downstream device", "Upstream device", "Fault current", "Result"], rows),
         "",
-        f"![Time-current curves, normal source](figures/tcc-{st}-normal.png)",
+        f"![Time-current curves, normal source](figures/tcc-{tcc_stage(st)}-normal.png)",
         "",
-        f"![Time-current curves, generator source](figures/tcc-{st}-generator.png)",
+        f"![Time-current curves, generator source](figures/tcc-{tcc_stage(st)}-generator.png)",
         "",
         "**Why it works.** Thermal-magnetic breakers cannot coordinate here: at the generator's limited fault "
         "current, the instantaneous trips of a 60 A main and a 100 A generator breaker overlap the 20 A branch "
@@ -437,7 +474,9 @@ def sec_coord(M, st):
         "MSB main's instantaneous pickup (12 x 800 A = 9.6 kA) is above the fault current at ATS-E, so a fault on "
         "the emergency system cannot trip it instantaneously.",
         "",
-        "**Maintenance mode.** While ERMS is switched on (240.87), the MSB main trips instantaneously above about "
+        *gs_text,
+        "**Maintenance mode.** ERMS is provided by choice: 240.87 asks for a method to reduce clearing time only where "
+        "the breaker can be set at 1,200 A or more. While it is switched on, the MSB main trips instantaneously above about "
         "1.6 kA and is no longer selective with the 40 A fuses. ERMS is used only while a qualified person works "
         "on the energized switchboard; if the main opens, ATS-E transfers EP-1 to GEN-1 within 10 seconds.",
         "",
@@ -518,7 +557,7 @@ def sec_arc(M, st):
         "",
         f"1. The MSB is worse with the smaller transformer: at 225 kVA the reduced arcing current "
         f"({m['iarc_min']:.1f} kA) falls below the main's instantaneous pickup with tolerance, so the arc lasts "
-        "the full 0.35 s short-time band. ERMS (240.87) brings the MSB to about 1.1 cal/cm2 while it is on.",
+        "the full 0.35 s short-time band. ERMS brings the MSB to about 1.1 cal/cm2 while it is on.",
         "2. The line side of the MSB main is cleared only by the utility's primary fuse, whose curve National Grid "
         "has not supplied; with the 2 s cap it is above 40 cal/cm2. The label says no energized work there.",
         "3. FIP-1's bolted fault current is about 1 kA. IEEE 1584-2018 notes that sustained arcs are possible but "
@@ -544,7 +583,8 @@ def sec_arc(M, st):
         "",
         gen_text,
         "",
-        "**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label carries the larger result of the utility and "
+        "**Labels (NFPA 70E 130.5(H)).** NEC 110.16(B) asks for a detailed label only on equipment rated 1,000 A or "
+        "more, so at 800 A these are provided by choice. Each label carries the larger result of the utility and "
         "generator cases. It gives the nominal voltage (208Y/120 V), the "
         "available fault current, the clearing time of the protective device, the date of the study, the "
         "incident energy and its working distance, the arc-flash boundary, the limited approach boundary "
@@ -594,8 +634,9 @@ def sec_gen(M, st):
                 ("Largest step", f"Step {worst[0]}: {worst[2]:.1f} kVA, dip {worst[3] * 100:.1f} %"),
                 ("NFPA 110 classification", g["nfpa110"]),
                 ("Fuel use at full load", f"{g['gph']} gal/h"),
-                ("Fuel required", f"{g['hours_target']} h x {g['gph']} gal/h"
-                                  + (" / 0.95 usable" if JM.fixed(st) else " (nominal tank volume)")),
+                ("Fuel required", f"{g['hours_target']} h x {g['gph']} gal/h x {JM.FUEL_MARGIN} (NFPA 110 5.5.3) = "
+                                  f"{g['need']:.0f} gal" if JM.corrected(st) else
+                                  f"{g['hours_target']} h x {g['gph']} gal/h" + (" / 0.95 usable" if JM.fixed(st) else " (nominal tank volume)")),
                 ("Sub-base tank", f"**{g['tank']} gal** nominal, {g['hours']:.1f} h at full load"),
                 ("Enclosure footprint (typical)", f"{L} x {W} ft"),
                 ("Tank height / pad / breaker centerline / top", f"{g['tank_ht_in']} in. / {g['pad_in']} in. / "
@@ -603,14 +644,22 @@ def sec_gen(M, st):
                 ("Subtransient fault current at the terminals", kA(g["i_fault"])),
             ], ["l", "l"]), ""]
     if JM.fixed(st):
+        tank_text = (
+            f"NFPA 110 5.5.3 asks for a main tank that holds at least 133 % of the fuel for the class, {g['need']:.0f} gal "
+            f"for 48 hours, so Addendum No. 1 raises the tank from 175 to {g['tank']} gal, the next standard size. The tank is "
+            f"{g['tank_ht_in'] - JM.model('100')['gen']['tank_ht_in']} in. taller; the output breaker's handle, "
+            f"{g['breaker_in']} in. above grade, stays under the 79 in. limit "
+            "(240.24(A)). The rule was read in secondary sources, not in the standard itself; confirm it there before the "
+            "tank is released." if JM.corrected(st) else
+            "The 48-hour tank is the "
+            "same nominal size as at 60 % because the smaller generator burns less than half the fuel; it is "
+            "taller because the footprint is smaller, and the output breaker stays well under the 79 in. "
+            "handle limit (240.24(A)).")
         out += ["The worst step stays under the 15 % limit with a 40 kW set, and the running load is about 57 % of "
-                "rating, which avoids light-load wet stacking during the monthly exercise. The 48-hour tank is the "
-                "same nominal size as at 60 % because the smaller generator burns less than half the fuel; it is "
-                "taller because the footprint is smaller, and the output breaker stays well under the 79 in. "
-                "handle limit (240.24(A)).",
+                "rating, which avoids light-load wet stacking during the monthly exercise. " + tank_text,
                 "",
                 "**Petroleum bulk storage (6 NYCRR Part 613).** The facility is already a registered petroleum bulk "
-                "storage facility (its fuel island tanks exceed 110 gallons, 613-1.3). The new 175 gallon sub-base "
+                "storage facility (its fuel island tanks exceed 110 gallons, 613-1.3). " + f"The new {g['tank']} gallon sub-base "
                 "tank is also over 110 gallons, so the owner must notify DEC at least 30 days before it is installed "
                 "(613-1.9(h)) and obtain a revised registration certificate before the tank first receives fuel "
                 "(613-1.9(a)). The added capacity may move the facility into a higher fee tier at renewal. These "
@@ -622,6 +671,37 @@ def sec_gen(M, st):
     out += ["**Shown on:** E-501 detail 1 (pad, tank, heights), E-604 (steps and sizing), E-605 (sequencer), "
             "E-601.", ""]
     return "\n".join(out)
+
+
+def sec_temporary(M):
+    f = M["feeders"]["GEN-ATS-E"]
+    return "\n".join([
+        "## 7. Temporary generator connection (700.3(F))", "",
+        "**Why.** The emergency system has one alternate source, GEN-1. 700.3(F) asks for a permanent means to connect "
+        "a portable or temporary source while that generator is out of service for maintenance or repair. The bid set had "
+        "none; Addendum No. 1 adds it.",
+        "",
+        f"**Design.** TGC-1, a NEMA 3R cabinet outside room 102, holds a 60 A, 3-pole, double-throw manual transfer switch "
+        f"(MTS-1) with a solid neutral in the {f['ocpd']} A feeder from CB-GE to ATS-E, and five color-coded cam-type "
+        "inlets (three phases, neutral, ground) with 40 A Class J time-delay fuses in the temporary source's phases.",
+        "",
+        table(["What 700.3(F) asks for", "How it is met"], [
+            ("Connecting the temporary source needs no change to the permanent wiring", "Cam-type inlets on the cabinet"),
+            ("Phase rotation and system bonding are marked at the connection",
+             "Sign: A-B-C rotation; neutral bonded at the service, so the portable unit's neutral-to-ground bond is removed"),
+            ("The two sources cannot feed each other", "One double-throw switch: only one position can be closed"),
+            ("A contact signals away from the switch that the permanent source is disconnected",
+             "MTS-1's auxiliary contact lights 'GEN-1 disconnected' on RA-1 in corridor 101 (E-605)"),
+        ]),
+        "",
+        "**Coordination.** On the temporary source EP-1's 20 A Class CF fuses sit behind the same 40 A Class J fuses as on "
+        "the normal source, so the 2:1 ratio holds (700.32). MTS-1 stays in the GEN-1 position in normal use, and moving it "
+        f"does not affect ATS-E's transfer. The emergency load is {JM.emergency_kva(JM.ADDENDUM):.1f} kVA, small enough for "
+        "a towable set of 10 kW or more.",
+        "",
+        "The wording of 700.3(F) was read in published code commentary, not in the code book itself.",
+        "",
+        "**Shown on:** ES-101 (keynote 11), E-601, E-604, E-605, 26 36 00.", ""])
 
 
 def sec_vd(M, st):
@@ -683,6 +763,31 @@ def sec_raceway(M, st):
         full = table40[f["conduit"]] / 0.40
         rows.append((k, " + ".join(f"{q} {wire(s)}" for s, q in n.items()), f"{area:.3f}",
                      f"{f['conduit']} in. {f['route']}", f"{area / full * 100:.0f} %"))
+    ad = JM.corrected(st)
+    if ad:
+        for r in JM.ev_conduits(st, M["circuits"]):
+            rows.append((f"{r['tag']} ({', '.join(r['pair'])})", " + ".join(f"{q} {wire(s)}" for s, q in r["phase"].items())
+                         + f" + 1 {wire(r['egc'])} G", f"{r['area']:.3f}", f"{r['size']} in. PVC", f"{r['fill'] * 100:.0f} %"))
+        ev_text = [
+            "**EV branch circuits.** Each PVC conduit EV-C1 to EV-C4 carries the four 2-pole circuits of two pedestals and "
+            "one shared EGC sized for the largest of them (250.122(C)). The circuits to EVC-6, EVC-7 and EVC-8 are #4 for "
+            "voltage drop, with #4 EGCs (250.122(B)), so the bid set's 1-1/4 in. would have been 42 % full in EV-C3 and 51 % "
+            "in EV-C4, over the 40 % limit. Addendum No. 1 makes those two 1-1/2 in.; the EMT inside the building follows the "
+            "same sizes. Eight current-carrying conductors take the 70 % adjustment (310.15(C)(1)): #6 THWN-2 at 75 A (90 C "
+            "column) x 0.70 = 52.5 A, above the 40 A breaker."]
+        hh = JM.pull_box(angle=("2", ["1-1/2", "1-1/2"]))
+        hh_row = ("Angle pull at EV handholes, 2 in. future conduit with two 1-1/2 in.",
+                  "6 x 2 in. + 1.5 + 1.5 in. (314.28(A)(2))", f"{hh:.1f} in.")
+    else:
+        ev_text = [
+            "**EV branch circuits.** Two pedestals share each 1-1/4 in. PVC conduit (EV-C1 to EV-C4): four 2-pole "
+            "circuits, 8 current-carrying #6 conductors plus #8 EGCs. Eight conductors take the 70 % adjustment "
+            "(310.15(C)(1)): #6 THWN-2 at 75 A (90 C column) x 0.70 = 52.5 A, above the 40 A breaker, and the 75 C "
+            "terminations still allow 65 A. Circuits EVC-6 to EVC-8 on Alternate E-1 are #4 for voltage drop.",
+            *(["", "**Not checked here:** the fill of EV-C3 and EV-C4 with those #4 circuits. It is over 40 % in 1-1/4 in.; "
+               "[Addendum No. 1](addendum-01-study-package.md) corrects the size."] if JM.fixed(st) else [])]
+        hh_row = ("Angle pull at EV handholes, 2 in. future conduit with two 1-1/4 in.",
+                  "6 x 2 in. + 1.25 + 1.25 in. (314.28(A)(2))", f"{JM.pull_box(angle=('2', ['1-1/4', '1-1/4'])):.1f} in.")
     svc = F["SERVICE"]
     a300 = 4 * JM.D.AREA_THHN["300"]
     return "\n".join([
@@ -698,15 +803,11 @@ def sec_raceway(M, st):
         f"concrete-encased under the slab: {a300:.2f} in2 in a 12.55 in2 raceway, "
         f"{a300 / 12.554 * 100:.0f} % fill.",
         "",
-        "**EV branch circuits.** Two pedestals share each 1-1/4 in. PVC conduit (EV-C1 to EV-C4): four 2-pole "
-        "circuits, 8 current-carrying #6 conductors plus #8 EGCs. Eight conductors take the 70 % adjustment "
-        "(310.15(C)(1)): #6 THWN-2 at 75 A (90 C column) x 0.70 = 52.5 A, above the 40 A breaker, and the 75 C "
-        "terminations still allow 65 A. Circuits EVC-6 to EVC-8 on Alternate E-1 are #4 for voltage drop.",
+        *ev_text,
         "",
         table(["Pull point", "Rule", "Minimum size"], [
             ("Straight pull, 4 in. service conduits", "8 x 4 in. (314.28(A)(1))", f"{JM.pull_box('4'):.0f} in. long"),
-            ("Angle pull at EV handholes, 2 in. future conduit with two 1-1/4 in.",
-             "6 x 2 in. + 1.25 + 1.25 in. (314.28(A)(2))", f"{JM.pull_box(angle=('2', ['1-1/4', '1-1/4'])):.1f} in."),
+            hh_row,
             ("Angle pull at FIP-1 junction, two 3/4 in. with one 1 in.", "6 x 1 in. + 0.75 + 0.75 in.",
              f"{JM.pull_box(angle=('1', ['3/4', '3/4'])):.1f} in."),
             ("Device box with a duplex receptacle, four #12 and EGC", "314.16(B)",
@@ -726,8 +827,10 @@ def sec_ground(M, st):
             ("Main bonding jumper", "250.28(D), Table 250.102(C)(1)", f"#{gr['mbj']} Cu"),
             ("Water-meter bonding jumper (survey item S-12)", "250.53(D)(1), 250.68(B)", f"#{gr['water_jumper']} Cu"),
             ("Bond to building steel", "250.104(C)", f"#{gr['building_steel']} Cu"),
-            ("Ground rods (two, 6 ft apart, or one tested under 25 ohms)", "250.53(A)(2), 250.66(A)",
+            ("Ground rods (two, 8 ft apart; 6 ft is the minimum)", "250.53(A)(2), 250.66(A)",
              f"#{gr['rod_gec']} Cu"),
+            ("Concrete-encased electrode", "Not accessible in the existing footings (250.50 Exception, E-103)", "Not used")
+            if JM.corrected(st) else
             ("Concrete-encased electrode at the MSB pad", "250.52(A)(3), 250.66(B)", f"#{gr['ufer_gec']} Cu"),
             ("EGC, GEN-1 to ATS-E", "Table 250.122, 40 A", f"#{gr['gen_egc_e']} Cu"),
             ("EGC, GEN-1 to ATS-S", "Table 250.122, 100 A", f"#{gr['gen_egc_s']} Cu"),
@@ -770,6 +873,15 @@ def sec_lighting(M, st):
                      f"{r['lpd']:.2f}", f"{r['lpa']:.2f}"))
     eg = JM.egress_check(st)
     res = ("complies" if L["complies"] else "**does not comply** (review comment 8)")
+    low = [r for r in L["rooms"] if r["pbp_avg"] < r["target"] - 0.5]
+    low_text = ("Below target: " + "; ".join(f"room {r['num']}, {r['pbp_avg']:.0f} fc of {r['target']}" for r in low) + ". "
+                "Reflected light, left out here, makes up a gap of about 1 fc in a light-colored office; confirm it in "
+                "DIALux."
+                + (" Room 103's gap is larger, and Addendum No. 1 adds a second strip there." if JM.fixed(st) and
+                   any(r["num"] == "103" for r in low) else "")
+                + (" The second strip in room 103 (Addendum No. 1) brings it from 16 fc to "
+                   f"{next(r['pbp_avg'] for r in L['rooms'] if r['num'] == '103'):.0f} fc." if JM.corrected(st) else "")
+                if low else "Every room meets its target.")
     return "\n".join([
         "## 11. Lighting", "",
         "**Inputs.** Luminaire photometry from the fixture schedule (E-603): lumens, input watts and a cosine-power "
@@ -784,6 +896,8 @@ def sec_lighting(M, st):
         "",
         table(["Room", "Name", "Area (ft2)", "Luminaires", "Avg fc", "Min fc", "Target fc", "LLF", "Watts",
                "W/ft2", "Allowed W/ft2"], rows, ["l", "l", "r", "l", "r", "r", "r", "r", "r", "r", "r"]),
+        "",
+        f"**Light levels.** {low_text}",
         "",
         f"**Lighting power:** {L['total_w']:,.0f} W installed against {L['total_allow']:,.0f} W allowed: {res}. "
         "The garage alone is slightly above its own allowance; the space-by-space method compares the building "
@@ -805,7 +919,7 @@ def sec_lighting(M, st):
 # ---------------------------------------------------------------------------------------------------------------
 def study_package(st):
     M = JM.model(st)
-    top = head(f"{STAGE_LABEL[st].capitalize()} study package", st,
+    top = head(f"{STAGE_LABEL[st][0].upper() + STAGE_LABEL[st][1:]} study package", st,
                "Inputs, method, results and the sheets each result appears on. Each study is updated at every "
                "milestone.")
     if st == "30":
@@ -825,13 +939,25 @@ def study_package(st):
     else:
         items = [("load", sec_load(M, st)), ("ems", sec_ems(M)), ("fault", sec_fault(M, st)),
                  ("coord", sec_coord(M, st)), ("arc", sec_arc(M, st)), ("gen", sec_gen(M, st)),
+                 *([("temp", sec_temporary(M))] if JM.corrected(st) else []),
                  ("vd", sec_vd(M, st)), ("raceway", sec_raceway(M, st)), ("ground", sec_ground(M, st)),
                  ("light", sec_lighting(M, st)),
-                 ("energy", "## 11. Energy and cost\n\nSee the [energy memo](energy-memo.md).\n")]
+                 ("energy", "## 11. Energy and cost\n\nSee the [energy memo](energy-memo.md)." + (
+                     " It is not reissued: the second strip in room 103 adds about 70 kWh a year.\n" if JM.corrected(st) else "\n"))]
     if st == "100":
         top += ("\nNo study result changed between the 90 % and 100 % submissions; this package is the 90 % "
-                "package reissued for bid with every review comment closed.\n")
-    return write(f"calcs/{st}pct-study-package.md", top + "\n" + assemble(items))
+                "package reissued for bid with every review comment closed.\n"
+                "\n**Superseded in part.** [Addendum No. 1](addendum-01-study-package.md) replaces this package for bidding. "
+                "It corrects the fuel tank (175 to 260 gal), the size of EV conduits EV-C3 and EV-C4, CB-GS's short-time "
+                "pickup and room 103's lighting, adds the temporary generator connection of 700.3(F), and drops the "
+                "concrete-encased electrode, which E-103 does not use.\n")
+    if st == JM.ADDENDUM:
+        top += ("\nThis package replaces the 100 % package. What changed: the fuel tank ([[sec:gen]]), CB-GS's setting "
+                "([[sec:coord]]), the temporary generator connection ([[sec:temp]]), EV conduit sizes ([[sec:raceway]]), the "
+                "electrode list ([[sec:ground]]) and room 103's lighting ([[sec:light]]). The other results are the same as "
+                "in the bid set, except LP-1's load, which rises by 32 W. The change list is in "
+                "[Addendum No. 1](../milestones/A1/addendum-01.md).\n")
+    return write(f"calcs/{JM.stem(st)}-study-package.md", assemble(items, top + "\n"))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -984,21 +1110,26 @@ def energy_memo(lighting_cost=None):
         "rates page. Confirm the service classification (SC-3 applies above 100 kW) and the column with National "
         "Grid before using this figure.",
         "- Lot lighting: dusk to dawn, about 4,100 h a year, photocell and time clock.",
+        "- The 2x4 troffers and the 4 ft strips are taken at their T8 wattages, 86 W and 59 W. On ED-101 six of the "
+        "fourteen troffers and all five strips are T12 units, which draw about 120 W and 86 W, so the existing load, and "
+        "the savings, are about 0.3 kW low.",
         "- Incentives from NYSERDA and National Grid are not counted; they would shorten the payback.",
         ""]
     return write("calcs/energy-memo.md", "\n".join(text)), save
 
 
 def calcs_readme():
-    rows = [(f"[{STAGE_LABEL[s]}]({s}pct-study-package.md)", d) for s, d in [
+    rows = [(f"[{STAGE_LABEL[s]}]({JM.stem(s)}-study-package.md)", d) for s, d in [
         ("30", "Preliminary load study, EV charging limit, transfer-switch concepts"),
         ("60", "Load, short circuit, generator (as first sized), voltage drop, raceway fill, grounding, lighting"),
         ("90", "All studies, with coordination and arc flash, after the 60 % review"),
-        ("100", "The 90 % package reissued for bid")]]
+        ("100", "The 90 % package reissued for bid"),
+        (JM.ADDENDUM, "**Current.** The bid package with the corrections of Addendum No. 1: fuel tank, EV conduits, CB-GS "
+                      "setting, temporary generator connection, room 103 lighting, electrode list")]]
     return write("calcs/README.md", "\n".join([
         "# Study packages", "",
         NOTICE, "",
-        "One package per milestone, each with inputs, method, results and the sheets where the results appear. "
+        "One package per milestone and one for the addendum, each with inputs, method, results and the sheets where the results appear. "
         "They are generated by [src/jl_docs.py](../src/jl_docs.py) from the same model that draws the sheets "
         "([src/jl_model.py](../src/jl_model.py)), so the numbers here and on the drawings cannot drift apart.",
         "",
@@ -1014,7 +1145,7 @@ def calcs_readme():
 
 def main():
     make_tccs()
-    for st in JM.STAGES:
+    for st in JM.ISSUES:
         print("wrote", study_package(st).relative_to(ROOT))
     print("wrote", calcs_readme().relative_to(ROOT))
 

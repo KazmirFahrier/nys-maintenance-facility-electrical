@@ -1381,6 +1381,7 @@ error if any check fails.
 | Costs | Unit costs are planning assumptions | RSMeans data or contractor pricing |
 | Existing conditions | The facility is fictional | A field survey: panel schedules, luminaire counts, meter data |
 | Pedestal base | Bottom below frost depth, size per manufacturer | Local frost depth and the selected charger's base drawing |
+| Receptacle demand factor on E-602 | The plotted sheet cites 220.44, the number before the 2023 NEC; it is 220.47 now. The calculation report and the source are corrected; the 10 kVA rule and the result are the same | Rebuild and plot E-602 in AutoCAD |
 | Section number 26 27 43 | The OGS Master Specifications 2024 (MF24) number AC Level 1 and Level 2 EV service equipment 26 27 43 (file 262743.0 on the OGS MF24 site); 26 27 46 is the DC section, which the set used before revision 5 | Closed: confirmed on the OGS MF24 site |
 """
     write("audit-log.md", txt)
@@ -1396,7 +1397,7 @@ def front():
     info = subprocess.run(["pdfinfo", str(ROOT / pdf)], capture_output=True, text=True).stdout
     n = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
     rows = [(k, res[k]) for k in ("Service", "Generator", "Emergency system", "Fleet charging", "Arc flash",
-                                  "Estimate (100%)", "Review and construction") if k in res]
+                                  "Estimate (Addendum No. 1)", "Review and construction") if k in res]
     return f"""# Electrical Design Portfolio: State Vehicle Maintenance Facility (AutoCAD)
 
 > **Self-directed portfolio project.** The facility is fictional. The sets are not for construction and have not
@@ -1410,6 +1411,10 @@ This repository holds two designs for the same fictional facility near Albany, N
 studies, a Contract E bid package, a mock 60% review whose comments are clouded on the 90% set, and
 construction-phase work. A decision can be followed from its calculation to the drawing, the specification and
 the estimate. Everything is in **[job-level/](job-level/README.md)**.
+
+**[Addendum No. 1](job-level/milestones/A1/addendum-01.md)** corrects errors found in the bid set after it was issued: the
+fuel tank, two EV conduits, a generator breaker setting, a missing connection for a temporary generator, and places where
+the documents disagreed. The results below include it.
 
 {table(["Item", "Result"], rows, ["l", "l"])}
 

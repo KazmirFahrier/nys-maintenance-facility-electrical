@@ -97,17 +97,19 @@ def panel_schedule(s, x, y, M, spec, name, cloud=None):
     spare_cap = 1 - pm["amps"] / sp["bus"]
     s.T(f"CONNECTED: A {ph['A']:,.0f}  B {ph['B']:,.0f}  C {ph['C']:,.0f} VA   TOTAL {pm['connected']:,.0f} VA",
         x + 0.08, yb - 0.17, 0.085, "ML", maxw=tot)
-    s.T(f"DEMAND {pm['demand']:,.0f} VA = {pm['amps']:.0f} A (125 % CONTINUOUS, 220.44, 25 % LARGEST MOTOR)"
+    s.T(f"DEMAND {pm['demand']:,.0f} VA = {pm['amps']:.0f} A (125 % CONTINUOUS, "
+        f"{'220.47' if JM.corrected(M['stage']) else '220.44'}, 25 % LARGEST MOTOR)"
         + (" AT EMS SETPOINT" if name == "EVP-1" else ""), x + 0.08, yb - 0.36, 0.085, "ML", maxw=tot)
     s.T(f"SPARE CAPACITY {spare_cap * 100:.0f} % OF {sp['bus']} A BUS ({'OK' if spare_cap >= 0.25 else 'BELOW 25 %'})."
         f"  SPACES: {used} POLES USED, {free} FREE = {free / used * 100:.0f} % "
         f"({'OK' if sp['spare_ok'] else 'BELOW 25 %'})", x + 0.08, yb - 0.55, 0.085, "ML", True, maxw=tot)
+    if name == "LP-1":                       # Addendum No. 1: the second strip in room 103 is on LP-1-11
+        s.ad_cloud(x - 0.05, y - 0.75 - 7 * 0.19, x + sum(W) + 0.03, y - 0.69 - 6 * 0.19, 5, arc=0.15,
+                   label_at=(x - 0.05, y + 0.12))
+        s.ad_cloud(x - 0.05, yb - 0.47, x + tot + 0.05, yb - 0.02, 5, arc=0.15, label_at=(x + tot - 0.75, yb - 0.6))
     if cloud:
         s.rc_cloud(x - 0.12, yb - 0.75, x + tot + 0.12, y + 0.12, cloud, label_at=(x + tot - 0.2, y + 0.3))
     return yb - 0.66, tot
-
-
-MSB_ROWS = [("MAIN", "Main, electronic LSI with ERMS (240.87)", "800", "3", "Service", "-")]
 
 
 def msb_schedule(s, x, y, M):
@@ -132,10 +134,12 @@ def msb_schedule(s, x, y, M):
     rows.append(("3", "Space with bus provisions: 60 kW heat pump (owner's 10-year plan)", "225 A 3P", "Future",
                  "-", "(in study)"))
     rows.append(("3", "Spare breaker", "100 A 3P", "-", "-", "-"))
-    rows.append(("3", "SPD, Type 1, 200 kA SCCR (230.67)", "60 A 3P", "-", "-", "-"))
+    rows.append(("3", "SPD, Type 1, 200 kA SCCR (by choice, not required by 230.67)" if JM.corrected(M["stage"]) else
+                 "SPD, Type 1, 200 kA SCCR (230.67)", "60 A 3P", "-", "-", "-"))
     yb = wtable(s, x, y, [0.55, 5.2, 1.3, 1.1, 1.75, 0.8], rows, h=0.085,
                 title="SWITCHBOARD MSB: 800 A, 208Y/120 V, 3PH 4W, " + ("42 kA FULLY RATED" if fx else "RATING TBD")
                 + f", AFC {kA(fs['MSB']['total'])}", aligns=["MC", "ML", "MC", "MC", "MC", "MC"], min_rh=0.2)
+    cloud_table(s, 9, [len(rows) - 1], pad=0.03, addendum=True)
     spare = 1 - ls["amps"] / 800
     s.T(f"SERVICE LOAD (220.87): {ls['amps']:.0f} A CALCULATED, {ls['with_spare']:.0f} A WITH 25 % SPARE; "
         f"SPARE CAPACITY {spare * 100:.0f} % OF 800 A", x, yb - 0.2, 0.09, "ML", True)
@@ -171,6 +175,8 @@ def e602(out, stage):
         "1. Breaker column: trip/poles; F = Class CF fuse in a fusible panelboard; GF = GFCI breaker. Wire column shows "
         "the phase conductor and, where different, the EGC.",
         "2. Conductors upsized for voltage drop carry EGCs increased in proportion (250.122(B)). Voltage drop on E-604.",
+        "3. Every panel keeps free spaces for at least 25 % more poles than it uses, and 25 % of its bus rating unused."
+        if JM.corrected(stage) else
         "3. Every panel keeps at least 25 % of its used poles free as spaces and 25 % of its bus rating unused.",
         "4. Panelboard short-circuit ratings exceed the 300 kVA case at each bus by at least 10 % (E-601).",
         "5. Typed directories in each panel (408.4(A)); EP-1 and SP-1 marked as emergency and standby (700.10(A)).",
@@ -228,6 +234,7 @@ def e603(out, stage):
     yb = wtable(s, 0.8, 23.0, [0.55, 5.6, 0.8, 0.65, 0.65, 1.8, 6.6, 3.6, 0.55], rows, h=0.1,
                 title="LUMINAIRE SCHEDULE", aligns=["MC", "ML", "MC", "MC", "MC", "ML", "ML", "ML", "MC"],
                 min_rh=0.3, th=0.13)
+    cloud_table(s, 5, [i for i, r in enumerate(rows) if r[0] == "C"], pad=0.03, addendum=True)
     if stage == "90":
         bi = [i for i, r in enumerate(rows) if r[0] == "B"]
         cloud_table(s, 8, rows=bi)
@@ -248,6 +255,8 @@ def e603(out, stage):
                                                                 "MC", "MC"], min_rh=0.28, th=0.13,
                 bold_rows=(len(rows) - 1,))
     lp_tbl = dict(s.wt)
+    cloud_table(s, 5, [i for i, r in enumerate(rows) if r[0] == "103"], pad=0.03, addendum=True)
+    cloud_table(s, 5, [len(rows) - 1], pad=0.03, addendum=True)
     ok = L["complies"]
     s.T(("COMPLIES: " if ok else "DOES NOT COMPLY: ") + f"{L['total_w']:,.0f} W INSTALLED VS {L['total_allow']:,.0f} W "
         "ALLOWED" + ("" if ok else " (OPEN ITEM: OFFICE LAYOUT AND TYPE B WATTAGE TO BE REVISED)"), 0.8, yl - 0.2,
@@ -261,9 +270,12 @@ def e603(out, stage):
         f"Garage egress aisles on EP-1 only (AE units), point-by-point at floor level: average {eg['avg']:.1f} fc, "
         f"minimum {eg['mn']:.1f} fc, maximum-to-minimum {eg['ratio']:.1f}:1.",
         "Required at the start of the 90-minute duration: 1 fc average, 0.1 fc minimum, 40:1 maximum. Complies.",
+        "Point-by-point grids at 2 ft spacing, direct component only (reflected light left out, on the safe side); light "
+        "loss factors 0.81 garage, 0.85 offices." if JM.corrected(stage) else
         "Point-by-point grids at 2 ft spacing, direct component plus a reflected allowance; light loss factors 0.81 "
         "garage, 0.85 offices.",
     ], 15.3, yz - 0.4, 6.6, h=0.1, dy=0.19, wrap=68)
+    s.ad_cloud(15.2, yz - 2.15, 18.8, yz - 1.52, 9, arc=0.2, label_at=(18.9, yz - 1.7))
     notes(s, "NOTES", [
         "1. Fixtures listed for the location: garage high-bays IP65 above the 12 ft line (511.7(B)(1)(b)); canopy "
         "lights listed for Class I, Division 2 where within the classified space (514.3).",
@@ -309,6 +321,12 @@ EQUIP = [
 ]
 
 
+EQUIP_ADDENDUM = [
+    ("TGC-1", "Temporary generator connection with manual transfer switch MTS-1 (700.3(F))", "208/3", "40 A",
+     "NEMA 3R, outside room 102; 60 A 3-pole double-throw, solid neutral; 40 A Class J fuses on the temporary side"),
+]
+
+
 def find_ckt(M, tag):
     pat = re.compile(r"\b" + re.escape(tag) + r"\b")
     hits = [c for c in M["circuits"] if pat.search(c.desc)]
@@ -326,8 +344,11 @@ def e604(out, stage):
              "AMPACITY", "VD %")]
     for k in FEEDER_ORDER:
         f = F[k]
+        ad = JM.corrected(stage)
         fr, to = FEEDER_NAME.get(k, f["name"].replace("MSB to ", "MSB|").split("|") if "MSB to" in f["name"]
                                  else f["name"].split(" to "))
+        if ad and k == "GEN-ATS-E":
+            fr, to = "GEN-1 CB-GE", "ATS-E via MTS-1"
         to = to.replace(" (normal)", "")
         sets = f.get("sets", 1)
         nn = "3" if k == "RTU-1" else "4"
@@ -341,6 +362,7 @@ def e604(out, stage):
                 title="FEEDER SCHEDULE (COPPER, THHN/THWN-2, 75 C)", aligns=["ML", "ML", "ML", "MC", "MC", "MC",
                                                                          "MC", "ML", "MC", "MC", "MC", "MC"],
                 min_rh=0.26)
+    cloud_table(s, 3, [FEEDER_ORDER.index("GEN-ATS-E") + 1], pad=0.03, addendum=True)
     if stage == "90":
         cloud_table(s, 6, rows=[FEEDER_ORDER.index("FIP-1") + 1], pad=0.06)
     # voltage drop summary per panel
@@ -357,8 +379,14 @@ def e604(out, stage):
                 min_rh=0.26)
     # equipment connection schedule
     rows = [("TAG", "DESCRIPTION", "V/PH", "LOAD", "CIRCUIT", "OCPD", "CONDUCTORS", "DISCONNECT / REMARKS")]
-    for tag, d, vph, load, rem in EQUIP:
+    for tag, d, vph, load, rem in EQUIP + (EQUIP_ADDENDUM if ad else []):
         c = find_ckt(M, tag)
+        if ad and tag == "EVC-1A":
+            rem = "Pedestal disconnect (by choice; 625.43 asks for one above 60 A or 150 V to ground)"
+        if tag == "TGC-1":
+            f = F["GEN-ATS-E"]
+            rows.append((tag, d, vph, load, "ATS-E (E)", "40/3 J", f"4 #{f['wire']} #{f['egc']}G", rem))
+            continue
         if tag == "RTU-1":
             f = F["RTU-1"]
             rows.append((tag, d, vph, load, "MSB", f"{f['ocpd']}/3", f"3 #{f['wire']} #{f['egc']}G", rem))
@@ -375,6 +403,8 @@ def e604(out, stage):
     ye = wtable(s, 0.8, yb - 0.6, [1.05, 4.1, 0.6, 1.25, 0.85, 0.6, 1.35, 4.25], rows, h=0.095,
                 title="EQUIPMENT CONNECTION SCHEDULE", aligns=["ML", "ML", "MC", "MC", "MC", "MC", "MC", "ML"],
                 min_rh=0.26)
+    cloud_table(s, 9, [i for i, r in enumerate(rows) if r[0].startswith("EVC-1A")], pad=0.03, addendum=True)
+    cloud_table(s, 3, [len(rows) - 1], pad=0.03, addendum=True)
     # generator
     g = M["gen"]
     rows = [("STEP", "LOADS", "START kVA", "DIP %")]
@@ -390,12 +420,21 @@ def e604(out, stage):
             ("Method", g["method"]),
             ("Voltage dip limit", f"{JM.DIP_LIMIT * 100:.0f} % at any step (X'd {JM.XD_PRIME} pu assumed; "
                                   "manufacturer's software to confirm)"),
-            ("Fuel", f"{g['gph']} gal/h at full load; {g['tank']} gal sub-base tank = {g['hours']:.0f} h "
-                     f"(target {g['hours_target']} h)"),
+            ("Fuel", f"{g['gph']} gal/h at full load; {g['tank']} gal sub-base tank = {g['hours']:.0f} h"
+                     + (f". Needed: 133 % of the {g['hours_target']} h fuel = {g['need']:.0f} gal (NFPA 110 5.5.3)" if ad
+                        else f" (target {g['hours_target']} h)")),
             ("NFPA 110", g["nfpa110"]),
             ("Output breakers", "CB-GE (emergency) and CB-GS (standby) in separate compartments (700.10(B)(5))")]
+    if ad:
+        gs = M["devices"]["cb_gs"]
+        rows.append(("CB-GS setting", f"Short-time pickup {gs['Isd']} x = {gs['Isd'] * gs['In']} A, delay {gs['tsd']} s: "
+                     f"below the {g['i_sustained']:.0f} A GEN-1 sustains into a bolted fault; confirm with the "
+                     "manufacturer's curves"))
     yg2 = wtable(s, 15.0, yg - 0.6, [1.4, 5.05], rows, h=0.095, title="GENERATOR SIZING", aligns=["ML", "ML"],
                  min_rh=0.26)
+    if ad:
+        cloud_table(s, 1, [4], pad=0.03, addendum=True)
+        cloud_table(s, 4, [7], pad=0.03, addendum=True)
     if stage == "90":
         cloud_table(s, 11)
     notes(s, "NOTES", [

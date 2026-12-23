@@ -12,7 +12,7 @@ Construction phase, Contract E, from September 2027 (practice). What the enginee
 | --- | --- | --- |
 | Switchboard, panelboards and feeders | ANSI/NETA ATS | Insulation resistance; bolted connection torque or low-resistance readings; primary-injection trip tests of the MSB main at its settings, including ERMS; ground-fault and SPD indicators |
 | Grounding electrode system | ANSI/NETA ATS | Fall-of-potential test of the electrode system; continuity of the water-meter jumper and the building steel bond |
-| Transfer switches | ANSI/NETA ATS, NFPA 110 | Transfer and retransfer times, time delays, in-phase or delayed transition, engine-start contacts, alarms to the fire alarm panel |
+| Transfer switches | ANSI/NETA ATS, NFPA 110 | Transfer and retransfer times, time delays, in-phase or delayed transition, engine-start contacts, alarms to the fire alarm panel; MTS-1 cannot close on both sources, phase rotation at the TGC-1 inlets |
 | Generator acceptance | NFPA 110 | Cold start and transfer of the emergency loads within 10 s; the building-load test in the E-604 steps; a 2-hour full-load run on a load bank; shutdown alarms; fuel tank leak detection |
 | Fire alarm acceptance | NFPA 72 | Every device tested; audibility and strobe visibility; sequence of operations (RTU-1 shutdown, generator and transfer switch supervisory signals); battery calculation; record of completion |
 | Lighting controls | ECCCNYS C408.3 functional testing | Occupancy and daylight response, time-outs, scheduling, emergency relays (UL 924) dropping to full output on loss of normal power |

@@ -2,7 +2,8 @@
 60 % outline specification.
 
 The sections are written for this project in three-part format; values that come from the studies (ratings, settings,
-sizes) are read from the design model so they match the drawings.
+sizes) are read from the design model so they match the drawings.  They are conformed to Addendum No. 1: the sections
+it changes (REVISED) say so in their heading.
 
 usage: python jl_specs.py
 """
@@ -12,16 +13,31 @@ import jl_plans
 from jl_docs import NOTICE, BRIEF_REV, table, write, kA, money
 
 P = JM.PROJECT
-M = JM.model("100")
+M = JM.model(JM.ADDENDUM)
 F, D, G = M["feeders"], M["devices"], M["gen"]
 FC = M["fault300"]["points"]
-SPEC = JM.panel_spec("100", M)
+SPEC = JM.panel_spec(JM.ADDENDUM, M)
+EV_COND = JM.ev_conduits(JM.ADDENDUM, M["circuits"])
 NG = 40000
 
 
 def a(fc):
     return kA(fc["total"])
 
+
+# sections changed by Addendum No. 1: number -> what changed (listed in milestones/A1/addendum-01.md)
+REVISED = {
+    "01 21 00": f"Unit price 2: the base bid includes {JM.PCB_BASE} PCB ballasts, the count presumed on ED-101 (was 12)",
+    "26 05 26": "Concrete-encased electrode removed: E-103 shows none (existing slab, 250.50 Exception)",
+    "26 05 43": "EV-C3 and EV-C4 are 1-1/2 in.; cover as noted on ES-101 (24 in., 30 in. under drives)",
+    "26 05 73.16": "CB-GS short-time pickup 3 x (300 A), below the generator's sustained fault current (was 6 x)",
+    "26 09 23": "Sensor locations as on E-101 and E-603: mechanical room 103 has a toggle switch, not a sensor",
+    "26 24 13": "The maintenance switch on the main is by choice: 240.87 starts at 1,200 A",
+    "26 24 16": "Spare spaces stated as they are counted on E-602: 25 % of the poles in use",
+    "26 32 13.13": f"{G['tank']} gal tank (was 175 gal) for NFPA 110 5.5.3; remote annunciator in corridor 101",
+    "26 36 00": "TGC-1 and MTS-1 added (700.3(F)); ATS-S delay matched to E-605; ATS-E frame size stated",
+    "28 31 01.0": "FACP-1 is in corridor 101, as on FA-101",
+}
 
 # section: (number, title, {article: [paragraphs or bullet strings starting with "- "]}) grouped by part
 SECTIONS = []
@@ -94,7 +110,7 @@ S("01 21 00", "Allowances", {
                         "to lengths that differ from the drawings, added or deducted, measured along the trench "
                         "centerline.",
                         "- Unit price 2, PCB ballast: each ballast containing PCBs removed, packaged, transported "
-                        "and disposed of, with the manifest to the owner. The base bid includes 12 ballasts; the "
+                        f"and disposed of, with the manifest to the owner. The base bid includes {JM.PCB_BASE} ballasts; the "
                         "count is adjusted by this price.",
                         "- Unit prices include all overhead and profit. No markup is added when they are applied."],
 }, {"2.1 Products": ["Not used."]}, {
@@ -265,12 +281,11 @@ S("26 05 26", "Grounding and Bonding for Electrical Systems", {
     "2.1 Materials": ["- Ground rods: copper-clad steel, 5/8 in. x 10 ft.",
                       "- Connections below grade and to steel: exothermic.",
                       f"- Grounding electrode conductor #{gec['gec']} Cu; main bonding jumper #{gec['mbj']} Cu; "
-                      f"water-meter jumper #{gec['water_jumper']} Cu; concrete-encased electrode #{gec['ufer_gec']} "
-                      "Cu."],
+                      f"water-meter jumper #{gec['water_jumper']} Cu."],
 }, {
-    "3.1 Installation": ["- Bond the water pipe (with a jumper around the meter), building steel, the "
-                         "concrete-encased electrode at the MSB pad and the ground rods to the MSB's grounding bus "
-                         "(E-103).",
+    "3.1 Installation": ["- Bond the water pipe (with a jumper around the meter), building steel and the ground rods to "
+                         "the MSB's grounding bus (E-103). A concrete-encased electrode is not part of the system: the slab "
+                         "is existing (250.50 Exception).",
                          "- One neutral-to-ground bond, at the service. The generator is not a separately derived "
                          "system: no bond and no grounding electrode conductor at GEN-1 (250.30, 3-pole transfer "
                          "switches). A ground rod at the pad bonds the enclosure only.",
@@ -320,12 +335,15 @@ S("26 05 43", "Underground Ducts and Raceways for Electrical Systems", {
     "1.3 Unit price": ["Trench quantities that differ from the drawings are adjusted by unit price 1 (01 21 00)."],
 }, {
     "2.1 Materials": ["- PVC Schedule 40 conduit; PVC-coated RMC elbows and risers.",
+                      "- EV raceways as on ES-101: " + ", ".join(f"{r['tag']} {r['size']} in." for r in EV_COND)
+                      + ", EV-D1 (data) 1 in. and EV-S1 (future spare) 2 in.",
                       "- Handholes HH-1 to HH-4: polymer concrete, 17 x 30 in., Tier 15 (Tier 22 where vehicles "
                       "cross), bolted covers marked ELECTRIC.",
                       "- Warning tape: red, detectable, 'CAUTION ELECTRIC LINE BURIED BELOW'."],
 }, {
-    "3.1 Installation": ["- 30 in. cover to the top of the conduit; sand bedding and 6 in. sand cover; warning tape "
-                         "12 in. above the conduits.",
+    "3.1 Installation": ["- Cover to the top of the conduit as on ES-101: 24 in. minimum under paving and the lot, "
+                         "30 in. under drives. Sand bedding and 6 in. sand cover; warning tape 12 in. above the "
+                         "conduits.",
                          "- Service lateral: 4 x 4 in. conduits (one spare) concrete-encased, to ESB 750.",
                          "- At the fuel island, the last 2 ft before emerging from grade in threaded RMC or IMC, with "
                          "a sealing fitting at the first fitting above grade (514.8, 514.9).",
@@ -377,7 +395,7 @@ S("26 05 73.13", "Short-Circuit Studies", {
 S("26 05 73.16", "Coordination Studies", {
     "1.1 Summary": ["Time-current coordination study proving selective coordination of the emergency system with "
                     "all supply-side devices (700.32), and the device settings."],
-    "1.2 References": ["- IEEE 242.", f"- {REF_NEC}: 700.32 and 240.87."],
+    "1.2 References": ["- IEEE 242.", f"- {REF_NEC}: 700.32."],
     "1.3 Submittals": ["Time-current curves on both the normal and the generator source, a settings table and the "
                        "manufacturer's selectivity tables for the fuses; submitted before equipment release."],
 }, {
@@ -393,8 +411,11 @@ S("26 05 73.16", "Coordination Studies", {
         ("ATS-E feeder", "60 A fused switch with 40 A Class J time-delay fuses"),
         ("EP-1 branches", "20 A Class CF time-delay fuses"),
         ("CB-GE, 40 A LSI", "LT 1.0 x In; STPU 8 x; STD 0.3 s, I2t off; INST off"),
-        ("CB-GS, 100 A LSI", "LT 1.0 x In; STPU 6 x; STD 0.3 s; INST off"),
-    ])],
+        ("CB-GS, 100 A LSI", f"LT 1.0 x In; STPU {D['cb_gs']['Isd']} x; STD 0.3 s; INST off"),
+    ]),
+                     "CB-GS's pickup must stay below the generator's sustained fault current "
+                     f"({G['i_sustained']:.0f} A in the design study); confirm it with the manufacturer's decrement "
+                     "curve."],
     "3.3 Field quality control": ["Set every adjustable device to the accepted settings and record the as-left "
                                   "values; verify by primary injection (ANSI/NETA ATS)."],
 })
@@ -428,7 +449,7 @@ S("26 05 73.19", "Arc-Flash Hazard Analysis", {
 fd = [(k, f"{F[k]['ocpd']} A") for k in ("LP-1", "PP-1", "EVP-1", "ATS-S", "RTU-1")]
 S("26 24 13", "Switchboards", {
     "1.1 Summary": ["Main switchboard MSB."],
-    "1.2 References": ["- UL 891.", "- NEMA PB 2.", f"- {REF_NEC}: Article 230, 240.87 and Article 408."],
+    "1.2 References": ["- UL 891.", "- NEMA PB 2.", f"- {REF_NEC}: Articles 230 and 408."],
     "1.3 Submittals": ["Shop drawings with one-line, elevations, bus ratings, device data and settings, and the "
                        "studies in 26 05 73."],
 }, {
@@ -436,7 +457,7 @@ S("26 24 13", "Switchboards", {
                             f"rated). Available fault current {a(FC['MSB'])}.",
                             "- Utility metering compartment to National Grid ESB 750.",
                             "- Main: 800 A electronic LSI breaker with an energy-reducing maintenance switch and local "
-                            "status indication (240.87).",
+                            "status indication (by choice; 240.87 requires arc energy reduction from 1,200 A).",
                             "- Feeders: " + "; ".join(f"{k} {v}" for k, v in fd) + "; ATS-E: 60 A fused switch with "
                             "40 A Class J time-delay fuses.",
                             "- 25 % spare: spaces for at least two 100 A feeder breakers.",
@@ -462,7 +483,8 @@ S("26 24 16", "Panelboards", {
                         "- EP-1: fusible panelboard with Class CF time-delay fuses, 20 A branches, no main (fed "
                         "from the 40 A Class J fuses in the MSB through ATS-E); Type 2 SPD per 700.8.",
                         "- FIP-1: NEMA 4X stainless, lockable main breaker (514.13), at the fuel island rack.",
-                        "- At least 25 % of each panel's spaces spare."],
+                        "- Free spaces for growth: at least 25 % of the poles in use in each panel, as counted on "
+                        "E-602."],
 }, {
     "3.1 Installation": ["- Tops at 6 ft 6 in.; handles at or below 6 ft 7 in.",
                          "- Typed directories matching E-602, updated after each outage."],
@@ -525,11 +547,13 @@ S("26 32 13.13", "Diesel-Engine-Driven Generator Sets", {
                       "- Voltage dip at most 15 % at each starting step:",
                       table(["Step", "Loads", "Starting kVA", "Design dip"], steps),
                       "- Sound-attenuated weather enclosure; battery charger; block heater; NFPA 110 remote "
-                      "annunciator in room 102.",
+                      "annunciator RA-1 in corridor 101, beside FACP-1 (E-605).",
                       "- Neutral **not** bonded to the frame: the generator is not a separately derived system "
                       "(3-pole transfer switches)."],
-    "2.2 Fuel tank": [f"- {G['tank']} gallon nominal UL 142 double-wall sub-base tank, 48 hours at full load "
-                      f"({G['gph']} gal/h), with leak detection, low-fuel alarm and overfill protection.",
+    "2.2 Fuel tank": [f"- {G['tank']} gallon nominal UL 142 double-wall sub-base tank, with leak detection, low-fuel "
+                      "alarm and overfill protection.",
+                      f"- Capacity at least 133 % of the fuel for 48 hours at full load (NFPA 110 5.5.3): "
+                      f"{G['gph']} gal/h x 48 h x 1.33 = {G['need']:.0f} gal.",
                       f"- Breaker handles at or below 79 in. above grade: {G['breaker_in']} in. on the {G['pad_in']} in. pad "
                       "(240.24(A))."],
     "2.3 Output breakers": ["CB-GE 40 A and CB-GS 100 A per 26 28 16 and 26 05 73.16."],
@@ -543,25 +567,37 @@ S("26 32 13.13", "Diesel-Engine-Driven Generator Sets", {
 })
 
 S("26 36 00", "Transfer Switches", {
-    "1.1 Summary": ["Emergency transfer switch ATS-E (Article 700) and optional standby transfer switch ATS-S "
-                    "(Article 702)."],
+    "1.1 Summary": ["Emergency transfer switch ATS-E (Article 700), optional standby transfer switch ATS-S "
+                    "(Article 702), and the permanent connection for a temporary generator TGC-1 with manual transfer "
+                    "switch MTS-1 (700.3(F))."],
     "1.2 References": ["- UL 1008.", "- NFPA 110.", f"- {REF_NEC}: Articles 700 and 702."],
     "1.3 Submittals": ["Product data, withstand and closing ratings with the upstream devices, wiring diagrams and "
                        "the time-delay settings."],
 }, {
-    "2.1 Transfer switches": [f"- ATS-E: 3-pole, solid neutral, 40 A, listed for emergency systems, rated to "
+    "2.1 Transfer switches": [f"- ATS-E: 3-pole, solid neutral, 40 A minimum (a 100 A frame is acceptable), listed for "
+                              f"emergency systems, rated to "
                               f"withstand {a(FC['ATS-E'])} with the 40 A Class J fuses.",
                               f"- ATS-S: 3-pole, solid neutral, 100 A, rated to withstand {a(FC['ATS-S'])} with the "
                               "MSB's 100 A breaker (specific-breaker rating), in-phase monitor for the motor loads.",
                               "- Both: microprocessor controls, engine-start contacts, test switch, exerciser, dry "
                               "contacts for normal, emergency and trouble to the fire alarm monitor modules."],
+    "2.2 Temporary generator connection TGC-1": [
+        "- NEMA 3R lockable cabinet outside room 102 (ES-101), in the feeder from CB-GE to ATS-E, with manual transfer "
+        "switch MTS-1: 60 A, 3-pole, double-throw, solid neutral, UL 1008.",
+        "- Five color-coded cam-type inlets (three phases, neutral, ground); 40 A Class J time-delay fuses in the "
+        "temporary source's phases.",
+        "- Auxiliary contact to RA-1: GEN-1 disconnected (E-605).",
+        "- Sign: A-B-C rotation, 208Y/120 V, and 'Neutral bonded at the service: remove the neutral-to-ground bond of "
+        "the portable generator'."],
 }, {
     "3.1 Settings": ["- ATS-E transfers as soon as GEN-1 reaches voltage and frequency (within 10 s).",
-                     "- ATS-S transfers 10 s after ATS-E; the sequencer then adds the exhaust fans and unit heater "
-                     "blowers (E-605).",
+                     "- ATS-S transfers 5 s after ATS-E, 15 s after the loss of power; the sequencer adds the exhaust "
+                     "fans at 25 s and the unit heater blowers at 35 s (E-605).",
+                     "- MTS-1 stays in the GEN-1 position, padlocked, except while a temporary generator is connected.",
                      "- Retransfer delay 30 min; engine cool-down 5 min."],
     "3.2 Field quality control": ["Transfer and retransfer tests on both sources; verify the priority of ATS-E "
-                                  "(700.4(B))."],
+                                  "(700.4(B)). Operate MTS-1, check that both positions cannot be closed at once, and "
+                                  "verify phase rotation at the TGC-1 inlets and the signal at RA-1."],
 })
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -572,8 +608,9 @@ S("26 09 23", "Lighting Control Devices", {
                     "and UL 924 emergency lighting relays."],
     "1.2 References": ["- UL 917, UL 924.", "- 2025 Energy Conservation Construction Code of New York State."],
 }, {
-    "2.1 Products": ["- Dual-technology occupancy sensors in storage rooms, toilets and the mechanical room "
-                     "(standalone).",
+    "2.1 Products": ["- Dual-technology ceiling and wall occupancy sensors as on E-101 (corridor, lockers, crew room and "
+                     "offices). Electrical room 102, mechanical room 103 and radio and IT room 109 have toggle "
+                     "switches (E-603).",
                      "- LCP-1: relays for the lot lighting and canopy lights, astronomical time clock, photocell, "
                      "manual override.",
                      "- UL 924 load control relays for luminaire types AE, CE and DE: full output on loss of normal "
@@ -709,7 +746,7 @@ S("28 31 01.0", "Protected Premises Fire Alarm System", {
     "1.3 Submittals": ["Shop drawings signed by a NICET Level III technician: device layout, riser, battery and "
                        "voltage drop calculations, sequence of operations."],
 }, {
-    "2.1 System": ["- Addressable FACP-1 in room 102 on EP-1, with a digital communicator to the owner's central "
+    "2.1 System": ["- Addressable FACP-1 in corridor 101 (FA-101) on EP-1, with a digital communicator to the owner's central "
                    "station; batteries for 24 hours standby plus 5 minutes in alarm.",
                    f"- Devices as on FA-101: {len(fa['pulls'])} manual stations, {len(fa['heat'])} heat detectors "
                    f"in the garage, {len(fa['smoke'])} smoke detectors, {len(fa['hs'])} horn-strobes, "
@@ -729,7 +766,10 @@ S("28 31 01.0", "Protected Premises Fire Alarm System", {
 def render(num, title, p1, p2, p3):
     out = [f"# {num} {title}", "",
            f"**{P['name']}, {P['facility']} (fictional).** Project {P['number']}, Contract E (Electrical). Issued for "
-           f"bid {JM.STAGE_DATE['100']}.", "", NOTICE, ""]
+           f"bid {JM.STAGE_DATE['100']}" + (f"; revised by Addendum No. 1, {JM.STAGE_DATE[JM.ADDENDUM]}." if num in REVISED else "."),
+           "", NOTICE, ""]
+    if num in REVISED:
+        out += [f"**Changed by Addendum No. 1:** {REVISED[num]}.", ""]
     for part, arts in (("Part 1 General", p1), ("Part 2 Products", p2), ("Part 3 Execution", p3)):
         out += [f"## {part}", ""]
         for h, paras in arts.items():
@@ -805,17 +845,18 @@ def main():
     rows = []
     for num, title, p1, p2, p3 in SECTIONS:
         write(f"specs/{fname(num)}", render(num, title, p1, p2, p3))
-        rows.append((num, f"[{title}]({fname(num)})"))
+        rows.append((num, f"[{title}]({fname(num)})", "Addendum No. 1" if num in REVISED else ""))
     outline60()
     groups = [("Division 01", "01"), ("Basic electrical, studies, distribution, standby power, lighting, devices "
                                        "and EV charging", "26"), ("Fire alarm", "28")]
     out = ["# Contract E project manual: specification sections", "", NOTICE, "",
            f"{len(SECTIONS)} sections for the Contract E project manual, numbered and titled as in the NYS OGS Master "
            "Specifications 2024 (MF24), written for this project in three-part format and issued with the 100 % bid "
-           "set. Ratings, settings and sizes come from the same design model as the drawings and studies. The "
-           "[60 % outline](outline-60pct.md) records the earlier version.", ""]
+           "set. Ratings, settings and sizes come from the same design model as the drawings and studies. "
+           f"[Addendum No. 1](../milestones/A1/addendum-01.md) changed {len(REVISED)} sections; they are shown here as "
+           "changed and marked in the lists. The [60 % outline](outline-60pct.md) records the earlier version.", ""]
     for g, pre in groups:
-        out += [f"## {g}", "", table(["Section", "Title"], [r for r in rows if r[0].startswith(pre)]), ""]
+        out += [f"## {g}", "", table(["Section", "Title", "Changed by"], [r for r in rows if r[0].startswith(pre)]), ""]
     out.append(f"Written to {BRIEF_REV}.")
     write("specs/README.md", "\n".join(out) + "\n")
     print(len(SECTIONS), "sections")

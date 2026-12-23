@@ -1,8 +1,8 @@
 <#
-Builds the job-level milestone sets in AutoCAD, headless, with the AutoCAD Core Console (accoreconsole.exe):
+Builds the job-level milestone sets, and the sheets of Addendum No. 1 (stage A1), in AutoCAD, headless, with the AutoCAD Core Console (accoreconsole.exe):
 for every sheet a DWG in AutoCAD 2018 format and a PDF plotted with the project plot style.
 
-  powershell -NoProfile -ExecutionPolicy Bypass -File build_jl.ps1 [-Stages 30,60,90,100] [-TimeoutSec 300]
+  powershell -NoProfile -ExecutionPolicy Bypass -File build_jl.ps1 [-Stages 30,60,90,100,A1] [-TimeoutSec 300]
 
 Run it as the Windows user who uses AutoCAD (accoreconsole fails when run as SYSTEM). It reads
 job-level\dwg\<stage>\*.dxf and job-level\dwg\NYS-E-Monochrome.ctb, and writes

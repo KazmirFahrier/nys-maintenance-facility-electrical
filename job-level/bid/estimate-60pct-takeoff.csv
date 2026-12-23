@@ -39,7 +39,7 @@ Service and distribution,"#10 THHN/THWN-2 Cu, feeder RTU-1 EGC",,55,LF,0.4,0.009
 Standby and emergency power,"Generator GEN-1, 100 kW diesel, Level 1, sound enclosure, 175 gal double-wall sub-base tank, battery charger, block heater",,1,EA,88000,64,0.0,88000,73.6,6501.15,0.0,94501.15
 Standby and emergency power,Generator rigging and setting (crane),,1,LS,0.0,0.0,4500,0.0,0.0,0.0,4500,4500.0
 Standby and emergency power,Generator start-up by the manufacturer,,1,LS,0.0,0.0,2500,0.0,0.0,0.0,2500,2500.0
-Standby and emergency power,"Transfer switch ATS-E, 3-pole, 100 A frame, Type 10, bypass not required",,1,EA,8500,24,0.0,8500,27.6,2437.93,0.0,10937.93
+Standby and emergency power,"Transfer switch ATS-E, 3-pole, 40 A (100 A frame), Type 10, bypass not required",,1,EA,8500,24,0.0,8500,27.6,2437.93,0.0,10937.93
 Standby and emergency power,"Transfer switch ATS-S, 3-pole, 100 A",,1,EA,9500,24,0.0,9500,27.6,2437.93,0.0,11937.93
 Standby and emergency power,Remote annunciator (NFPA 110),,1,EA,1500,6,0.0,1500,6.9,609.48,0.0,2109.48
 Standby and emergency power,Generator feeder trench,,30,LF,0.0,0.0,18.0,0.0,0.0,0.0,540.0,540.0
@@ -314,7 +314,7 @@ Lighting and controls,"Luminaire type S1: LED area light, type IV, 21,000 lm, re
 Lighting and controls,"Luminaire type CL: LED canopy light, 9,000 lm, Class I Div 2 rated, on FIP-1 ahead of C-FI",,4,EA,850,3.5,0.0,3400,16.1,1422.13,0.0,4822.13
 Lighting and controls,Networked lighting control gateway and programming,,1,EA,4500,24,0.0,4500,27.6,2437.93,0.0,6937.93
 Lighting and controls,Networked wall stations,,10,EA,180,1.0,0.0,1800,11.5,1015.8,0.0,2815.8
-Lighting and controls,"Standalone occupancy sensors (storage, toilets, mechanical)",,6,EA,110,0.8,0.0,660,5.52,487.59,0.0,1147.59
+Lighting and controls,"Ceiling and wall occupancy sensors (corridor, lockers, crew room, offices)",,6,EA,110,0.8,0.0,660,5.52,487.59,0.0,1147.59
 Lighting and controls,"UL 924 emergency load control relays (AE, CE, DE zones)",,5,EA,220,1.5,0.0,1100,8.62,761.85,0.0,1861.85
 Lighting and controls,Lot lighting relay panel LCP-1 with photocell and time clock,,1,EA,2400,10,0.0,2400,11.5,1015.8,0.0,3415.8
 Lighting and controls,Bucket truck for the pole heads,,1,LS,0.0,0.0,1500,0.0,0.0,0.0,1500,1500.0
@@ -325,7 +325,7 @@ Garage power and equipment connections,"Duplex receptacle, 20 A, box and plate",
 Garage power and equipment connections,Ceiling cord reel with GFCI receptacle,,4,EA,650,4.0,0.0,2600,18.4,1625.29,0.0,4225.29
 Garage power and equipment connections,Dedicated receptacle,,4,EA,35,0.7,0.0,140,3.22,284.43,0.0,424.43
 Garage power and equipment connections,"Weatherproof GFCI receptacle, in-use cover",,2,EA,95,1.0,0.0,190,2.3,203.16,0.0,393.16
-Garage power and equipment connections,"Welding receptacle, 60 A, 3-phase (Article 630)",,1,EA,350,4.0,0.0,350,4.6,406.32,0.0,756.32
+Garage power and equipment connections,"Welding receptacle, NEMA 6-50R, 50 A, single-phase (Article 630)",,1,EA,350,4.0,0.0,350,4.6,406.32,0.0,756.32
 Garage power and equipment connections,"Equipment connection with disconnect (doors, unit heaters, fans, lift, compressor, RTU-1, EWH-1, CU-1)",,17,EA,260,3.5,0.0,4420,68.42,6044.03,0.0,10464.03
 Garage power and equipment connections,Exhaust fan interlock and control panel EFC-1,,1,EA,1800,12,0.0,1800,13.8,1218.97,0.0,3018.97
 Garage power and equipment connections,Empty conduit with pull string for BMS and EMS connections,,150,LF,1.3,0.055,0.0,195.0,9.49,838.04,0.0,1033.04

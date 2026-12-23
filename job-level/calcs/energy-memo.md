@@ -53,4 +53,5 @@ Overnight, the building's own load is far below its 62 kW daytime peak, so EV ch
 - Energy: $0.16/kWh blended (assumed, same as the seven-sheet memo).
 - Demand: $15.58/kW-month, the distribution delivery demand charge on National Grid's Upstate service rates page. Confirm the service classification (SC-3 applies above 100 kW) and the column with National Grid before using this figure.
 - Lot lighting: dusk to dawn, about 4,100 h a year, photocell and time clock.
+- The 2x4 troffers and the 4 ft strips are taken at their T8 wattages, 86 W and 59 W. On ED-101 six of the fourteen troffers and all five strips are T12 units, which draw about 120 W and 86 W, so the existing load, and the savings, are about 0.3 kW low.
 - Incentives from NYSERDA and National Grid are not counted; they would shorten the payback.

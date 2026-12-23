@@ -1,6 +1,6 @@
 """Bring an AutoCAD build of the job-level sets into the repository.
 
-usage: python jl_collect.py <run folder> [30 60 90 100] [--check]
+usage: python jl_collect.py <run folder> [30 60 90 100 A1] [--check]
 
 <run folder> is a copy of job-level\\runs\\<time>\\ from Windows, written by ../acad/build_jl.ps1, with
 <stage>/{dwg,pdf,log} in it and, if it was copied too, the build.log of that run. For each stage found
@@ -11,7 +11,8 @@ usage: python jl_collect.py <run folder> [30 60 90 100] [--check]
   - every sheet was plotted with NYS-E-Monochrome.ctb.
 Unless --check is given, and only if every check passed, it then
   - copies the DWGs (the sheets and X-BASE) into dwg/<stage>/, next to the DXFs;
-  - joins the sheet PDFs in sheet-index order into milestones/<stage>/<stage>pct_Electrical_Set.pdf (pdfunite);
+  - joins the sheet PDFs in sheet-index order into milestones/<stage>/<stage>pct_Electrical_Set.pdf (pdfunite),
+    or milestones/A1/Addendum-01_Drawings.pdf for the sheets of Addendum No. 1;
   - keeps the logs in dwg/logs/<stage>/ with a summary.json, and rewrites dwg/autocad-build-log.md from them.
 Exits 1 when a check fails.
 """
@@ -93,7 +94,7 @@ def check(run, stage, build_log):
         fails.append(f"{stage}% X-BASE: AUDIT on the reopened DWG: " + (f"{xa.group(1)} errors" if xa else "no result"))
     timeouts, cur = set(), None
     for line in build_log.splitlines():
-        m = re.match(r"=== (\d+)% ", line)
+        m = re.match(r"=== (\w+)% ", line)
         if m:
             cur = m.group(1)
         m = re.search(r"TIMEOUT after \d+ s, stopped: (\S+)", line)
@@ -193,7 +194,7 @@ def collect(run, stage, summary):
     order = [sd / "pdf" / f"{r['file']}.pdf" for r in summary["sheets"]]
     ms = ROOT / "milestones" / stage
     ms.mkdir(parents=True, exist_ok=True)
-    out = ms / f"{stage}pct_Electrical_Set.pdf"
+    out = ms / JM.set_pdf(stage)
     subprocess.run([tool("pdfunite"), *map(str, order), str(out)], check=True)
     pages, _ = pdf_info(out)
     logs = ROOT / "dwg" / "logs" / stage
@@ -211,7 +212,7 @@ def collect(run, stage, summary):
 def build_log_md():
     """dwg/autocad-build-log.md from every dwg/logs/<stage>/summary.json."""
     sums = []
-    for st in JM.STAGES:
+    for st in JM.ISSUES:
         p = ROOT / "dwg" / "logs" / st / "summary.json"
         if p.exists():
             sums.append(json.loads(p.read_text()))
@@ -233,7 +234,7 @@ def build_log_md():
              "logs in [logs/](logs/).", ""]
     for s in sums:
         n_ok = sum(r["ok"] for r in s["sheets"])
-        lines += [f"## {s['stage']}% set", "",
+        lines += ["## Addendum No. 1" if s["stage"] == JM.ADDENDUM else f"## {s['stage']}% set", "",
                   f"Run {s['run']}, {s['version'] or 'AutoCAD version not reported'}. {n_ok} of {len(s['sheets'])} "
                   f"sheets passed every check. Set PDF: [{s['set_pdf']['file']}](../milestones/{s['stage']}/"
                   f"{s['set_pdf']['file']}), {s['set_pdf']['pages']} pages, {s['set_pdf']['mb']} MB.", "",
@@ -254,7 +255,7 @@ def main(argv):
     if not args:
         raise SystemExit(__doc__)
     run = Path(args[0]).resolve()
-    stages = [a for a in args[1:] if a in JM.STAGES] or [s for s in JM.STAGES if (run / s).is_dir()]
+    stages = [a for a in args[1:] if a in JM.ISSUES] or [s for s in JM.ISSUES if (run / s).is_dir()]
     build_log = text(run / "build.log")
     results, fails = [], []
     for st in stages:

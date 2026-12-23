@@ -61,11 +61,11 @@ Both methods give about 600 A; with the 25% spare the service is **800 A, 208Y/1
 
 | Item | Value |
 | --- | ---: |
-| Unmanaged load, 16 ports x 32 A x 208 V x 1.25 / 1000 (continuous) | 115.2 kVA |
+| Unmanaged load, 16 ports x 7.2 kVA (220.57: 7,200 VA or the nameplate, whichever is larger) | 115.2 kVA |
 | Energy needed each night, 16 x 25 kWh / 0.90 | 444 kWh |
 | EMS setpoint, 125 A per phase at 208 V | 45.0 kVA |
 | Hours to deliver the nightly energy at the setpoint | 10.0 h (dwell 12 h) |
-| Average current per port with all 16 charging | 23.4 A |
+| Average current per port with all 16 charging, 45.0 kVA / 16 / 208 V | 13.5 A |
 
 The 125 A setpoint recharges the full fleet in about 10 hours, inside the overnight dwell, at about 40% of the unmanaged load. EMS-1 also lets the owner shift charging away from the daytime peak, which keeps the monthly demand charge down (energy memo). The EMS label at EVP-1 states the maximum current (750.30(C)).
 
@@ -217,7 +217,7 @@ Handholes HH-1 to HH-4 on ES-101 are 17 x 30 in. (Tier 15), above the angle-pull
 | Main bonding jumper | 250.28(D), Table 250.102(C)(1) | #2/0 Cu |
 | Water-meter bonding jumper (survey item S-12) | 250.53(D)(1), 250.68(B) | #2/0 Cu |
 | Bond to building steel | 250.104(C) | #2/0 Cu |
-| Ground rods (two, 6 ft apart, or one tested under 25 ohms) | 250.53(A)(2), 250.66(A) | #6 Cu |
+| Ground rods (two, 8 ft apart; 6 ft is the minimum) | 250.53(A)(2), 250.66(A) | #6 Cu |
 | Concrete-encased electrode at the MSB pad | 250.52(A)(3), 250.66(B) | #4 Cu |
 | EGC, GEN-1 to ATS-E | Table 250.122, 40 A | #8 Cu |
 | EGC, GEN-1 to ATS-S | Table 250.122, 100 A | #4 Cu |
@@ -248,6 +248,8 @@ Handholes HH-1 to HH-4 on ES-101 are 17 x 30 in. (Tier 15), above the angle-pull
 | 108 | Records / Office | 260 | 4 B | 44 | 24 | 30 | 0.85 | 200 | 0.77 | 0.66 |
 | 103 | Mechanical | 96 | 1 CE | 16 | 9 | 20 | 0.85 | 32 | 0.33 | 0.43 |
 | 109 | Radio / IT | 72 | 1 CE, 1 C | 32 | 19 | 30 | 0.85 | 68 | 0.94 | 0.43 |
+
+**Light levels.** Below target: room 103, 16 fc of 20. Reflected light, left out here, makes up a gap of about 1 fc in a light-colored office; confirm it in DIALux.
 
 **Lighting power:** 5,735 W installed against 5,621 W allowed: **does not comply** (review comment 8). The garage alone is slightly above its own allowance; the space-by-space method compares the building totals.
 

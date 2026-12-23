@@ -17,9 +17,14 @@ SHEETS = [
     ("E-605", "STANDBY POWER AND CONTROLS RISER", "60"), ("FA-101", "FIRE ALARM PLAN AND RISER", "60"),
 ]
 FIRST = {n: f for n, t, f in SHEETS}
+# sheets reissued by an addendum; the other sheets of the bid set stand as issued
+REISSUED = {JM.ADDENDUM: ("E-001", "ES-101", "E-101", "E-501", "E-601", "E-602", "E-603", "E-604", "E-605")}
 
 
 def sheets_in(stage):
+    """Sheets issued at a milestone, or reissued by an addendum."""
+    if stage in REISSUED:
+        return [(n, t) for n, t, f in SHEETS if n in REISSUED[stage]]
     order = list(JM.STAGES)
     return [(n, t) for n, t, f in SHEETS if order.index(f) <= order.index(stage)]
 
@@ -149,9 +154,13 @@ def e001(out, stage):
     s.title_block(["Legend, abbreviations, code basis, general notes", "and the sheet index for each milestone."])
     T = s.T
     T("SYMBOL LEGEND", 0.8, 23.2, 0.14, "BL", True)
-    vals = {"TYPE": "A", "CKT": "LP-1-1", "ZONE": "G1", "TAG": "TAG", "NUM": "1", "REV": "C"}
+    ad = JM.corrected(stage)
+    vals = {"TYPE": "A", "CKT": "LP-1-1", "ZONE": "G1", "TAG": "TAG", "NUM": "1", "REV": "1" if ad else "C"}
     per_col = 17
-    for i, (blk, desc) in enumerate(LEGEND):
+    legend = [(b, "Revision delta and addendum item tag AD1-n" if ad and b == "REVDELTA" else d) for b, d in LEGEND]
+    abbr = sorted(ABBR + [("AD1", "Addendum No. 1 item"), ("MTS", "Manual transfer switch"),
+                          ("TGC", "Temporary generator connection")]) if ad else ABBR
+    for i, (blk, desc) in enumerate(legend):
         col, row = divmod(i, per_col)
         x, y = 0.8 + col * 4.35, 22.75 - row * 0.4
         att = dict(vals)
@@ -170,7 +179,8 @@ def e001(out, stage):
                                      ("E-POWR-D", "Existing to remove"), ("E-POWR-UNDR-N", "Underground"),
                                      ("E-DIAG-FUTR", "Future or alternate"), ("E-POWR-TEMP", "Temporary"),
                                      ("E-POWR-HAZD-N", "Classified area boundary"), ("E-GRND-N", "Grounding"),
-                                     ("E-FIRE-N", "Fire alarm"), ("E-ANNO-REVS", "Revision cloud (90% set)"),
+                                     ("E-FIRE-N", "Fire alarm"), ("E-ANNO-REVS", "Revision cloud (Addendum No. 1)" if ad else
+                                      "Revision cloud (90% set)"),
                                      ("E-POWR-CLRN-N", "Working space (110.26)"), ("E-LITE-ZONE-N", "Lighting zone")]):
         col, row = divmod(i, 4)
         x, yy = 0.8 + col * 4.35, y - 0.35 - row * 0.3
@@ -178,30 +188,36 @@ def e001(out, stage):
         T(desc, x + 1.2, yy, 0.09, "ML")
     y = y - 0.35 - 4 * 0.3 - 0.25
     T("ABBREVIATIONS", 0.8, y, 0.12, "BL", True)
-    third = (len(ABBR) + 2) // 3
-    for i, (a_, b_) in enumerate(ABBR):
+    third = (len(abbr) + 2) // 3
+    for i, (a_, b_) in enumerate(abbr):
         col, row = divmod(i, third)
         cx, cy = 0.8 + col * 4.35, y - 0.32 - row * 0.24
         T(a_, cx, cy, 0.09, "ML", True)
         T(b_, cx + 0.7, cy, 0.09, "ML", maxw=3.5)
     # drawing index with milestone columns
     x = 14.2
-    hdr = ("SHEET", "TITLE") + tuple(f"{st}%" for st in JM.STAGES)
+    order = list(JM.ISSUES if ad else JM.STAGES)
+    hdr = ("SHEET", "TITLE") + tuple("ADD. 1" if st == JM.ADDENDUM else f"{st}%" for st in order)
     rows = [hdr]
-    order = list(JM.STAGES)
     for n, t, f in SHEETS:
         cells = []
-        for st in JM.STAGES:
-            if order.index(st) > order.index(stage):
+        for st in order:
+            if st in REISSUED:
+                cells.append(REVS[st][0] if n in REISSUED[st] else "-")
+            elif order.index(st) > order.index(stage):
                 cells.append("")
             elif order.index(f) <= order.index(st):
                 cells.append(REVS[st][0])
             else:
                 cells.append("-")
         rows.append((n, t) + tuple(cells))
-    yb = wtable(s, x, 23.0, [0.85, 4.4, 0.5, 0.5, 0.5, 0.55], rows, h=0.09, title="DRAWING INDEX",
-                aligns=["ML", "ML", "MC", "MC", "MC", "MC"], min_rh=0.25)
-    T("Revision letter issued at each milestone; '-' = not in that submission.", x, yb - 0.2, 0.085, "ML")
+    yb = wtable(s, x, 23.0, [0.85, 4.1 if ad else 4.4, 0.5, 0.5, 0.5, 0.55] + ([0.6] if ad else []), rows, h=0.09,
+                title="DRAWING INDEX", aligns=["ML", "ML"] + ["MC"] * len(order), min_rh=0.25)
+    if ad:
+        s.ad_cloud(x + 6.97, yb - 0.05, x + 7.63, 23.05, 9, label_at=(x + 6.4, 23.3), arc=0.25)
+    T("Revision letter issued at each milestone; '-' = not in that submission." if not ad else
+      "Revision issued at each milestone and in Addendum No. 1; '-' = not in that issue (the last one stands).",
+      x, yb - 0.2, 0.085, "ML")
     g, ls, fs = M["gen"], M["load"], M["fault300"]
     lw = JM.lighting(stage)
     rows = [("ITEM", "DESIGN VALUE"),
@@ -214,6 +230,8 @@ def e001(out, stage):
                           f"{g['hours']:.0f} h at full load"),
             ("Transfer switches", "ATS-E (Art. 700) and ATS-S (Art. 702), 3-pole, solid neutral"
              if JM.fixed(stage) else "ATS-E and ATS-S, 3-pole"),
+            *([("Temporary source", "TGC-1 inlet cabinet with manual transfer switch MTS-1, 60 A (700.3(F))")]
+              if ad else []),
             ("EV charging", "8 ports in the base bid, 8 on Alternate E-1; EMS cap 125 A (45 kVA)"),
             ("Lighting power", f"{lw['total_w']:,.0f} W vs {lw['total_allow']:,.0f} W allowed"),
             ("Emergency load", f"{JM.emergency_kva(stage):.1f} kVA on EP-1")]
@@ -221,6 +239,11 @@ def e001(out, stage):
         rows = rows[:4] + [("Generator", "Sized at 60%; location reserved north of the garage"),
                            ("Transfer switches", "Concepts A (3-pole) and B (4-pole) on E-601")]
     wtable(s, x, yb - 0.65, [2.0, 5.3], rows, h=0.09, title="DESIGN SUMMARY", aligns=["ML", "ML"], min_rh=0.25)
+    if ad:
+        cloud_table(s, 1, [5], pad=0.04, addendum=True)
+        cloud_table(s, 3, [7], pad=0.04, addendum=True)
+        for row in (3, 9):
+            cloud_table(s, 5, [row], pad=0.04, addendum=True)
     # code basis and general notes
     x = 22.2
     y = wnotes(s, "CODE BASIS", [
@@ -509,7 +532,11 @@ def e601(out, stage):
     s.L(17.4, 7.0, 18.6, 7.0, DN, lw=35)
     ce, cs_ = dev["cb_ge"], dev["cb_gs"]
     for x, c, side in ((17.4, ce, "L"), (18.6, cs_, "R")):
-        s.L(x, 7.0, x, 12.55, DN, lw=35)
+        if side == "L" and JM.corrected(stage):              # MTS-1 in this feeder, drawn below
+            s.L(x, 7.0, x, 8.95, DN, lw=35)
+            s.L(x, 9.95, x, 12.55, DN, lw=35)
+        else:
+            s.L(x, 7.0, x, 12.55, DN, lw=35)
         brk(s, x, 7.8, None)
         lab = c["desc"].upper().replace(" BREAKER ON GEN-1", "").replace("ELECTRONIC ", "")
         T(c["tag"], x + (-0.15 if side == "L" else 0.15), 8.05, 0.08, "MR" if side == "L" else "ML", True)
@@ -522,6 +549,23 @@ def e601(out, stage):
     T(fdr("GEN-ATS-E"), 16.0, 12.7, 0.095, "MC")
     T(fdr("GEN-ATS-S"), 20.0, 12.7, 0.095, "MC")
     T("CB-GE IN ITS OWN COMPARTMENT (700.10(B)(5))", 17.25, 8.6, 0.09, "MR")
+    if JM.corrected(stage):
+        # permanent connection for a temporary generator (700.3(F)): MTS-1 in the GEN-1 to ATS-E feeder
+        s.R(16.8, 8.95, 18.0, 9.95, DN, lw=50)
+        T("MTS-1", 17.4, 9.72, 0.09, "MC", True)
+        T("60 A, 3-POLE", 17.4, 9.52, 0.075, "MC")
+        T("DOUBLE THROW", 17.4, 9.37, 0.075, "MC")
+        T("T", 16.92, 9.12, 0.07, "MC", True)
+        T("P", 17.55, 9.05, 0.07, "MC", True)
+        s.L(11.9, 9.12, 16.8, 9.12, DN, lw=35)
+        fuse(s, 12.5, 9.12, None)
+        T("40 A CLASS J, FACTORY WIRED", 12.75, 9.24, 0.075, "ML")
+        panel_box(s, 9.9, 9.75, 4.0, 1.3, ["TGC-1 TEMPORARY GENERATOR CONNECTION", "NEMA 3R, 5 CAM-TYPE INLETS, LISTED WITH MTS-1",
+                                           "SIGN: PHASE ROTATION A-B-C; NEUTRAL BONDED AT",
+                                           "SERVICE, REMOVE THE PORTABLE UNIT'S N-G BOND"], lh=0.08)
+        for i, ln in enumerate(["PERMANENT CONNECTION FOR A TEMPORARY SOURCE", "WHILE GEN-1 IS OUT OF SERVICE (700.3(F)).",
+                                "MTS-1 AUX CONTACT TO RA-1: GEN-1 DISCONNECTED (E-605)"]):
+            T(ln, 7.9, 8.3 - i * 0.16, 0.08, "ML")
     if fx:
         T("GEN-1 IS NOT A SEPARATELY DERIVED SYSTEM: SOLID NEUTRAL THROUGH 3-POLE TRANSFER SWITCHES, NO N-G BOND AT "
           "GEN-1 (250.30, 250.35(B))", 6.0, 4.3, 0.08, "ML", True)
@@ -546,13 +590,20 @@ def e601(out, stage):
         s.rc_cloud(14.35, 7.4, 17.7, 8.9, 2, label_at=(13.65, 8.75), arc=0.22)
         s.rc_cloud(21.75, 8.1, 24.45, 8.7, 6, label_at=(21.0, 8.7))
         s.rc_cloud(5.75, 4.0, 23.9, 4.6, 7, label_at=(24.0, 4.5), arc=0.22)
+    if JM.corrected(stage):
+        s.ad_cloud(18.5, 5.05, 21.9, 5.72, 1, label_at=(22.0, 5.6), arc=0.22)
+        s.ad_cloud(7.75, 7.77, 12.15, 9.92, 3, label_at=(7.8, 10.1), arc=0.3)
+        s.ad_cloud(16.62, 8.8, 18.15, 10.1, 3, label_at=(15.95, 10.02), arc=0.25)
+        s.ad_cloud(18.38, 7.48, 21.0, 8.22, 4, label_at=(19.6, 8.4), arc=0.2)
+        s.ad_cloud(25.1, yb - 1.85, 30.2, yb - 1.42, 9, label_at=(30.27, yb - 1.55), arc=0.1)        # note 3
     wnotes(s, "NOTES", [
         "1. Fault current by the point-to-point method from T-1 (225 kVA, 2.5 % Z x 0.9, infinite primary) plus motor "
         "contribution at 4 x FLA; checked again for a 300 kVA unit. Equipment rated for the higher case with 10 % "
         "margin.",
         "2. Emergency system devices coordinate selectively with every supply-side device on both sources (700.32): "
         "see the coordination study (26 05 73.16).",
-        "3. SPDs: Type 1 on the MSB (230.67), Type 2 on EP-1 (700.8).",
+        "3. SPDs: Type 1 on the MSB (by choice; 230.67 requires one only for dwelling-type occupancies), Type 2 on EP-1 "
+        "(700.8)." if JM.corrected(stage) else "3. SPDs: Type 1 on the MSB (230.67), Type 2 on EP-1 (700.8).",
         "4. Submeters SM-1 (EVP-1) and SM-2 (GEN-1 output) report to the BMS over BACnet (E-605).",
         "5. Conductors copper, 75 C; feeder sizes and voltage drop on E-604.",
     ], 25.2, yb - 0.45, 5.5, h=0.085)
@@ -635,7 +686,8 @@ def e605(out, stage):
     boxes = {
         "GEN-1": (3.0, 19.5, "GEN-1 CONTROLLER", ["NFPA 110 LEVEL 1", "START/STOP, ALARMS", "BATTERY CHARGER BC-1",
                                                    "BLOCK HEATER BH-1"]),
-        "RA-1": (3.0, 15.0, "RA-1 REMOTE ANNUNCIATOR", ["CORRIDOR 101 AT FACP-1", "NFPA 110 5.6.6"]),
+        "RA-1": (3.0, 15.0, "RA-1 REMOTE ANNUNCIATOR", ["CORRIDOR 101 AT FACP-1", "NFPA 110 5.6.6"] + (
+            ["GEN-1 DISCONNECTED (MTS-1)"] if JM.corrected(stage) else [])),
         "ESTOP": (3.0, 11.8, "GEN-1 REMOTE STOP", ["OUTSIDE ROOM 102 DOOR,", "GUARDED (NFPA 110 5.6.5.6)"]),
         "ATS-E": (9.0, 19.5, "ATS-E (ART. 700)", ["ENGINE START CONTACT", "EXERCISER, 10 S TRANSFER",
                                                   "AUX: ON EMERGENCY"]),
@@ -651,6 +703,13 @@ def e605(out, stage):
         "FIP": (21.0, 11.0, "FIP-1 / C-FI", ["ESS-1, ESS-2 LOOP", "MANUAL RESET RELAY", "514.11(A)"]),
         "EFC": (21.0, 19.5, "EFC-1 EXHAUST FANS", ["CO/NO2 SENSORS", "AIRFLOW ALARM", "E-402"]),
     }
+    if JM.corrected(stage):
+        boxes["TGC"] = (3.0, 23.0, "TGC-1 / MTS-1", ["TEMPORARY GENERATOR CONNECTION", "AUX CONTACT: GEN-1 DISCONNECTED",
+                                                      "700.3(F)"])
+        s.P([(0.8, 22.2), (0.52, 22.2), (0.52, 14.2), (0.8, 14.2)], "E-COMM-N", lw=35)
+        T("2/C #14, 3/4\" C, TO RA-1", 0.65, 20.45, 0.07, "ML")
+        s.ad_cloud(0.38, 21.2, 5.4, 23.2, 3, label_at=(5.5, 23.1), arc=0.3)
+        s.ad_cloud(1.4, 13.8, 4.6, 14.1, 3, label_at=(4.62, 13.6), arc=0.15)
     for k, (x, y, title, lines) in boxes.items():
         s.R(x - 2.2, y - 1.6, x + 2.2, y, "E-DIAG-N", lw=50)
         T(title, x, y - 0.22, 0.1, "MC", True, maxw=4.2)

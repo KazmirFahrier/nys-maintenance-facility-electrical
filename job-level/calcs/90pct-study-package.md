@@ -61,11 +61,11 @@ Both methods give about 600 A; with the 25% spare the service is **800 A, 208Y/1
 
 | Item | Value |
 | --- | ---: |
-| Unmanaged load, 16 ports x 32 A x 208 V x 1.25 / 1000 (continuous) | 115.2 kVA |
+| Unmanaged load, 16 ports x 7.2 kVA (220.57: 7,200 VA or the nameplate, whichever is larger) | 115.2 kVA |
 | Energy needed each night, 16 x 25 kWh / 0.90 | 444 kWh |
 | EMS setpoint, 125 A per phase at 208 V | 45.0 kVA |
 | Hours to deliver the nightly energy at the setpoint | 10.0 h (dwell 12 h) |
-| Average current per port with all 16 charging | 23.4 A |
+| Average current per port with all 16 charging, 45.0 kVA / 16 / 208 V | 13.5 A |
 
 The 125 A setpoint recharges the full fleet in about 10 hours, inside the overnight dwell, at about 40% of the unmanaged load. EMS-1 also lets the owner shift charging away from the daytime peak, which keeps the monthly demand charge down (energy memo). The EMS label at EVP-1 states the maximum current (750.30(C)).
 
@@ -122,7 +122,7 @@ Every rating exceeds the higher case by at least 10%. The generator alone delive
 
 **Why it works.** Thermal-magnetic breakers cannot coordinate here: at the generator's limited fault current, the instantaneous trips of a 60 A main and a 100 A generator breaker overlap the 20 A branch breaker's (the 60% design, review comment 2). Fuses on the emergency side current-limit, so a 2:1 ratio is enough, and the generator breaker has no instantaneous trip and a 0.3 s short-time delay, which is longer than any Class CF fuse takes to clear the 1.2 kA the generator can deliver. On the utility side the MSB main's instantaneous pickup (12 x 800 A = 9.6 kA) is above the fault current at ATS-E, so a fault on the emergency system cannot trip it instantaneously.
 
-**Maintenance mode.** While ERMS is switched on (240.87), the MSB main trips instantaneously above about 1.6 kA and is no longer selective with the 40 A fuses. ERMS is used only while a qualified person works on the energized switchboard; if the main opens, ATS-E transfers EP-1 to GEN-1 within 10 seconds.
+**Maintenance mode.** ERMS is provided by choice: 240.87 asks for a method to reduce clearing time only where the breaker can be set at 1,200 A or more. While it is switched on, the MSB main trips instantaneously above about 1.6 kA and is no longer selective with the 40 A fuses. ERMS is used only while a qualified person works on the energized switchboard; if the main opens, ATS-E transfers EP-1 to GEN-1 within 10 seconds.
 
 **Device settings for the specifications:**
 
@@ -158,7 +158,7 @@ Every rating exceeds the higher case by at least 10%. The generator alone delive
 
 **Notes.**
 
-1. The MSB is worse with the smaller transformer: at 225 kVA the reduced arcing current (9.0 kA) falls below the main's instantaneous pickup with tolerance, so the arc lasts the full 0.35 s short-time band. ERMS (240.87) brings the MSB to about 1.1 cal/cm2 while it is on.
+1. The MSB is worse with the smaller transformer: at 225 kVA the reduced arcing current (9.0 kA) falls below the main's instantaneous pickup with tolerance, so the arc lasts the full 0.35 s short-time band. ERMS brings the MSB to about 1.1 cal/cm2 while it is on.
 2. The line side of the MSB main is cleared only by the utility's primary fuse, whose curve National Grid has not supplied; with the 2 s cap it is above 40 cal/cm2. The label says no energized work there.
 3. FIP-1's bolted fault current is about 1 kA. IEEE 1584-2018 notes that sustained arcs are possible but less likely below 2 kA at 240 V or less; the value is reported, not discounted.
 4. The buses that can be fed from GEN-1 are checked on generator power below. Lower fault current does not mean lower incident energy: it can push the arcing current below a device's short-time or instantaneous pickup, and the arc then lasts much longer.
@@ -175,7 +175,7 @@ Every rating exceeds the higher case by at least 10%. The generator alone delive
 
 On generator power the arcing current at ATS-E, EP-1, ATS-S and SP-1 is too low to reach the instantaneous or short-time pickup of the clearing device, and its long-time band needs more than 2 s, so the arc runs to the 2 s cap. The incident energy there is higher than on utility power, so **the generator case governs those buses** and their labels carry the generator value. The highest is 0.57 cal/cm2 at ATS-S, still below 1.2 cal/cm2. The utility case still governs FIP-1. **Limits:** at ATS-E, EP-1, ATS-S, SP-1 and FIP-1 the bolted current falls below 0.5 kA, the bottom of the IEEE 1584-2018 range, before the 2 s cap; those values are extrapolated. The decrement constants are typical, not GEN-1's. Both stay open until the generator vendor's decrement curve and the breaker's trip curve are entered in the 26 05 73.19 study; the labels for these buses are to be issued from that study.
 
-**Labels (110.16(B) and NFPA 70E 130.5(H)).** Each label carries the larger result of the utility and generator cases. It gives the nominal voltage (208Y/120 V), the available fault current, the clearing time of the protective device, the date of the study, the incident energy and its working distance, the arc-flash boundary, the limited approach boundary (3 ft 6 in. for exposed fixed parts) and the restricted approach boundary (1 ft 0 in.). Example for the MSB load side:
+**Labels (NFPA 70E 130.5(H)).** NEC 110.16(B) asks for a detailed label only on equipment rated 1,000 A or more, so at 800 A these are provided by choice. Each label carries the larger result of the utility and generator cases. It gives the nominal voltage (208Y/120 V), the available fault current, the clearing time of the protective device, the date of the study, the incident energy and its working distance, the arc-flash boundary, the limited approach boundary (3 ft 6 in. for exposed fixed parts) and the restricted approach boundary (1 ft 0 in.). Example for the MSB load side:
 
 ```
 WARNING - ARC FLASH AND SHOCK HAZARD
@@ -291,6 +291,8 @@ Worst total from the MSB to any outlet: **3.25%** (limit 5%).
 
 **EV branch circuits.** Two pedestals share each 1-1/4 in. PVC conduit (EV-C1 to EV-C4): four 2-pole circuits, 8 current-carrying #6 conductors plus #8 EGCs. Eight conductors take the 70% adjustment (310.15(C)(1)): #6 THWN-2 at 75 A (90 C column) x 0.70 = 52.5 A, above the 40 A breaker, and the 75 C terminations still allow 65 A. Circuits EVC-6 to EVC-8 on Alternate E-1 are #4 for voltage drop.
 
+**Not checked here:** the fill of EV-C3 and EV-C4 with those #4 circuits. It is over 40% in 1-1/4 in.; [Addendum No. 1](addendum-01-study-package.md) corrects the size.
+
 | Pull point | Rule | Minimum size |
 | --- | --- | --- |
 | Straight pull, 4 in. service conduits | 8 x 4 in. (314.28(A)(1)) | 32 in. long |
@@ -312,7 +314,7 @@ Handholes HH-1 to HH-4 on ES-101 are 17 x 30 in. (Tier 15), above the angle-pull
 | Main bonding jumper | 250.28(D), Table 250.102(C)(1) | #2/0 Cu |
 | Water-meter bonding jumper (survey item S-12) | 250.53(D)(1), 250.68(B) | #2/0 Cu |
 | Bond to building steel | 250.104(C) | #2/0 Cu |
-| Ground rods (two, 6 ft apart, or one tested under 25 ohms) | 250.53(A)(2), 250.66(A) | #6 Cu |
+| Ground rods (two, 8 ft apart; 6 ft is the minimum) | 250.53(A)(2), 250.66(A) | #6 Cu |
 | Concrete-encased electrode at the MSB pad | 250.52(A)(3), 250.66(B) | #4 Cu |
 | EGC, GEN-1 to ATS-E | Table 250.122, 40 A | #10 Cu |
 | EGC, GEN-1 to ATS-S | Table 250.122, 100 A | #8 Cu |
@@ -343,6 +345,8 @@ Handholes HH-1 to HH-4 on ES-101 are 17 x 30 in. (Tier 15), above the angle-pull
 | 108 | Records / Office | 260 | 3 B | 29 | 12 | 30 | 0.85 | 114 | 0.44 | 0.66 |
 | 103 | Mechanical | 96 | 1 CE | 16 | 9 | 20 | 0.85 | 32 | 0.33 | 0.43 |
 | 109 | Radio / IT | 72 | 1 CE, 1 C | 32 | 19 | 30 | 0.85 | 68 | 0.94 | 0.43 |
+
+**Light levels.** Below target: room 107, 29 fc of 30; room 108, 29 fc of 30; room 103, 16 fc of 20. Reflected light, left out here, makes up a gap of about 1 fc in a light-colored office; confirm it in DIALux. Room 103's gap is larger, and Addendum No. 1 adds a second strip there.
 
 **Lighting power:** 5,391 W installed against 5,621 W allowed: complies. The garage alone is slightly above its own allowance; the space-by-space method compares the building totals.
 

@@ -5,7 +5,7 @@
 
 This is a requirement-by-requirement check of both sets in this repository against the Google Doc "AutoCAD
 Project Description: NYS Engineer Trainee (Electrical)", both tabs, as last modified 2026-12-09 19:34 UTC
-(revision 5). It was re-checked on 2026-12-10. The seven-sheet set has its own design and file audit in
+(revision 5). It was re-checked on 2026-12-10, before Addendum No. 1 (last section). The seven-sheet set has its own design and file audit in
 [docs/audit-log.md](../docs/audit-log.md), and the AutoCAD checks for every job-level sheet are in
 [dwg/autocad-build-log.md](dwg/autocad-build-log.md).
 
@@ -65,3 +65,12 @@ The second pass also found that the 60% study package had no energy and cost stu
 
 The two partial items need licensed data or software that is not available here (RSMeans, Eaton FC2,
 manufacturers' tools, DIALux evo). They are disclosed in each estimate and study package.
+
+## After this audit: Addendum No. 1
+
+This audit checked that every deliverable the brief asks for is there. A later review checked the design itself and
+found errors that it had missed: the fuel tank, two EV conduits, the setting of one generator breaker, the missing
+connection for a temporary generator, and places where the documents disagreed.
+[Addendum No. 1](milestones/A1/addendum-01.md) lists and corrects them. Two rows above change with it: the tank is
+now 260 gal, and the bid form carries 17 PCB ballasts. The nine sheets it reissues come from the Python code and have
+not been through the AutoCAD build.
