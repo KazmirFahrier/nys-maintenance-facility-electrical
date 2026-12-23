@@ -65,7 +65,7 @@ illuminance.
 | --- | ---: | ---: |
 | General lighting, T220.12 automotive facility 1.5 VA/ft2 x 9,600 ft2 (connected LED 4,775 W is lower), continuous x 1.25 | 14,400 | 18,000 |
 | Exterior wall packs (existing), continuous x 1.25 | 600 | 750 |
-| Receptacles, 44 x 180 VA (220.14(I)), 220.44 first 10 kVA at 100 % | 7,920 | 7,920 |
+| Receptacles, 44 x 180 VA (220.14(I)), 220.47 first 10 kVA at 100 % | 7,920 | 7,920 |
 | Dedicated outlets (microwave, refrigerator, copier, IT rack) at nameplate | 4,300 | 4,425 |
 | LCP-1 and FACP (continuous x 1.25) | 400 | 500 |
 | Motors: 2 lifts, compressor, 2 exhaust fans, 4 door operators, 6 heater blowers (T430.250 / T430.248) | 30,260 | 30,260 |
