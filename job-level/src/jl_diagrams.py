@@ -705,11 +705,16 @@ def e605(out, stage):
     }
     if JM.corrected(stage):
         boxes["TGC"] = (3.0, 23.0, "TGC-1 / MTS-1", ["TEMPORARY GENERATOR CONNECTION", "AUX CONTACT: GEN-1 DISCONNECTED",
-                                                      "700.3(F)"])
+                                                      "START TERMINALS FROM ATS-E", "700.3(F)"])
         s.P([(0.8, 22.2), (0.52, 22.2), (0.52, 14.2), (0.8, 14.2)], "E-COMM-N", lw=35)
         T("2/C #14, 3/4\" C, TO RA-1", 0.65, 20.45, 0.07, "ML")
         s.ad_cloud(0.38, 21.2, 5.4, 23.2, 3, label_at=(5.5, 23.1), arc=0.3)
         s.ad_cloud(1.4, 13.8, 4.6, 14.1, 3, label_at=(4.62, 13.6), arc=0.15)
+        # second engine-start contact on ATS-E, for a temporary generator
+        s.P([(8.0, 19.5), (8.0, 21.9), (5.2, 21.9)], "E-COMM-N", lw=35)
+        T("2/C #14 START, 3/4\" C", 8.15, 21.0, 0.07, "ML")
+        T("(SECOND CONTACT)", 8.15, 20.8, 0.07, "ML")
+        s.ad_cloud(7.75, 20.6, 10.3, 21.25, 3, label_at=(10.4, 21.2), arc=0.2)
     for k, (x, y, title, lines) in boxes.items():
         s.R(x - 2.2, y - 1.6, x + 2.2, y, "E-DIAG-N", lw=50)
         T(title, x, y - 0.22, 0.1, "MC", True, maxw=4.2)

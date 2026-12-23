@@ -39,7 +39,7 @@ Construction phase, Contract E, from September 2027 (practice). Four practice su
 | CB-GS | 100 A LSI, short-time pickup 3 x, instantaneous off | Adjustable 2 x to 10 x, shipped at 6 x | Complies; **set to 3 x** at start-up (26 05 73.16) |
 | ATS-E | 3-pole, UL 1008, emergency use, withstand at least 8.2 kA with the 40 A Class J fuses | 3-pole, 40 A, 200 kA with Class J fuses | Complies |
 | ATS-S withstand | At least 17.2 kA with the MSB feeder breaker | 14 kA any-breaker rating | **Provide** the specific-breaker rating for the MSB's breaker |
-| TGC-1 and MTS-1 | 60 A, 3-pole double-throw, UL 1008, cam-type inlets, contact to RA-1 (700.3(F)) | As specified | Complies |
+| TGC-1 and MTS-1 | 60 A, 3-pole double-throw, UL 1008, cam-type inlets, start terminals, contact to RA-1 (700.3(F)) | As specified | Complies |
 | Annunciator and FA contacts | Remote annunciator; dry contacts for running, trouble and transfer | Included | Complies |
 
 **Comments.** Remove the factory neutral bond before start-up and show it on the as-built wiring diagram. Submit the ATS-S specific-breaker withstand rating. Update E-501's tank height on the record drawings.

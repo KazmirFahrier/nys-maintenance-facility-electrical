@@ -587,8 +587,11 @@ S("26 36 00", "Transfer Switches", {
         "- Five color-coded cam-type inlets (three phases, neutral, ground); 40 A Class J time-delay fuses in the "
         "temporary source's phases.",
         "- Auxiliary contact to RA-1: GEN-1 disconnected (E-605).",
+        "- Two start terminals beside the inlets, wired to a second engine-start contact on ATS-E, so that a loss of power "
+        "starts the temporary generator and ATS-E transfers within 10 s (700.12).",
         "- Sign: A-B-C rotation, 208Y/120 V, and 'Neutral bonded at the service: remove the neutral-to-ground bond of "
-        "the portable generator'."],
+        "the portable generator'. Also: 'Connect the start terminals. A generator without automatic start must run "
+        "the whole time GEN-1 is out of service'."],
 }, {
     "3.1 Settings": ["- ATS-E transfers as soon as GEN-1 reaches voltage and frequency (within 10 s).",
                      "- ATS-S transfers 5 s after ATS-E, 15 s after the loss of power; the sequencer adds the exhaust "
@@ -597,7 +600,8 @@ S("26 36 00", "Transfer Switches", {
                      "- Retransfer delay 30 min; engine cool-down 5 min."],
     "3.2 Field quality control": ["Transfer and retransfer tests on both sources; verify the priority of ATS-E "
                                   "(700.4(B)). Operate MTS-1, check that both positions cannot be closed at once, and "
-                                  "verify phase rotation at the TGC-1 inlets and the signal at RA-1."],
+                                  "verify phase rotation at the TGC-1 inlets and the signal at RA-1. Open the normal "
+                                  "source and verify that the TGC-1 start terminals close."],
 })
 
 # ---------------------------------------------------------------------------------------------------------------
