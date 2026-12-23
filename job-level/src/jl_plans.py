@@ -1,8 +1,9 @@
 """Plan sheets of the job-level set: ES-101, ED-101, E-101, E-102, E-103, E-104, E-401, E-402, FA-101.
 
-Every sheet is drawn for one milestone (stage "30", "60", "90" or "100").  The 60 % sheets carry the
-conditions the mock 60 % review flags; the 90 % sheets carry the fixes, clouded and tagged RC-n with
-the review comment number; the 100 % sheets are clean."""
+Every sheet is drawn for one milestone (stage "30", "60", "90" or "100") or for Addendum No. 1 ("A1").  The
+60 % sheets carry the conditions the mock 60 % review flags; the 90 % sheets carry the fixes, clouded and
+tagged RC-n with the review comment number; the 100 % sheets are clean; the addendum's sheets cloud what it
+changes, tagged AD1-n with the addendum item."""
 from functools import lru_cache
 import jl_cad
 from jl_cad import JLSheet, notes, frame, ft_in
@@ -159,6 +160,12 @@ def es101(out, stage, embed=False):
         s.insert("GEN", gx, gy, "E-POWR-EQPM-N", {"TAG": "GEN-1", "CKT": f"{g['kw']} kW"}, scale=120)
         s.mpoly([(pad[2], gy), (121.0, gy), (121.0, 60.3)], U)
         kn(s, 3, gx - 8, gy + 7)
+        if JM.corrected(stage):
+            tx, ty = JM.TGC
+            s.mpoly([(tx - 1.5, ty), (tx + 1.5, ty), (tx + 1.5, ty + 1.2), (tx - 1.5, ty + 1.2)], "E-POWR-EQPM-N", True)
+            leader(s, (tx - 1.5, ty + 0.8), (112.0, 65.5), "TGC-1", 0.07)
+            kn(s, 11, 101.0, 65.5)
+            s.ad_cloud(98.0, 59.9, 123.2, 67.9, 3, paper=False, label_at=(88.0, 64.0), arc=2.0)
     else:
         s.mtext("GEN-1 (LOCATION FOR 30% CONCEPTS)", 110, 80.5, 0.07, "E-ANNO-TEXT", "MC")
         kn(s, 3, 98, 73)
@@ -238,7 +245,10 @@ def es101(out, stage, embed=False):
             "(514.9); details on E-502."),
         (6, "Emergency fuel shutoffs ESS-1 and ESS-2, interconnected; each opens contactor C-FI in FIP-1 "
             "and needs a manual reset (514.11(A), FCNYS 2303.2). Sign: EMERGENCY FUEL SHUTOFF."),
-        (7, "Fleet EV trench from EVP-1: 4 x 1-1/4 in. power and 1 x 1 in. data conduit (section A), "
+        (7, "Fleet EV trench from EVP-1: 2 x 1-1/4 in. (EV-C1, EV-C2) and 2 x 1-1/2 in. (EV-C3, EV-C4) power, 1 x 1 in. "
+            "data and 1 x 2 in. future spare conduit (section A), pedestals EVC-1 to EVC-4 in the base bid."
+            if JM.corrected(stage) else
+            "Fleet EV trench from EVP-1: 4 x 1-1/4 in. power and 1 x 1 in. data conduit (section A), "
             "pedestals EVC-1 to EVC-4 in the base bid."),
         (8, "EVC-5 to EVC-8 are Alternate E-1. The base bid installs their conduit to capped stubs "
             "with pull strings and marks each stub."),
@@ -246,7 +256,11 @@ def es101(out, stage, embed=False):
             "existing conduit; Alternate E-2 replaces poles and foundations (E-501)."),
         (10, "Existing fuel island feeder from PP-2 (E) and the shutoff pushbutton in room 108 are "
              "removed after the new feed and shutoffs pass their test (ED-101)."),
-    ], 20.0, 23.3, w=10.6, wrap=190)
+    ] + ([
+        (11, "TGC-1: permanent connection for a temporary generator (700.3(F)), surface-mounted outside room 102 in the "
+             "feeder from CB-GE to ATS-E, with manual transfer switch MTS-1 (E-601, 26 36 00). Keep the working space "
+             "and a 10 ft wide truck approach clear."),
+    ] if JM.corrected(stage) else []), 20.0, 23.3, w=10.6, wrap=190)
     notes(s, "SITE NOTES", [
         "1. Underground cover: 24 in. minimum under paving and the lot (Table 300.5), 30 in. under drives. "
         "Warning tape 12 in. above every raceway.",
@@ -257,6 +271,23 @@ def es101(out, stage, embed=False):
         "linear foot of trench with conduit.",
     ], 20.0, ky - 0.25, 10.6, wrap=190)
     # EV conduit and pedestal schedule
+    ad = JM.corrected(stage)
+    if ad:
+        rows = [("CONDUIT", "SERVES", "CONTENT", "PVC SIZE", "FILL", "LENGTH")]
+        for r in JM.ev_conduits(stage, M["circuits"]):
+            cond = " + ".join(f"{n} #{w}" for w, n in r["phase"].items()) + f" + #{r['egc']} EGC"
+            rows.append((r["tag"], ", ".join(r["pair"]), cond if r["pair"][0] in JM.PED_BASE else
+                         f"Empty, pull string (Alt E-1: {cond})", r["size"] + " in.", f"{r['fill'] * 100:.0f} %",
+                         f"{r['length'] - 18:.0f} ft"))
+        rows.append(("EV-D1", "All pedestals", "Cat 6A data to EMS-1 (cable by others)", "1 in.", "-",
+                     f"{JM.ev_route_len('EVC-8') - 18:.0f} ft"))
+        rows.append(("EV-S1", "Future", "Empty, pull string", "2 in.", "-", f"{JM.ev_route_len('EVC-8') - 18:.0f} ft"))
+        yt = s.table(20.0, 7.0, [1.0, 1.5, 4.0, 0.9, 0.6, 0.8], rows, rh=0.2, h=0.075, title="EV CONDUIT SCHEDULE",
+                     aligns=["ML", "ML", "ML", "MC", "MC", "MC"])
+        s.ad_cloud(19.9, yt - 0.08, 28.9, 7.42, 2, label_at=(29.05, 7.2), arc=0.25)
+        s.ad_cloud(19.92, 21.46, 28.6, 21.85, 2, label_at=(28.7, 21.65), arc=0.2)           # keynote 7
+        s.ad_cloud(19.92, ky + 0.08, 28.6, ky + 0.47, 3, label_at=(28.7, ky + 0.27), arc=0.2)     # keynote 11
+        return save(s, out)
     rows = [("CONDUIT", "SERVES", "CONTENT (BASE BID)", "LENGTH")]
     for k in range(4):
         a, b = list(JM.PEDESTALS)[2 * k], list(JM.PEDESTALS)[2 * k + 1]
@@ -273,12 +304,14 @@ def trench_sections(s, stage, M):
     """Sections A to D in paper space at 3/4 in. = 1 ft-0 in."""
     k = 0.75 / 12                       # paper inches per inch
     specs = [
-        ("A", "EV TRENCH UNDER CURB ISLAND", [("1-1/4", 4), ("1", 1)], 24, 18),
+        ("A", "EV TRENCH UNDER CURB ISLAND", [("1-1/4", 2), ("1-1/2", 2), ("1", 1), ("2", 1)] if JM.corrected(stage)
+         else [("1-1/4", 4), ("1", 1)], 24, 18),
         ("B", "FUEL ISLAND FEEDER AND E-STOP", [("3/4", 1), ("1", 1)], 30, 14),
         ("C", "GENERATOR FEEDERS AND CONTROLS", [("1-1/4", 1), ("3/4", 1), ("1", 1)], 24, 16),
         ("D", "SERVICE LATERAL UNDER SLAB", [("4", 4)], 0, 24),
     ]
     x = 0.8
+    od = {"4": 4.5, "2": 2.375, "1-1/2": 1.90, "1-1/4": 1.66, "1": 1.32, "3/4": 1.05}
     for tag, title, cond, cover, width in specs:
         y0 = 5.4
         frame(s, x - 0.15, 5.0, x + 4.45, 11.05, tag, f"SECTION {tag}: {title}", '3/4" = 1\'-0"')
@@ -287,7 +320,7 @@ def trench_sections(s, stage, M):
         for i in range(10):
             s.L(x + 0.1 + i * 0.41, g, x + 0.3 + i * 0.41, g + 0.12, "E-ANNO-DETL")
         cx = x + 2.15
-        dmax = max({"4": 4.5, "1-1/4": 1.66, "1": 1.32, "3/4": 1.05}[c] for c, n in cond)
+        dmax = max(od[c] for c, n in cond)
         n_tot = sum(n for c, n in cond)
         depth = (cover + dmax + 6) if tag != "D" else 4 + 2 + dmax + 3
         w = width * k
@@ -300,7 +333,7 @@ def trench_sections(s, stage, M):
         pitch = (w - 0.12) / max(n_tot, 1)
         i = 0
         for c, n in cond:
-            dd = {"4": 4.5, "1-1/4": 1.66, "1": 1.32, "3/4": 1.05}[c] * k
+            dd = od[c] * k
             for _ in range(n):
                 s.C(cx - w / 2 + 0.06 + pitch * (i + 0.5), yc, dd / 2, "E-ANNO-DETL")
                 i += 1
@@ -317,6 +350,8 @@ def trench_sections(s, stage, M):
             s.T("(230.6(1): 2 IN. MIN UNDER SLAB)", cx + w / 2 + 0.1, yc - 0.15, 0.07, "ML")
         desc = ", ".join(f"{n} x {c} in. PVC" for c, n in cond)
         s.T(desc, x + 0.1, 6.0, 0.075, "ML", maxw=4.2)
+        if tag == "A":
+            s.ad_cloud(cx - w / 2 - 0.05, yc - 0.18, cx + w / 2 + 0.05, yc + 0.18, 2, arc=0.15)
         s.T("Sand bedding, native backfill in 8 in. lifts, 95 % compaction" if tag != "D"
             else "3 sets 4 x 300 kcmil Cu + 1 spare conduit", x + 0.1, 5.82, 0.07, "ML", maxw=4.2)
         x += 4.75
@@ -475,6 +510,7 @@ def e101(out, stage, embed=False):
     kn(s, 8, 126.0, 44.0)
     if stage == "90":
         s.rc_cloud(120.6, 0.6, 159.6, 25.6, 8, paper=False, label_at=(161.5, 21.5))
+    s.ad_cloud(120.7, 32.3, 131.4, 39.8, 5, paper=False, label_at=(132.5, 40.6), arc=1.2)
     y = keynotes(s, [
         (1, "Type AE: type A high-bay on EP-1 through a UL 924 load control relay. It follows its zone "
             "normally and goes to full output when normal power to the zone fails (700.26). Six AE units "
@@ -489,16 +525,21 @@ def e101(out, stage, embed=False):
         (6, "Office zones: occupancy (crew, corridor, lockers) or vacancy (offices) sensing with daylight "
             "dimming in the sidelit zones (ECCCNYS C405.2)."),
         (7, "Exterior egress lights XL at both exit discharges on EP-1-2 (BCNYS 1008.3.2, exterior landings)."),
-        (8, "Rooms 103 and 109: one CE strip each on EP-1; electrical room 102 is a required emergency-lit room "
-            "(BCNYS 1008.3.3)."),
+        (8, ("Room 103: one CE strip on EP-1 and one C strip on LP-1-11. Room 109: one CE strip on EP-1;"
+             if JM.corrected(stage) else "Rooms 103 and 109: one CE strip each on EP-1;")
+            + " electrical room 102 is a required emergency-lit room (BCNYS 1008.3.3)."),
     ], RX0, 23.3)
     lc = JM.lum_counts(stage)
     rows = [("TYPE", "DESCRIPTION", "QTY", "W")]
     for t in ("A", "AE", "B", "C", "CE", "D", "DE", "X", "EM", "XL"):
         if t in lc:
             rows.append((t, lc[t]["desc"].split(",")[0], str(lc[t]["n"]), str(lc[t]["w"])))
-    y = s.table(RX0, y - 0.35, [0.45, 3.4, 0.45, 0.55], rows, rh=0.17, h=0.07, title="LUMINAIRE TAKE-OFF",
+    s.ad_cloud(RX0 - 0.05, y + 0.08, RX0 + 4.8, y + 0.48, 5, label_at=(RX0 + 2.4, y - 0.12), arc=0.2)      # keynote 8
+    ytab, rc = y - 0.35, [r[0] for r in rows].index("C")
+    y = s.table(RX0, ytab, [0.45, 3.4, 0.45, 0.55], rows, rh=0.17, h=0.07, title="LUMINAIRE TAKE-OFF",
                 aligns=["ML", "ML", "MC", "MC"])
+    s.ad_cloud(RX0 - 0.03, ytab - 0.17 * (rc + 1) - 0.02, RX0 + 4.88, ytab - 0.17 * rc + 0.02, 5, arc=0.15,
+               label_at=(RX0 + 4.15, ytab + 0.12))
     if stage == "90":
         s.rc_cloud(RX0 - 0.1, y - 0.05, RX0 + 4.95, y + 0.17 * 5, 8, label_at=(RX0 + 3.3, y - 0.25))
     notes(s, "GENERAL NOTES", [

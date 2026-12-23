@@ -61,11 +61,11 @@ Both methods give about 600 A; with the 25% spare the service is **800 A, 208Y/1
 
 | Item | Value |
 | --- | ---: |
-| Unmanaged load, 16 ports x 32 A x 208 V x 1.25 / 1000 (continuous) | 115.2 kVA |
+| Unmanaged load, 16 ports x 7.2 kVA (220.57: 7,200 VA or the nameplate, whichever is larger) | 115.2 kVA |
 | Energy needed each night, 16 x 25 kWh / 0.90 | 444 kWh |
 | EMS setpoint, 125 A per phase at 208 V | 45.0 kVA |
 | Hours to deliver the nightly energy at the setpoint | 10.0 h (dwell 12 h) |
-| Average current per port with all 16 charging | 23.4 A |
+| Average current per port with all 16 charging, 45.0 kVA / 16 / 208 V | 13.5 A |
 
 The 125 A setpoint recharges the full fleet in about 10 hours, inside the overnight dwell, at about 40% of the unmanaged load. EMS-1 also lets the owner shift charging away from the daytime peak, which keeps the monthly demand charge down (energy memo). The EMS label at EVP-1 states the maximum current (750.30(C)).
 

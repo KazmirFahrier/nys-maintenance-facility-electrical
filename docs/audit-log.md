@@ -114,4 +114,5 @@ error if any check fails.
 | Costs | Unit costs are planning assumptions | RSMeans data or contractor pricing |
 | Existing conditions | The facility is fictional | A field survey: panel schedules, luminaire counts, meter data |
 | Pedestal base | Bottom below frost depth, size per manufacturer | Local frost depth and the selected charger's base drawing |
+| Receptacle demand factor on E-602 | The plotted sheet cites 220.44, the number before the 2023 NEC; it is 220.47 now. The calculation report and the source are corrected; the 10 kVA rule and the result are the same | Rebuild and plot E-602 in AutoCAD |
 | Section number 26 27 43 | The OGS Master Specifications 2024 (MF24) number AC Level 1 and Level 2 EV service equipment 26 27 43 (file 262743.0 on the OGS MF24 site); 26 27 46 is the DC section, which the set used before revision 5 | Closed: confirmed on the OGS MF24 site |

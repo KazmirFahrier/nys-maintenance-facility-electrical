@@ -4,7 +4,9 @@
 One model drives every milestone.  `model(stage)` returns the design as it stood at the
 30, 60, 90 or 100 % submission.  The 60 % model deliberately carries the twelve conditions
 that the mock 60 % review flags (see REVIEW in jl_review.py); the 90 % model carries the
-fixes, and the 100 % model is the 90 % design with every comment closed.
+fixes, and the 100 % model is the 90 % design with every comment closed.  `model(ADDENDUM)` is
+the bid set as corrected by Addendum No. 1, the current design; the four milestones stay as they
+were issued.
 
 It reuses the code tables and the architectural geometry of the seven-sheet set
 (../../src/design.py) so the two packages describe the same building.
@@ -22,11 +24,14 @@ import design as D            # noqa: E402  (seven-sheet tables, rooms, luminair
 import arcflash as AF          # noqa: E402
 
 SQ3, V_LL, V_LN = D.SQ3, D.V_LL, D.V_LN
-STAGES = ("30", "60", "90", "100")
+STAGES = ("30", "60", "90", "100")          # the four milestone submissions
+ADDENDUM = "A1"                             # Addendum No. 1 to the 100 % bid set
+ISSUES = STAGES + (ADDENDUM,)               # everything issued, in order
 STAGE_NAME = {"30": "30% SCHEMATIC DESIGN", "60": "60% DESIGN DEVELOPMENT",
-              "90": "90% CONSTRUCTION DOCUMENTS", "100": "100% BID SET"}
-STAGE_DATE = {"30": "2027-02-26", "60": "2027-04-30", "90": "2027-06-25", "100": "2027-08-27"}
-CONTINGENCY = {"30": 0.20, "60": 0.15, "90": 0.10, "100": 0.05}
+              "90": "90% CONSTRUCTION DOCUMENTS", "100": "100% BID SET", ADDENDUM: "ADDENDUM NO. 1"}
+STAGE_DATE = {"30": "2027-02-26", "60": "2027-04-30", "90": "2027-06-25", "100": "2027-08-27",
+              ADDENDUM: "2027-09-03"}
+CONTINGENCY = {"30": 0.20, "60": 0.15, "90": 0.10, "100": 0.05, ADDENDUM: 0.05}
 PROJECT = dict(number="EM-2027-014", name="Electrical Rehabilitation and Fleet Charging",
                facility="State Vehicle Maintenance Facility", place="near Albany, New York",
                contract="Contract E (Electrical)", budget_e=1_500_000, budget_gc=400_000,
@@ -47,12 +52,35 @@ EGC_TABLE = D.EGC_TABLE + [(800, "1/0"), (1000, "2/0")]
 
 
 def stage_n(stage):
-    return int(stage)
+    return 101 if stage == ADDENDUM else int(stage)
 
 
 def fixed(stage):
-    """True once the mock 60 % review comments are answered (90 % and 100 %)."""
+    """True once the mock 60 % review comments are answered (90 % on)."""
     return stage_n(stage) >= 90
+
+
+def corrected(stage):
+    """True once the errors found in the bid set are corrected (Addendum No. 1 on)."""
+    return stage_n(stage) > 100
+
+
+def stem(stage):
+    """File name stem of an issue: 30pct ... 100pct, addendum-01."""
+    return "addendum-01" if stage == ADDENDUM else f"{stage}pct"
+
+
+def label(stage):
+    """Short name of an issue for running text: 90 %, Addendum No. 1."""
+    return "Addendum No. 1" if stage == ADDENDUM else f"{stage} %"
+
+
+def set_pdf(stage):
+    """File name of the issue's drawing set in milestones/<stage>/."""
+    return "Addendum-01_Drawings.pdf" if stage == ADDENDUM else f"{stage}pct_Electrical_Set.pdf"
+
+
+PCB_BASE = 17                 # ballasts presumed to contain PCBs in the base bid (ED-101); the bid set priced 12
 
 
 # --------------------------------------------------------------------------
@@ -109,6 +137,9 @@ def dist2(p, q):
 
 
 GEN_PAD = {"60": (104, 70, 116, 76), "90": (104, 70, 114, 75.5)}
+# Temporary generator connection TGC-1 (700.3(F), Addendum No. 1): cabinet and manual switch MTS-1 on the outside
+# of room 102's north wall, on the way of the GEN-1 feeder to ATS-E
+TGC = (120.0, 60.8)
 
 # EV: 16 stalls in the lot's north row; dual-port pedestals on the curb island at y = -40
 PEDESTALS = {f"EVC-{i + 1}": (129.0 + 18 * i, -40.0) for i in range(8)}   # EVC-1..4 now, 5..8 Alt E-1
@@ -351,7 +382,11 @@ def jl_lums(stage):
                       else "Z5"))
     for k, (x, y) in enumerate([(126.0, 50.4), (126.0, 54.0), (126.0, 57.4)]):
         L.append(("CE" if k != 1 else "C", x, y, "102", "EP-1-5" if k != 1 else "LP-1-11", "SW2"))
-    L.append(("CE", 126.0, 36.0, "103", "EP-1-5", "SW3"))
+    if corrected(stage):                    # two strips on the quarter points: one left the room under its 20 fc target
+        L.append(("CE", 123.0, 36.0, "103", "EP-1-5", "SW3"))
+        L.append(("C", 129.0, 36.0, "103", "LP-1-11", "SW3"))
+    else:
+        L.append(("CE", 126.0, 36.0, "103", "EP-1-5", "SW3"))
     L.append(("CE", 124.5, 43.0, "109", "EP-1-5", "SW9"))
     L.append(("C", 129.0, 43.0, "109", "LP-1-11", "SW9"))
     for x, y in [(0.8, 51.5), (119.2, 29.0), (159.2, 29.0)]:
@@ -590,7 +625,8 @@ def aic_for(total_amps):
 
 
 def panel_spec(stage, M=None):
-    """Bus, main, spaces and ratings of each new panel (25 % spare spaces: free >= 25 % of poles in use)."""
+    """Bus, main, spaces and ratings of each new panel.  Spare spaces are counted as room for growth: free spaces
+    at least 25 % of the poles in use (not 25 % of the panel, which EVP-1 and SP-1 would miss)."""
     fx = fixed(stage)
     spec = {
         "LP-1": dict(bus=225, main="MLO", spaces=42, fed="MSB"),
@@ -621,7 +657,7 @@ def panel_demand(C, panel, ems_va=None):
     conn = sum(c.va for c in cs)
     cont = sum(c.va for c in cs if c.continuous or c.kind in CONT_KINDS)
     rec = sum(c.va for c in cs if c.kind == "REC")
-    rec_d = min(rec, 10000) + 0.5 * max(0.0, rec - 10000)          # 220.44
+    rec_d = min(rec, 10000) + 0.5 * max(0.0, rec - 10000)          # 220.47 (2023)
     mots = [c for c in cs if c.kind == "M"]
     largest = max([max((l.va for l in c.loads), default=c.va) for c in mots], default=0.0)
     other = conn - cont - rec
@@ -647,7 +683,7 @@ def ems_check():
     need_kwh = EV_PORTS * EV_KWH_PER_NIGHT / 0.90          # 90 % charger and battery efficiency
     hours = need_kwh / (EMS_VA / 1000 * 0.99)
     return dict(need_kwh=need_kwh, hours=hours, unmanaged_kva=EV_PORTS * D.EV_CALC_VA / 1000,
-                setpoint_kva=EMS_VA / 1000, per_port_a=EMS_AMPS * 3 / EV_PORTS * 2 / 2)
+                setpoint_kva=EMS_VA / 1000, per_port_a=EMS_VA / EV_PORTS / V_LL)     # each port is single-phase, 208 V
 
 
 # --------------------------------------------------------------------------
@@ -682,6 +718,7 @@ GEN_FOOTPRINT = {30: (7.0, 3.1), 40: (7.5, 3.2), 50: (8.0, 3.3), 60: (8.5, 3.4),
                  100: (10.5, 3.7), 125: (11.0, 3.9)}             # enclosure L x W, ft (typical)
 GEN_ENCL_HT_IN = {30: 46, 40: 48, 50: 50, 60: 54, 80: 56, 100: 58, 125: 62}
 TANK_NOMINAL = [75, 100, 130, 175, 210, 260, 300, 400, 500]
+FUEL_MARGIN = 1.33                     # NFPA 110 5.5.3: main tank at least 133 % of the fuel for the class
 XD_PRIME, XD_2PRIME = 0.25, 0.12       # transient / subtransient reactance, per unit (assumed)
 DIP_LIMIT = 0.15
 
@@ -739,6 +776,8 @@ def generator(stage):
     # 60 %: 24 h of fuel computed on the nominal tank size (no allowance for unusable fuel);
     # 90 %: 48 h on the usable volume (95 % of nominal), NFPA 110 Class 48
     need = gph * hours_target / (0.95 if fixed(stage) else 1.0)
+    if corrected(stage):                                     # Addendum No. 1: NFPA 110 5.5.3
+        need = max(need, FUEL_MARGIN * gph * hours_target)
     tank = next(t for t in TANK_NOMINAL if t >= need)
     L, W = GEN_FOOTPRINT[kw]
     tank_ht_in = ceil((tank / 7.48 / (L * W * 0.85)) * 12 / 2) * 2 + 2    # structure and containment rim
@@ -747,7 +786,7 @@ def generator(stage):
     breaker_in = pad_in + tank_ht_in + 36                    # output breakers about 36 in. above the skid base
     i_rated = kw * 1000 / (0.8 * SQ3 * V_LL)
     return dict(kw=kw, kva=kva, run_kva=run_kva, run_kw=run_kw, load_pct=run_kw / kw * 100, steps=steps,
-                method=method, gph=gph, hours_target=hours_target, tank=tank, hours=tank * 0.95 / gph,
+                method=method, gph=gph, hours_target=hours_target, need=need, tank=tank, hours=tank * 0.95 / gph,
                 tank_ht_in=tank_ht_in, pad_in=pad_in, breaker_in=breaker_in,
                 top_in=pad_in + tank_ht_in + GEN_ENCL_HT_IN[kw], footprint=(L, W), i_rated=i_rated,
                 i_fault=i_rated / XD_2PRIME, i_sustained=3 * i_rated, nfpa110="Level 1, Type 10, Class "
@@ -771,8 +810,25 @@ def devices(stage, gen):
         ep1_branch=dict(tag="EP-1 branch", type="FUSE-CF", In=20, desc="20 A Class CF time-delay fuses"),
         cb_ge=dict(tag="CB-GE", type="LSI", In=40, Ir=1.0, Isd=8, tsd=0.3, Ii=None,
                    desc="40 A electronic LSI, STPU 8x, STD 0.3 s, inst. OFF"),
-        cb_gs=dict(tag="CB-GS", type="LSI", In=100, Ir=1.0, Isd=6, tsd=0.3, Ii=None,
-                   desc="100 A electronic LSI, instantaneous OFF"))
+        cb_gs=dict(tag="CB-GS", type="LSI", In=100, Ir=1.0, Isd=3, tsd=0.3, Ii=None,
+                   desc="100 A electronic LSI, STPU 3x, STD 0.3 s, inst. OFF") if corrected(stage) else
+        dict(tag="CB-GS", type="LSI", In=100, Ir=1.0, Isd=6, tsd=0.3, Ii=None,
+             desc="100 A electronic LSI, instantaneous OFF"))
+
+
+def cb_gs_check(M):
+    """CB-GS on a bolted fault at the generator's sustained current: clearing time at the 100 % setting (6 x, above
+    that current) and at the addendum's (3 x), when the decaying current falls under the 6 x pickup, and the most
+    load current the breaker ever carries (every standby load running plus the largest starting step)."""
+    g = M["gen"]
+    old, new = devices("100", g)["cb_gs"], devices(ADDENDUM, g)["cb_gs"]
+    pickup = old["Isd"] * old["In"]
+    t = 0.0
+    while gen_source_current(g, t) > pickup:
+        t += 0.001
+    load = (standby_running_kva() + max(s[2] for s in g["steps"])) * 1000 / (SQ3 * V_LL)
+    return dict(t_old=tcc(old, g["i_sustained"]), t_new=tcc(new, g["i_sustained"]), t_below=t, load=load,
+                pickup_old=pickup, pickup_new=new["Isd"] * new["In"])
 
 
 # --------------------------------------------------------------------------
@@ -1045,7 +1101,7 @@ def ppe_category_note(e_cal):
 # Assemble a milestone
 # --------------------------------------------------------------------------
 def model(stage):
-    assert stage in STAGES
+    assert stage in ISSUES
     C = build_circuits(stage)
     for c in C:
         limit = 3.0
@@ -1124,7 +1180,7 @@ def selectivity(dev, fs, gen):
 
 
 if __name__ == "__main__":
-    for st in STAGES:
+    for st in ISSUES:
         M = model(st)
         g = M["gen"]
         print(st, "service", M["load"]["rating"], "A", f"{M['load']['amps']:.0f} A calc,",
@@ -1276,10 +1332,23 @@ def box_fill(n_12=0, n_10=0, devices=0, clamps=False, egc=True):
     return vol
 
 
-def ev_conduits():
-    """Pairs of pedestals share a 1-1/4 in. conduit: 8 current-carrying conductors, 70 % adjustment."""
+def ev_conduits(stage, circuits):
+    """EV-C1 to EV-C4: each carries the four 2-pole circuits of two pedestals (8 current-carrying conductors, 70 %
+    adjustment) and one shared EGC sized for the largest of them (250.122(C)).  1-1/4 in. for all four up to the bid
+    set; from Addendum No. 1 the size follows the 40 % fill limit, which the longer #4 runs of EV-C3 and EV-C4 need."""
     rows = []
     for k in range(4):
-        a, b = list(PEDESTALS)[2 * k], list(PEDESTALS)[2 * k + 1]
-        rows.append((f"EV-C{k + 1}", a, b))
+        pair = list(PEDESTALS)[2 * k:2 * k + 2]
+        cs = [c for c in circuits if c.panel == "EVP-1" and c.kind == "EV" and c.desc.split(" ")[0][:-1] in pair]
+        n = {}
+        for c in cs:
+            n[c.wire] = n.get(c.wire, 0) + 2
+        egc = max((c.egc for c in cs), key=D.SIZES.index)
+        n_all = dict(n)
+        n_all[egc] = n_all.get(egc, 0) + 1
+        fit, area = D.conduit_for(n_all, [s for s in D.PVC40 if s[0] not in ("3/4", "1")])
+        size = fit if corrected(stage) else "1-1/4"
+        fill = area / (dict(D.PVC40)[size] / 0.40)
+        rows.append(dict(tag=f"EV-C{k + 1}", pair=pair, phase=n, egc=egc, area=area, size=size, fill=fill,
+                         length=max(c.length for c in cs)))
     return rows

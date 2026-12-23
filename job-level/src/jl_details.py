@@ -119,7 +119,9 @@ def e501(out, stage):
     s.L(px + 0.2, py + 0.15, px + 0.5, py + 0.15, DL)
     T("CONDUIT STUB-UP AREA", px + 0.55, py + 0.15, 0.075, "ML")
     rows = [("ITEM", "60% (REV B)" if not fx else "VALUE"), ("Generator", f"{g['kw']} kW / {g['kva']:.0f} kVA"),
-            ("Fuel at full load", f"{g['gph']} gal/h"), ("Tank, nominal", f"{g['tank']} gal"),
+            ("Fuel at full load", f"{g['gph']} gal/h"),
+            ("Tank, nominal", f"{g['tank']} gal" + (f" ({g['need']:.0f} gal needed: 133 % of the {g['hours_target']} h fuel, "
+                                                    "NFPA 110 5.5.3)" if JM.corrected(stage) else "")),
             ("Runtime", f"{g['hours']:.0f} h on 95 % usable" if fx else f"{g['tank'] / g['gph']:.0f} h on the nominal "
              "volume"),
             ("NFPA 110", g["nfpa110"]), ("Tank height", f"{g['tank_ht_in']} in."),
@@ -129,6 +131,10 @@ def e501(out, stage):
     if stage == "90":
         s.rc_cloud(x0 + 8.25, s.wt["bottom"] - 0.08, x0 + 12.85, s.wt["top"] + 0.08, 11,
                    label_at=(x0 + 12.95, s.wt["top"]))
+    s.ad_cloud(x0 + 8.25, s.wt["bottom"] - 0.08, x0 + 12.85, s.wt["top"] + 0.08, 1, arc=0.25,
+               label_at=(x0 + 12.95, s.wt["top"]))
+    s.ad_cloud(gx - 0.08, ty - 0.06, gx + L_ft * 12 * k + 0.75, ey + 0.06, 1, arc=0.2,
+               label_at=(gx + L_ft * 12 * k + 0.85, ey))
     wnotes(s, "NOTES", [
         "1. Pad by Contract G: 6 in. above grade, 12 in. beyond the enclosure on each side; Contract E furnishes "
         "anchors, sleeves and stub-ups and sets them before the pour.",
@@ -164,9 +170,15 @@ def e501(out, stage):
     callout(s, (cx + 0.4, gy - 10 * k), (cx + 1.6, gy - 0.4), "4 ANCHOR BOLTS PER\nMANUFACTURER'S TEMPLATE", w=3.0)
     callout(s, (cx + 1.0, gy - 20 * k), (cx + 1.6, gy - 1.6), "24 x 24 x 36 IN. CONCRETE BASE,\n4,000 PSI, 4 IN. "
             "ABOVE GRADE", w=3.0)
-    callout(s, (cx - 0.25, gy - 31 * k), (cx - 0.8, gy - 3.6), "2 x 1-1/4 IN. POWER, 1 x 1 IN.\nDATA, RMC "
-            "ELBOWS", w=2.5)
-    callout(s, (cx + 0.5, gy + 30 * k), (cx + 1.6, gy + 2.6), "PEDESTAL WITH LOCKABLE\nDISCONNECT (625.43)", w=3.0)
+    ad = JM.corrected(stage)
+    callout(s, (cx - 0.25, gy - 31 * k), (cx - 0.8, gy - 3.6), "2 POWER (IN AND OUT), 1-1/4 IN. AT\nEVC-1 TO EVC-4, "
+            "1-1/2 IN. AT EVC-5\nTO EVC-8; 1 x 1 IN. DATA; RMC ELBOWS" if ad else
+            "2 x 1-1/4 IN. POWER, 1 x 1 IN.\nDATA, RMC ELBOWS", w=2.5)
+    callout(s, (cx + 0.5, gy + 30 * k), (cx + 1.6, gy + 2.6), "PEDESTAL WITH LOCKABLE\nDISCONNECT (BY CHOICE; "
+            "625.43\nASKS FOR ONE ABOVE 60 A OR\n150 V TO GROUND)" if ad else
+            "PEDESTAL WITH LOCKABLE\nDISCONNECT (625.43)", w=3.0)
+    s.ad_cloud(x0 + 0.15, gy - 3.98, cx - 0.55, gy - 3.25, 2, label_at=(x0 + 0.3, gy - 3.05), arc=0.2)
+    s.ad_cloud(cx + 1.53, gy + 2.22, cx + 3.45, gy + 2.95, 9, label_at=(cx + 1.6, gy + 3.15), arc=0.2)
     s.R(cx + 1.25, gy, cx + 1.45, gy + 42 * k, DL)
     callout(s, (cx + 1.45, gy + 30 * k), (cx + 1.6, gy + 1.5), "WHEEL STOP 3 FT FROM BASE", w=3.0)
     wnotes(s, None, ["Contract E furnishes the complete base. Bond the pedestal to the circuit EGC; no ground rod "

@@ -25,7 +25,7 @@ Crossing under or removing a short section is incidental to the trench work. If 
 
 **Response.** The approved pedestals connect to the network through their built-in cellular modems (S-04), so the 1 in. data conduit is a spare for wired networking later.
 
-1. Stub the two 1-1/4 in. power conduits up inside the window, with bushings, 2 in. above the base.
+1. Stub the two power conduits up inside the window, with bushings, 2 in. above the base (1-1/4 in. at EVC-1 to EVC-4; 1-1/2 in. at EVC-5 to EVC-8 if Alternate E-1 is accepted).
 2. Stub the 1 in. data conduit up inside the base footprint, 3 in. behind the window, capped 2 in. above the base, with a pull string.
 3. Set the anchor bolts with the manufacturer's template, as the detail says, keeping at least 4 in. of concrete outside each bolt on the 24 x 24 in. base.
 

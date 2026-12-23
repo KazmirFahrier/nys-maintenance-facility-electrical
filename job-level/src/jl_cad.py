@@ -24,9 +24,10 @@ cad.LAYERS.update({
 REVS = {"30": ("A", JM.STAGE_DATE["30"], "30% SCHEMATIC DESIGN SUBMISSION"),
         "60": ("B", JM.STAGE_DATE["60"], "60% DESIGN DEVELOPMENT SUBMISSION"),
         "90": ("C", JM.STAGE_DATE["90"], "90% CD SUBMISSION; 60% COMMENTS CLOUDED"),
-        "100": ("0", JM.STAGE_DATE["100"], "ISSUED FOR BID (100%)")}
+        "100": ("0", JM.STAGE_DATE["100"], "ISSUED FOR BID (100%)"),
+        JM.ADDENDUM: ("1", JM.STAGE_DATE[JM.ADDENDUM], "ADDENDUM NO. 1; CHANGES CLOUDED")}
 STAMP = {"30": "30% SCHEMATIC DESIGN", "60": "60% DESIGN DEVELOPMENT", "90": "90% CONSTRUCTION DOCUMENTS",
-         "100": "100% BID SET"}
+         "100": "100% BID SET", JM.ADDENDUM: "ADDENDUM NO. 1"}
 
 
 def _ngon(b, n, r, rot=0.0):
@@ -140,7 +141,7 @@ class JLSheet(cad.Sheet):
         super().__init__(number, title, scale_label, fname)
         self.stage = stage
         self.ms = ms                       # model units (in.) per paper inch for model text and symbols
-        order = list(JM.STAGES)
+        order = list(JM.ISSUES)
         self.revs = [REVS[s] for s in order[order.index(first):order.index(stage) + 1]]
         self.clouds = []
         self.doc.header["$TILEMODE"] = 0   # open on the sheet layout, not the Model tab
@@ -185,26 +186,34 @@ class JLSheet(cad.Sheet):
         self.mtext(text or ft_in(L), mx + nx / abs(offset or 1) * off * 0 - uy * off * sgn,
                    my + ux * off * sgn, h, layer, "MC", rot=ang)
 
-    # --- revision clouds for the 60 % review responses (90 % set only) ---------------------------
+    # --- revision clouds: 60 % review responses (90 % set only) and addendum changes (A1 only) ----
     def rc_cloud(self, x0, y0, x1, y1, comment, paper=True, label_at=None, arc=None):
         """Cloud a change made for review comment `comment` (shown only in the 90 % set)."""
-        if self.stage != "90":
-            return
+        if self.stage == "90":
+            self.cloud(x0, y0, x1, y1, "C", f"RC-{comment}", paper, label_at, arc)
+            self.clouds.append(comment)
+
+    def ad_cloud(self, x0, y0, x1, y1, item, paper=True, label_at=None, arc=None):
+        """Cloud a change made by item `item` of Addendum No. 1 (shown only on the addendum's sheets)."""
+        if self.stage == JM.ADDENDUM:
+            self.cloud(x0, y0, x1, y1, REVS[JM.ADDENDUM][0], f"AD1-{item}", paper, label_at, arc)
+            self.clouds.append(item)
+
+    def cloud(self, x0, y0, x1, y1, rev, tag, paper=True, label_at=None, arc=None):
         if paper:
             pts = cloud_pts(x0, y0, x1, y1, arc or 0.35)
             self.ps.add_lwpolyline([(p[0], p[1], 0, 0, p[2]) for p in pts], format="xyseb", close=True,
                                    dxfattribs={"layer": "E-ANNO-REVS"})
             lx, ly = label_at or (x1 + 0.12, y1 - 0.05)
-            self.insert("REVDELTA", lx + 0.1, ly, "E-ANNO-REVS", {"REV": "C"}, paper=True, scale=1.3)
-            self.T(f"RC-{comment}", lx + 0.27, ly, 0.08, "ML", True, layer="E-ANNO-REVS")
+            self.insert("REVDELTA", lx + 0.1, ly, "E-ANNO-REVS", {"REV": rev}, paper=True, scale=1.3)
+            self.T(tag, lx + 0.27, ly, 0.08, "ML", True, layer="E-ANNO-REVS")
         else:
             pts = cloud_pts(x0, y0, x1, y1, arc or 2.5)
             self.msp.add_lwpolyline([(p[0] * 12, p[1] * 12, 0, 0, p[2]) for p in pts], format="xyseb", close=True,
                                     dxfattribs={"layer": "E-ANNO-REVS"})
             lx, ly = label_at or (x1 + 1.0, y1 - 0.5)
-            self.insert("REVDELTA", lx, ly, "E-ANNO-REVS", {"REV": "C"})
-            self.mtext(f"RC-{comment}", lx + 1.4, ly, 0.08, "E-ANNO-REVS", "ML", bold=True)
-        self.clouds.append(comment)
+            self.insert("REVDELTA", lx, ly, "E-ANNO-REVS", {"REV": rev})
+            self.mtext(tag, lx + 1.4, ly, 0.08, "E-ANNO-REVS", "ML", bold=True)
 
     # --- title block --------------------------------------------------------------------------------
     def title_block(self, desc_lines=()):
@@ -261,10 +270,10 @@ class JLSheet(cad.Sheet):
         # milestone stamp
         sy = 5.3
         R(x0 + 0.15, sy, x1 - 0.15, sy + 0.62, "E-ANNO-STMP", lw=50)
-        T(STAMP[self.stage] + " SUBMISSION", (x0 + x1) / 2, sy + 0.42, 0.12, "MC", True, layer="E-ANNO-STMP",
-          maxw=w - 0.1)
-        T(f"{JM.STAGE_DATE[self.stage]}  -  NOT FOR CONSTRUCTION" if self.stage != "100" else
-          f"{JM.STAGE_DATE['100']}  -  FOR BIDDING, NOT FOR CONSTRUCTION", (x0 + x1) / 2, sy + 0.18, 0.085, "MC",
+        stamp = STAMP[self.stage] + ("" if self.stage == JM.ADDENDUM else " SUBMISSION")
+        T(stamp, (x0 + x1) / 2, sy + 0.42, 0.12, "MC", True, layer="E-ANNO-STMP", maxw=w - 0.1)
+        T(f"{JM.STAGE_DATE[self.stage]}  -  NOT FOR CONSTRUCTION" if JM.stage_n(self.stage) < 100 else
+          f"{JM.STAGE_DATE[self.stage]}  -  FOR BIDDING, NOT FOR CONSTRUCTION", (x0 + x1) / 2, sy + 0.18, 0.085, "MC",
           layer="E-ANNO-STMP", maxw=w - 0.1)
         L(x0, 4.9, x1, 4.9, lay)
         for i, s in enumerate(desc_lines):
@@ -381,8 +390,9 @@ def wtable(s, x, y, cols, rows, h=0.075, title=None, aligns=None, header_rows=1,
     return y - total
 
 
-def cloud_table(s, comment, rows=None, pad=0.1, label="R"):
-    """Cloud a whole table drawn by wtable (title included) or the given row indexes of it."""
+def cloud_table(s, comment, rows=None, pad=0.1, label="R", addendum=False):
+    """Cloud a whole table drawn by wtable (title included) or the given row indexes of it, for a 60 % review
+    comment or, with `addendum`, for an item of Addendum No. 1."""
     t = s.wt
     if rows:
         top = t["rows"][min(rows)][0]
@@ -390,8 +400,8 @@ def cloud_table(s, comment, rows=None, pad=0.1, label="R"):
     else:
         top, bot = t["top"], t["bottom"]
     x0, x1 = t["x"] - pad, t["x"] + t["w"] + pad
-    s.rc_cloud(x0, bot - pad, x1, top + pad, comment,
-               label_at=(x1 + 0.12, top) if label == "R" else (x0 - 0.75, top))
+    (s.ad_cloud if addendum else s.rc_cloud)(x0, bot - pad, x1, top + pad, comment, arc=0.2 if addendum else None,
+                                             label_at=(x1 + 0.12, top) if label == "R" else (x0 - 0.75, top))
 
 
 def wnotes(s, title, lines, x, y, w, h=0.09, dy=None, gap=0.06, th=0.11):

@@ -12,14 +12,18 @@ studies, a Contract E bid package, a mock 60% review whose comments are clouded 
 construction-phase work. A decision can be followed from its calculation to the drawing, the specification and
 the estimate. Everything is in **[job-level/](job-level/README.md)**.
 
+**[Addendum No. 1](job-level/milestones/A1/addendum-01.md)** corrects errors found in the bid set after it was issued: the
+fuel tank, two EV conduits, a generator breaker setting, a missing connection for a temporary generator, and places where
+the documents disagreed. The results below include it.
+
 | Item | Result |
 | --- | --- |
 | Service | 800 A, 208Y/120 V, from a load study of 209 kVA plus 25% spare (220.87, interval data) |
-| Generator | 40 kW diesel, sized in five starting steps (worst dip 11.9%), 175 gal sub-base tank for 50 h (NFPA 110 Class 48) |
+| Generator | 40 kW diesel, sized in five starting steps (worst dip 11.9%), 260 gal sub-base tank for 75 h (NFPA 110 Class 48 with the 133% margin) |
 | Emergency system | Separate Article 700 and 702 transfer switches; fused emergency panel selectively coordinated on both sources (700.32) |
 | Fleet charging | 8 ports now, 8 on an alternate; EMS limit 125 A recharges the full fleet in 10 h overnight |
 | Arc flash | MSB load side 6.1 cal/cm2 at 24 in. (225 kVA case), 1.1 cal/cm2 with ERMS on; panels under 1.2 cal/cm2 on utility or generator power (the generator case governs the standby and emergency buses; to confirm with the vendor's decrement curve) |
-| Estimate (100%) | $969,424 base bid against the $1,500,000 budget |
+| Estimate (Addendum No. 1) | $981,146 base bid against the $1,500,000 budget ($969,424 at 100%) |
 | Review and construction | 12-comment mock review closed; 4 submittal reviews, 3 RFIs, change order CO-01 ($2,591), cutover procedure, closeout |
 
 ![E-601 one-line diagram, 100% bid set](job-level/docs/images/E-601_One-Line_100pct.png)

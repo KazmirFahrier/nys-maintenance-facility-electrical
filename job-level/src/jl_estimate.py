@@ -23,7 +23,7 @@ GC, OH, PROFIT, BOND = 0.10, 0.10, 0.08, 0.02
 NG_ALLOWANCE = 40000                  # National Grid's preliminary figure (fictional), carried from the 90 % set
 TRENCH_SUB = 18.0                     # $/LF, trench 30 in. deep, sand bed, backfill, warning tape (subcontract)
 DUCTBANK_SUB = 85.0                   # $/LF, concrete-encased service duct bank
-PCB_N = 12                            # PCB ballasts assumed (the survey's unlabeled magnetic ballasts)
+PCB_BID = 12                          # PCB ballasts priced up to the bid set; ED-101 presumes 17 (JM.PCB_BASE)
 
 
 def labor_rate():
@@ -77,13 +77,17 @@ class Takeoff:
         self.add(system, f"{wire(size)} THHN/THWN-2 Cu, {what}", round(ft), "LF", m, h, alt=alt, kind="wire")
 
 
+def pcb_count(st):
+    return JM.PCB_BASE if JM.corrected(st) else PCB_BID
+
+
 def circuit_conductors(c):
     return 2 if c.poles in (1, 2) else 3
 
 
 def takeoff(st):
     M = JM.model(st)
-    fx = JM.fixed(st)
+    fx, ad = JM.fixed(st), JM.corrected(st)
     T = Takeoff()
     S = SYSTEMS
     F = M["feeders"]
@@ -122,12 +126,16 @@ def takeoff(st):
     g = M["gen"]
     T.add(s, f"Generator GEN-1, {g['kw']} kW diesel, Level 1, sound enclosure, {g['tank']} gal double-wall "
              "sub-base tank, battery charger, block heater", 1, "EA", 28000 + 600 * g["kw"], 56 if g["kw"] < 60 else 64)
+    if ad:
+        T.add(s, f"Sub-base tank of {g['tank']} gal in place of 175 gal (adder)", 1, "EA", 1800)
+        T.add(s, "Temporary generator connection TGC-1 with manual transfer switch MTS-1, 60 A, NEMA 3R", 1, "EA",
+              3200, 12)
     if fx:
         T.add(s, "Electronic LSI output breakers CB-GE and CB-GS (adder)", 2, "EA", 1250, 1)
         T.add(s, "Load sequencer and generator controls integration", 1, "EA", 2800, 12)
     T.add(s, "Generator rigging and setting (crane)", 1, "LS", sub=3500 if g["kw"] < 60 else 4500)
     T.add(s, "Generator start-up by the manufacturer", 1, "LS", sub=2500)
-    T.add(s, "Transfer switch ATS-E, 3-pole, 100 A frame, Type 10, bypass not required", 1, "EA", 8500, 24)
+    T.add(s, "Transfer switch ATS-E, 3-pole, 40 A (100 A frame), Type 10, bypass not required", 1, "EA", 8500, 24)
     T.add(s, "Transfer switch ATS-S, 3-pole, 100 A", 1, "EA", 9500, 24)
     T.add(s, "Remote annunciator (NFPA 110)", 1, "EA", 1500, 6)
     T.add(s, "Generator feeder trench", 30, "LF", sub=TRENCH_SUB)
@@ -149,10 +157,9 @@ def takeoff(st):
     T.add(s, "Handholes HH-1 to HH-4, 17 x 30 in., Tier 15", 4, "EA", 1100, 4)
     under = JM.ev_route_len(peds[-1]) - 80 - 8
     T.add(s, "EV trench from the building to the last pedestal", under, "LF", sub=TRENCH_SUB)
-    for k in range(4):
-        far = peds[2 * k + 1]
-        T.conduit(s, "1-1/4", "EMT", 80, f"EV-C{k + 1} inside the building")
-        T.conduit(s, "1-1/4", "PVC", JM.ev_route_len(far) - 88, f"EV-C{k + 1} underground")
+    for r in JM.ev_conduits(st, M["circuits"]):
+        T.conduit(s, r["size"], "EMT", 80, f"{r['tag']} inside the building")
+        T.conduit(s, r["size"], "PVC", JM.ev_route_len(r["pair"][1]) - 88, f"{r['tag']} underground")
     T.conduit(s, "1", "PVC", under, "EV-D1 data to EMS-1 (empty, pull string)")
     T.conduit(s, "2", "PVC", under, "future spare along the EV trench")
     for c in M["circuits"]:
@@ -206,7 +213,7 @@ def takeoff(st):
             T.add(s, f"Luminaire type {t}: {JM.FIXTURE_TYPES[t]['desc']}", lc[t]["n"], "EA", m, h)
     T.add(s, "Networked lighting control gateway and programming", 1, "EA", 4500, 24)
     T.add(s, "Networked wall stations", 10, "EA", 180, 1.0)
-    T.add(s, "Standalone occupancy sensors (storage, toilets, mechanical)", 6, "EA", 110, 0.8)
+    T.add(s, "Ceiling and wall occupancy sensors (corridor, lockers, crew room, offices)", 6, "EA", 110, 0.8)
     T.add(s, "UL 924 emergency load control relays (AE, CE, DE zones)", 5, "EA", 220, 1.5)
     T.add(s, "Lot lighting relay panel LCP-1 with photocell and time clock", 1, "EA", 2400, 10)
     T.add(s, "Bucket truck for the pole heads", 1, "LS", sub=1500)
@@ -221,7 +228,7 @@ def takeoff(st):
            "CR": ("Ceiling cord reel with GFCI receptacle", 650, 4.0),
            "DED": ("Dedicated receptacle", 35, 0.7),
            "WP": ("Weatherproof GFCI receptacle, in-use cover", 95, 1.0),
-           "650": ("Welding receptacle, 60 A, 3-phase (Article 630)", 350, 4.0)}
+           "650": ("Welding receptacle, NEMA 6-50R, 50 A, single-phase (Article 630)", 350, 4.0)}
     cnt = {}
     for kind, *_ in JM.D.RECEPTACLES:
         cnt[kind] = cnt.get(kind, 0) + 1
@@ -258,7 +265,8 @@ def takeoff(st):
     T.add(s, "Exothermic connection", 10, "EA", 38, 0.8)
     T.add(s, "Water-meter bonding jumper", 1, "EA", 90, 2.0)
     T.add(s, "Bond to building steel", 1, "EA", 60, 2.0)
-    T.add(s, "Concrete-encased electrode connection at the MSB pad", 1, "EA", 80, 2.0)
+    if not ad:                      # E-103 uses none; dropped by Addendum No. 1
+        T.add(s, "Concrete-encased electrode connection at the MSB pad", 1, "EA", 80, 2.0)
     T.add(s, "Intersystem bonding termination", 1, "EA", 95, 1.0)
     T.add(s, "Ground bar in room 102", 1, "EA", 180, 3.0)
 
@@ -274,8 +282,9 @@ def takeoff(st):
         nl += n * lamps[t]
         nb += n if t != "E5" else 0
     T.add(s, "Lamp recycling (fluorescent and metal-halide)", nl, "EA", sub=1.5)
-    T.add(s, "Non-PCB ballast recycling", nb - PCB_N, "EA", sub=6.0)
-    T.add(s, f"PCB ballast removal and disposal (unit price; {PCB_N} assumed)", PCB_N, "EA", 0, 0.3, sub=55)
+    pcb = pcb_count(st)
+    T.add(s, "Non-PCB ballast recycling", nb - pcb, "EA", sub=6.0)
+    T.add(s, f"PCB ballast removal and disposal (unit price; {pcb} assumed)", pcb, "EA", 0, 0.3, sub=55)
     T.add(s, "Remove existing wiring, devices and the fuel island feed", 1, "LS", 0, 68)
 
     # 10 temporary power ---------------------------------------------------------------------------------------
@@ -383,8 +392,7 @@ def ve_options(T, st):
          "the owner's standard may prefer copper."),
         ("VE-2", "MC cable in place of EMT for concealed office-wing branch circuits on LP-1", mc_save * f,
          "Less mechanical protection and less room to add circuits later; MF24 26 05 33 must allow it."),
-        ("VE-3", "Standalone occupancy sensors in place of networked controls in storage rooms, toilets and the "
-                 "mechanical room", sensor_save * f,
+        ("VE-3", "Standalone occupancy sensors in place of networked controls in the corridor and the lockers", sensor_save * f,
          "Those rooms drop off the network: no scheduling, trend data or central override there."),
         ("VE-4", "Defer Alternate E-1 (four more pedestals)", 0.0,
          "Already an alternate: the base bid installs the conduit, so the owner can add the pedestals later."),
@@ -394,8 +402,34 @@ def ve_options(T, st):
 SYS_SHORT = {s: s.split(",")[0] for s in SYSTEMS}
 
 
+def addendum_changes(T, sm):
+    """What Addendum No. 1 does to the base bid, change by change, against the 100 % takeoff."""
+    groups = OrderedDict([
+        ("260 gal sub-base tank in place of 175 gal", ("Sub-base tank", "Generator GEN-1")),
+        ("Temporary generator connection TGC-1 with MTS-1", ("TGC-1",)),
+        ("EV-C3 and EV-C4 in 1-1/2 in. conduit", ("EV-C3", "EV-C4")),
+        ("Second strip in mechanical room 103", ("Luminaire type C:",)),
+        ("17 PCB ballasts in the base bid in place of 12", ("ballast",)),
+        ("Concrete-encased electrode connection removed", ("Concrete-encased electrode",))])
+    rest = "Boxes, fittings and supports on the changed conduit (10 %)"
+    diff = {k: 0.0 for k in [*groups, rest]}
+    for sign, t in ((1, T), (-1, price(takeoff("100")))):
+        for i in t.items:
+            if not i["alt"]:
+                k = next((g for g, words in groups.items() if any(w in i["item"] for w in words)), rest)
+                diff[k] += sign * i["total"]
+    f = MARKUP * (1 + ESC) * (1 + sm["cont_pct"])
+    rows = [(k, f"{v:+,.0f}", f"{v * f:+,.0f}") for k, v in diff.items()]
+    rows.append(("**Total**", f"**{sum(diff.values()):+,.0f}**", f"**{sum(diff.values()) * f:+,.0f}**"))
+    return ["## What the addendum changes", "",
+            "Prices of the tank and of TGC-1 are assumptions, like the other unit costs.", "",
+            table(["Change", "Direct cost, $", "In the base bid, $"], rows, ["l", "r", "r"]), "",
+            "The CB-GS setting, the sequence times and the corrected wording cost nothing.", ""]
+
+
 def estimate_doc(st, T, prev=None):
     sm = summary(st, T)
+    stem = JM.stem(st)
     lr = labor_rate()
     rows = []
     for k, (s, v) in enumerate(sm["sys"].items(), 1):
@@ -468,7 +502,7 @@ def estimate_doc(st, T, prev=None):
                   "together above the budget.")),
             "",
             table(["Item", "Amount"], mk, ["l", "r"]),
-            "",
+            ""] + (addendum_changes(T, sm) if JM.corrected(st) else []) + [
             "## Direct cost by system", "",
             "Each system in the brief's scope has its own line. Labor is priced at the rate built up below; "
             "subcontract covers trenching, rentals, testing agencies and manufacturers' services.",
@@ -519,7 +553,8 @@ def estimate_doc(st, T, prev=None):
             "circuit, branch-circuit conduit at 70 % of the circuit length for shared home runs, trenches by "
             "measured length. The full takeoff is in the CSV next to this file. AutoCAD counted the blocks in every "
             "DWG during the build and matched the drawings block for block, and each plan DWG carries a COUNT table "
-            "(dwg/autocad-build-log.md).",
+            "(dwg/autocad-build-log.md)." + (" The sheets the addendum reissues have not been through that count unless "
+                                             "the build log lists them." if JM.corrected(st) else ""),
             "- **Unit costs are assumptions.** The brief calls for RSMeans unit costs adjusted with the Albany city "
             "cost index. RSMeans was not available, so material prices are typical mid-2024 distributor prices and "
             "labor units are typical installation hours, both set by judgment. Replace them with RSMeans "
@@ -546,12 +581,12 @@ def estimate_doc(st, T, prev=None):
                     "allowance on the bid form with no markup or escalation (01 21 00).\n")
     text += ["## Takeoff", "",
              f"Mid-2024 unit prices; labor hours before the {LABOR_FACTOR:.2f} factor. Conduit and wire are "
-             f"summed by size here; every run is listed in [estimate-{st}pct-takeoff.csv](estimate-{st}pct-takeoff.csv).",
+             f"summed by size here; every run is listed in [estimate-{stem}-takeoff.csv](estimate-{stem}-takeoff.csv).",
              "",
              table(["Sys", "Item", "Qty", "Unit", "Material/unit", "Hours/unit", "Sub/unit", "Direct cost"], items,
                    ["r", "l", "r", "l", "r", "r", "r", "r"]), ""]
-    write(f"bid/estimate-{st}pct.md", "\n".join(text))
-    with open(ROOT / "bid" / f"estimate-{st}pct-takeoff.csv", "w", newline="") as fh:
+    write(f"bid/estimate-{stem}.md", "\n".join(text))
+    with open(ROOT / "bid" / f"estimate-{stem}-takeoff.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["system", "item", "alternate", "qty", "unit", "material_per_unit", "labor_hours_per_unit",
                     "subcontract_per_unit", "material", "labor_hours", "labor", "subcontract", "direct_cost"])
@@ -577,9 +612,9 @@ def lighting_cost(T, st):
 def bid_form(sm):
     up_t, up_p = unit_prices()
     p = JM.PROJECT
-    text = [head("Contract E bid form", "100", "Form of proposal for the electrical prime contract. Bidders fill in "
-                 "the blanks; the engineer's estimate for each line is in the right-hand column for the portfolio "
-                 "reader and is not part of the form."),
+    text = [head("Contract E bid form", JM.ADDENDUM, "Form of proposal for the electrical prime contract, as revised by "
+                 "Addendum No. 1. Bidders fill in the blanks; the engineer's estimate for each line is in the "
+                 "right-hand column for the portfolio reader and is not part of the form."),
             f"**Project:** {p['name']}, {p['facility']} (fictional), Project {p['number']}  ",
             "**Contract:** E, Electrical (separate prime contract under State Finance Law 135)  ",
             "**Bidder:** ______________________________  **Date:** ______________",
@@ -620,7 +655,7 @@ def bid_form(sm):
                 ("Trench with one 1-1/4 in. PVC conduit, 30 in. cover, warning tape and backfill, for lengths that "
                  "differ from the drawings", "LF", "$______", "$______", f"${up_t:,.2f}"),
                 ("Removal, packaging and disposal of a ballast containing PCBs, with the manifest to the owner "
-                 f"(base bid includes {PCB_N})", "EA", "$______", "$______", f"${up_p:,.2f}")],
+                 f"(base bid includes {JM.PCB_BASE})", "EA", "$______", "$______", f"${up_p:,.2f}")],
                   ["l", "c", "r", "r", "r"]),
             "",
             "## 5. Prevailing wage", "",
@@ -652,9 +687,9 @@ def bid_form(sm):
 
 def bid_readme(sms):
     rows = []
-    for st in JM.STAGES:
+    for st in JM.ISSUES:
         sm = sms[st]
-        rows.append((f"[{STAGE_LABEL[st]}](estimate-{st}pct.md)", f"{sm['cont_pct'] * 100:.0f} %",
+        rows.append((f"[{STAGE_LABEL[st]}](estimate-{JM.stem(st)}.md)", f"{sm['cont_pct'] * 100:.0f} %",
                      money(sm["total"]), money(JM.PROJECT["budget_e"] - sm["total"]),
                      money(sm["alts"]["E-1"]), money(sm["alts"]["E-2"])))
     write("bid/README.md", "\n".join([
@@ -663,7 +698,8 @@ def bid_readme(sms):
         "fictional. Not for construction.", "",
         "- [Contract E bid form](bid-form.md): base bid, Alternates E-1 and E-2, unit prices, the National Grid "
         "allowance, prevailing wage and participation goals.",
-        "- Estimates at each milestone, each with a takeoff CSV:", "",
+        "- Estimates at each milestone and for [Addendum No. 1](../milestones/A1/addendum-01.md), each with a takeoff "
+        "CSV. The bid form carries the addendum's figures:", "",
         table(["Estimate", "Contingency", "Base bid", "Under budget by", "Alt E-1", "Alt E-2"], rows,
               ["l", "r", "r", "r", "r", "r"]),
         "",
@@ -673,7 +709,7 @@ def bid_readme(sms):
 
 def main():
     sms, prev = {}, None
-    for st in JM.STAGES:
+    for st in JM.ISSUES:
         T = price(takeoff(st))
         sm = estimate_doc(st, T, prev)
         sms[st] = sm
@@ -683,7 +719,7 @@ def main():
             jl_docs.energy_memo(lighting_cost(T, st))
         print(st, f"direct {sm['direct']:,.0f}  hours {sm['hours']:,.0f}  total {sm['total']:,.0f}  "
                   f"E-1 {sm['alts']['E-1']:,.0f}  E-2 {sm['alts']['E-2']:,.0f}  lighting {lighting_cost(T, st):,.0f}")
-    bid_form(sms["100"])
+    bid_form(sms[JM.ADDENDUM])
     bid_readme(sms)
     return sms
 

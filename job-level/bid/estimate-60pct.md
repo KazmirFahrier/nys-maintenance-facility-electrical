@@ -82,7 +82,7 @@ The estimate is under the budget, so nothing has to be cut. These options are pr
 | --- | --- | ---: | --- |
 | VE-1 | Aluminum feeders (AA-8000, compression lugs) in place of copper for the service lateral and the feeders of 100 A and more | $5,353 | Larger conductors and some larger conduits; terminations need compression lugs and torque checks; the owner's standard may prefer copper. |
 | VE-2 | MC cable in place of EMT for concealed office-wing branch circuits on LP-1 | $4,609 | Less mechanical protection and less room to add circuits later; MF24 26 05 33 must allow it. |
-| VE-3 | Standalone occupancy sensors in place of networked controls in storage rooms, toilets and the mechanical room | $3,017 | Those rooms drop off the network: no scheduling, trend data or central override there. |
+| VE-3 | Standalone occupancy sensors in place of networked controls in the corridor and the lockers | $3,017 | Those rooms drop off the network: no scheduling, trend data or central override there. |
 | VE-4 | Defer Alternate E-1 (four more pedestals) | n/a | Already an alternate: the base bid installs the conduit, so the owner can add the pedestals later. |
 
 ## Basis and limits
@@ -134,7 +134,7 @@ Mid-2024 unit prices; labor hours before the 1.15 factor. Conduit and wire are s
 | 2 | Generator GEN-1, 100 kW diesel, Level 1, sound enclosure, 175 gal double-wall sub-base tank, battery charger, block heater | 1 | EA | 88,000.00 | 64 |  | $94,501 |
 | 2 | Generator rigging and setting (crane) | 1 | LS |  |  | 4,500.00 | $4,500 |
 | 2 | Generator start-up by the manufacturer | 1 | LS |  |  | 2,500.00 | $2,500 |
-| 2 | Transfer switch ATS-E, 3-pole, 100 A frame, Type 10, bypass not required | 1 | EA | 8,500.00 | 24 |  | $10,938 |
+| 2 | Transfer switch ATS-E, 3-pole, 40 A (100 A frame), Type 10, bypass not required | 1 | EA | 8,500.00 | 24 |  | $10,938 |
 | 2 | Transfer switch ATS-S, 3-pole, 100 A | 1 | EA | 9,500.00 | 24 |  | $11,938 |
 | 2 | Remote annunciator (NFPA 110) | 1 | EA | 1,500.00 | 6 |  | $2,109 |
 | 2 | Generator feeder trench | 30 | LF |  |  | 18.00 | $540 |
@@ -195,7 +195,7 @@ Mid-2024 unit prices; labor hours before the 1.15 factor. Conduit and wire are s
 | 5 | Luminaire type CL: LED canopy light, 9,000 lm, Class I Div 2 rated, on FIP-1 ahead of C-FI | 4 | EA | 850.00 | 3.5 |  | $4,822 |
 | 5 | Networked lighting control gateway and programming | 1 | EA | 4,500.00 | 24 |  | $6,938 |
 | 5 | Networked wall stations | 10 | EA | 180.00 | 1 |  | $2,816 |
-| 5 | Standalone occupancy sensors (storage, toilets, mechanical) | 6 | EA | 110.00 | 0.8 |  | $1,148 |
+| 5 | Ceiling and wall occupancy sensors (corridor, lockers, crew room, offices) | 6 | EA | 110.00 | 0.8 |  | $1,148 |
 | 5 | UL 924 emergency load control relays (AE, CE, DE zones) | 5 | EA | 220.00 | 1.5 |  | $1,862 |
 | 5 | Lot lighting relay panel LCP-1 with photocell and time clock | 1 | EA | 2,400.00 | 10 |  | $3,416 |
 | 5 | Bucket truck for the pole heads | 1 | LS |  |  | 1,500.00 | $1,500 |
@@ -212,7 +212,7 @@ Mid-2024 unit prices; labor hours before the 1.15 factor. Conduit and wire are s
 | 6 | Ceiling cord reel with GFCI receptacle | 4 | EA | 650.00 | 4 |  | $4,225 |
 | 6 | Dedicated receptacle | 4 | EA | 35.00 | 0.7 |  | $424 |
 | 6 | Weatherproof GFCI receptacle, in-use cover | 2 | EA | 95.00 | 1 |  | $393 |
-| 6 | Welding receptacle, 60 A, 3-phase (Article 630) | 1 | EA | 350.00 | 4 |  | $756 |
+| 6 | Welding receptacle, NEMA 6-50R, 50 A, single-phase (Article 630) | 1 | EA | 350.00 | 4 |  | $756 |
 | 6 | Equipment connection with disconnect (doors, unit heaters, fans, lift, compressor, RTU-1, EWH-1, CU-1) | 17 | EA | 260.00 | 3.5 |  | $10,464 |
 | 6 | Exhaust fan interlock and control panel EFC-1 | 1 | EA | 1,800.00 | 12 |  | $3,019 |
 | 6 | Empty conduit with pull string for BMS and EMS connections | 150 | LF | 1.30 | 0.055 |  | $1,033 |

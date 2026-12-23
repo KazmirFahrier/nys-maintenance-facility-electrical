@@ -1,9 +1,9 @@
 # Contract E bid form
 
 **Electrical Rehabilitation and Fleet Charging, State Vehicle Maintenance Facility (fictional), near Albany, New York.** Project EM-2027-014, Contract E (Electrical).  
-100% bid set submission, 2027-08-27.
+Addendum No. 1, 2027-09-03.
 
-Form of proposal for the electrical prime contract. Bidders fill in the blanks; the engineer's estimate for each line is in the right-hand column for the portfolio reader and is not part of the form.
+Form of proposal for the electrical prime contract, as revised by Addendum No. 1. Bidders fill in the blanks; the engineer's estimate for each line is in the right-hand column for the portfolio reader and is not part of the form.
 
 > Self-directed portfolio project. The facility, the owner, the utility's responses and all data are fictional. Not for construction; not reviewed by a licensed engineer or an authority having jurisdiction.
 
@@ -17,7 +17,7 @@ The bidder has examined the Contract E drawings (E-001 to FA-101, 19 sheets) and
 
 | Item | Bidder's price | Engineer's estimate |
 | --- | ---: | ---: |
-| All Contract E work shown and specified, **excluding** the allowance in section 3 | $__________ | $929,424 |
+| All Contract E work shown and specified, **excluding** the allowance in section 3 | $__________ | $941,146 |
 
 ## 2. Alternates (add to the base bid; 01 23 00)
 
@@ -43,7 +43,7 @@ The brief's section list has no 01 22 00, so the unit prices are administered un
 | Unit price | Unit | Add | Deduct | Engineer's estimate |
 | --- | :---: | ---: | ---: | ---: |
 | Trench with one 1-1/4 in. PVC conduit, 30 in. cover, warning tape and backfill, for lengths that differ from the drawings | LF | $______ | $______ | $39.90 |
-| Removal, packaging and disposal of a ballast containing PCBs, with the manifest to the owner (base bid includes 12) | EA | $______ | $______ | $123.59 |
+| Removal, packaging and disposal of a ballast containing PCBs, with the manifest to the owner (base bid includes 17) | EA | $______ | $______ | $123.59 |
 
 ## 5. Prevailing wage
 

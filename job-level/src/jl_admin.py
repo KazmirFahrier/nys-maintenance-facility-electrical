@@ -1,5 +1,5 @@
 """Milestone documents: 30 % survey report and utility service request, the 60 % review log, construction-phase
-documents, transmittals, the job-level README and the resume entry.
+documents, transmittals, Addendum No. 1, the job-level README and the resume entry.
 
 usage: python jl_admin.py      (run jl_docs.py and jl_estimate.py first; transmittals link to their outputs)
 """
@@ -11,9 +11,9 @@ from jl_docs import ROOT, NOTICE, BRIEF_REV, head, table, money, write, kA, STAG
 import jl_estimate as JE
 
 P = JM.PROJECT
-M60, M90 = JM.model("60"), JM.model("90")
+M60, M90, MA = JM.model("60"), JM.model("90"), JM.model(JM.ADDENDUM)
 F90 = M90["fault300"]["points"]
-G60, G90 = M60["gen"], M90["gen"]
+G60, G90, GA = M60["gen"], M90["gen"], MA["gen"]
 BID_TRENCH = 38.00          # low bidder's unit price per LF (fictional)
 
 
@@ -22,7 +22,8 @@ BID_TRENCH = 38.00          # low bidder's unit price per LF (fictional)
 # ---------------------------------------------------------------------------------------------------------------
 def survey_report():
     ls = JM.model("30")["load"]
-    rows = [(n, d, c, w) for n, d, c, w in jl_diagrams.SURVEY]
+    # ED-601 was issued with the exit signs called incandescent; the survey table has them as compact fluorescent
+    rows = [(n, d.replace("Incandescent", "Compact fluorescent"), c, w) for n, d, c, w in jl_diagrams.SURVEY]
     lights = [(t, d, f"{w} W", n, r or "throughout") for t, d, w, n, r in JM.D.EXISTING_LIGHTS]
     conflicts = [
         ("C-1", "Outages only on Saturdays, 6 a.m. to 2 p.m., at most 4 hours",
@@ -79,7 +80,7 @@ def survey_report():
                            "lighting 100 A; MP-1 RTU-1 and water heater 100 A"),
                 ("Garage power", "Receptacles at 18 in. above the floor; exhaust fans on manual switches"),
                 ("Lighting", "See the table below; some magnetic ballasts unlabeled (possible PCBs)"),
-                ("Egress", "Incandescent exit signs; no emergency lighting on the garage egress path or in the "
+                ("Egress", "Compact fluorescent exit signs; no emergency lighting on the garage egress path or in the "
                            "electrical room"),
                 ("Fire alarm", "1990s conventional two-zone panel, horns only"),
                 ("Fuel island", "Dispensers fed from PP-2; the only emergency shutoff is a pushbutton inside room 108, "
@@ -91,6 +92,10 @@ def survey_report():
             ]),
             "",
             table(["Type", "Existing luminaire", "Input", "Count", "Rooms"], lights, ["l", "l", "r", "r", "l"]),
+            "",
+            "The table groups the fluorescent units by size. Six of the fourteen E2 troffers and all five E4 strips are "
+            "T12 units on magnetic ballasts without a 'No PCBs' label, 17 ballasts in all; ED-101 tags them E2M and E4M "
+            "and lists them at 120 W and 86 W.",
             "",
             "## Code-issue list", "",
             "Each item the new work must correct, the code behind it and where the design corrects it.",
@@ -217,9 +222,9 @@ def review_log():
     L60, L90 = JM.lighting("60"), JM.lighting("90")
     f60, f90 = M60["feeders"]["FIP-1"], M90["feeders"]["FIP-1"]
     e60, e90 = JM.estop_xy("60"), JM.estop_xy("90")
-    d60 = min(JM.dist2(e60, v) for v in JM.FUEL["disp"].values())
-    d90 = min(JM.dist2(e90, v) for v in JM.FUEL["disp"].values())
-    d2 = max(JM.dist2(JM.FUEL["ess2"], v) for v in JM.FUEL["disp"].values())
+    faces = [(x - 1.25, y) for x, y in JM.FUEL["disp"].values()]     # west face of each dispenser, as on ES-101
+    d60, d90 = (min(JM.dist2(e, v) for v in faces) for e in (e60, e90))
+    d2 = [JM.dist2(JM.FUEL["ess2"], v) for v in faces]
     afc = ", ".join(f"{b} {kA(F90[b]['total'])}" for b in ("MSB", "LP-1", "PP-1", "EVP-1", "ATS-S", "SP-1",
                                                              "ATS-E", "EP-1", "RTU-1", "FIP-1"))
     rows = [
@@ -279,12 +284,13 @@ def review_log():
                      "count and update the compliance calculation.",
          f"Re-laid the offices and crew room with fewer type B troffers (16 to 12). The building total falls from "
          f"{L60['total_w']:,.0f} W to {L90['total_w']:,.0f} W against {L90['total_allow']:,.0f} W allowed, and the "
-         "offices still average about 30 fc.",
+         "offices average about 29 fc, just under the 30 fc target.",
          "E-101, E-603", "RC-8"),
         (9, "ES-101", "The fuel island emergency shutoff is 15 ft from the nearest dispenser. Move it to between 20 "
                       "and 100 ft (514.11) and dimension it.",
-         f"ESS-1 moved to {d90:.0f} ft from the nearest dispenser (was {d60:.0f} ft) and dimensioned; ESS-2, on the "
-         f"east wall beside the main entry, is {d2:.0f} ft away, also inside the 100 ft limit. Both remove power from all dispenser and pump conductors "
+         f"ESS-1 moved to {d90:.0f} ft from the face of the nearest dispenser (was {d60:.0f} ft) and dimensioned; ESS-2, on "
+         f"the east wall beside the main entry, is {min(d2):.0f} ft from D-1 and {max(d2):.0f} ft from D-2, also inside the "
+         "100 ft limit. Both remove power from all dispenser and pump conductors "
          "through contactor C-FI.",
          "ES-101, E-502", "RC-9"),
         (10, "E-104", "Phase 2 replaces the switchboard in one 4-hour Saturday window, which isn't realistic. Split "
@@ -304,7 +310,8 @@ def review_log():
          f"top at {G90['top_in']} in. "
          "DEC: the facility is already a registered petroleum bulk storage facility, so the owner must notify DEC at "
          "least 30 days before installing the tank and obtain a revised registration before it first receives fuel "
-         "(6 NYCRR 613-1.9).",
+         f"(6 NYCRR 613-1.9). Addendum No. 1 later raised the tank to {GA['tank']} gal: NFPA 110 5.5.3 asks for 133 % of the "
+         "fuel for the class.",
          "E-501, E-604, 01 10 00.01", "RC-11"),
         (12, "Estimate", "There's no figure for National Grid's service charges. Get a preliminary number from the "
                          "utility and carry it as an allowance in the bid form.",
@@ -320,7 +327,7 @@ def review_log():
            "",
            "**Status.** Every comment was closed at the 100 % submission; the 100 % sheets are revision 0 without "
            "clouds. Comments 2, 3 and 11 changed the design the most: fused emergency distribution, a 40 kW "
-           "generator in place of 100 kW, and the same 175 gal tank now holding 48 hours.",
+           "generator in place of 100 kW, and the same 175 gal tank now holding 48 hours (260 gal since Addendum No. 1).",
            ""]
     write("reviews/60pct-review-log.md", "\n".join(out))
 
@@ -329,7 +336,7 @@ def review_log():
 # construction phase
 # ---------------------------------------------------------------------------------------------------------------
 def submittals():
-    g = G90
+    g = GA
     L = JM.lighting("90")
     garage = next(r for r in L["rooms"] if r["num"] == "100")
     sub_lm = 22000
@@ -344,7 +351,7 @@ def submittals():
               "**Does not comply**: breaks selective coordination (700.32)"),
              ("EVP-1 interrupting rating", "42 kA", "22 kA",
               f"**Does not comply**: available {kA(F90['EVP-1']['total'])} leaves less than the 10 % margin"),
-             ("25 % spare spaces", "Every panel", "Every panel", "Complies"),
+             ("Free spaces, at least 25 % of the poles in use", "Every panel", "Every panel", "Complies"),
              ("SPD at the MSB and EP-1", "Type 1, 100 kA per phase at the MSB; Type 2 at EP-1 (700.8)", "As specified",
               "Complies"),
          ], "Resubmit EP-1 as specified and EVP-1 at 42 kA. The rest may be released for manufacture once the "
@@ -354,16 +361,21 @@ def submittals():
               "Complies"),
              ("Manufacturer's sizing run", "Dip at most 15 % at each step on E-604",
               "Worst step 13.4 % (step 2), with the manufacturer's X'd of 0.21", "Complies"),
-             ("Sub-base tank", f"{g['tank']} gal, 48 h, UL 142 double wall, leak detection",
-              f"{g['tank']} gal UL 142, 18 in. tall, leak switch", "Complies; tank 2 in. taller than E-501 assumed"),
+             ("Sub-base tank", f"{g['tank']} gal, 133 % of the 48 h fuel, UL 142 double wall, leak detection",
+              f"{g['tank']} gal UL 142, {g['tank_ht_in'] + 2} in. tall, leak switch",
+              "Complies; tank 2 in. taller than E-501 assumed"),
              ("Breaker handle height", "79 in. or less (240.24(A))", f"{g['breaker_in'] + 2} in.", "Complies"),
              ("Neutral bonding", "No neutral-to-ground bond at GEN-1 (not separately derived)",
               "Factory bonding jumper installed", "**Remove the jumper**; tag the terminal"),
              ("CB-GE", "40 A LSI, instantaneous off, short-time 0.3 s", "As specified", "Complies"),
+             ("CB-GS", "100 A LSI, short-time pickup 3 x, instantaneous off", "Adjustable 2 x to 10 x, shipped at 6 x",
+              "Complies; **set to 3 x** at start-up (26 05 73.16)"),
              ("ATS-E", f"3-pole, UL 1008, emergency use, withstand at least {kA(F90['ATS-E']['total'])} with the 40 A "
                        "Class J fuses", "3-pole, 40 A, 200 kA with Class J fuses", "Complies"),
              ("ATS-S withstand", f"At least {kA(F90['ATS-S']['total'])} with the MSB feeder breaker",
               "14 kA any-breaker rating", "**Provide** the specific-breaker rating for the MSB's breaker"),
+             ("TGC-1 and MTS-1", "60 A, 3-pole double-throw, UL 1008, cam-type inlets, contact to RA-1 (700.3(F))",
+              "As specified", "Complies"),
              ("Annunciator and FA contacts", "Remote annunciator; dry contacts for running, trouble and transfer",
               "Included", "Complies"),
          ], "Remove the factory neutral bond before start-up and show it on the as-built wiring diagram. Submit the "
@@ -434,7 +446,8 @@ def rfis():
            "**Response.** The approved pedestals connect to the network through their built-in cellular modems "
            "(S-04), so the 1 in. data conduit is a spare for wired networking later.",
            "",
-           "1. Stub the two 1-1/4 in. power conduits up inside the window, with bushings, 2 in. above the base.",
+           "1. Stub the two power conduits up inside the window, with bushings, 2 in. above the base (1-1/4 in. at EVC-1 to "
+           "EVC-4; 1-1/2 in. at EVC-5 to EVC-8 if Alternate E-1 is accepted).",
            "2. Stub the 1 in. data conduit up inside the base footprint, 3 in. behind the window, capped 2 in. above "
            "the base, with a pull string.",
            "3. Set the anchor bolts with the manufacturer's template, as the detail says, keeping at least 4 in. of "
@@ -640,7 +653,8 @@ def closeout():
                 "building steel bond"),
                ("Transfer switches", "ANSI/NETA ATS, NFPA 110",
                 "Transfer and retransfer times, time delays, in-phase or delayed transition, engine-start "
-                "contacts, alarms to the fire alarm panel"),
+                "contacts, alarms to the fire alarm panel; MTS-1 cannot close on both sources, phase rotation at the "
+                "TGC-1 inlets"),
                ("Generator acceptance", "NFPA 110",
                 "Cold start and transfer of the emergency loads within 10 s; the building-load test in the E-604 "
                 "steps; a 2-hour full-load run on a load bank; shutdown alarms; fuel tank leak detection"),
@@ -784,6 +798,128 @@ def transmittal(st, sm):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# Addendum No. 1
+# ---------------------------------------------------------------------------------------------------------------
+def addendum_built():
+    """True once AutoCAD has built the addendum's sheets (jl_collect.py keeps the log in dwg/logs/A1)."""
+    import json
+    p = ROOT / "dwg" / "logs" / JM.ADDENDUM / "summary.json"
+    return p.exists() and all(r["ok"] for r in json.loads(p.read_text())["sheets"])
+
+
+def addendum(sms):
+    import jl_specs
+    st = JM.ADDENDUM
+    g0, c = JM.model("100")["gen"], JM.cb_gs_check(MA)
+    old, new = (JM.ev_conduits(s, m["circuits"]) for s, m in (("100", JM.model("100")), (st, MA)))
+    fc0, fc1 = (next(r["pbp_avg"] for r in JM.lighting(s)["rooms"] if r["num"] == "103") for s in ("100", st))
+    L = JM.lighting(st)
+    items = [  # (item, change, why, sheets and sections)
+        (f"Fuel tank: {GA['tank']} gal in place of {g0['tank']} gal",
+         f"NFPA 110 5.5.3 asks for a main tank of at least 133 % of the fuel for the class: {GA['gph']} gal/h x "
+         f"{GA['hours_target']} h x 1.33 = {GA['need']:.0f} gal. The tank is {GA['tank_ht_in'] - g0['tank_ht_in']} in. taller, so "
+         f"the breaker handles are at {GA['breaker_in']} in. (79 in. maximum, 240.24(A)). The owner's notice to DEC gives the "
+         "new size.", "E-001, E-501, E-601, E-604; 26 32 13.13"),
+        ("Conduits EV-C3 and EV-C4: 1-1/2 in. in place of 1-1/4 in.",
+         f"The longer circuits of Alternate E-1 use #4 conductors, which would fill the 1-1/4 in. conduits to "
+         f"{old[2]['fill'] * 100:.0f} % and {old[3]['fill'] * 100:.0f} % (40 % maximum, Chapter 9 Table 1). In 1-1/2 in. they "
+         f"fill {new[2]['fill'] * 100:.0f} % and {new[3]['fill'] * 100:.0f} %. The base bid buries these conduits, so the size has "
+         "to be right now. The 2 in. future spare in the same trench, already priced, is now drawn as EV-S1.",
+         "ES-101, E-501; 26 05 43"),
+        ("Permanent connection for a temporary generator: TGC-1 with manual transfer switch MTS-1",
+         "The emergency system has one alternate source. 700.3(F) asks for a permanent means to connect a temporary one "
+         "while GEN-1 is out for maintenance or repair.", "E-001, ES-101, E-601, E-604, E-605; 26 36 00"),
+        (f"CB-GS short-time pickup: 3 x ({c['pickup_new']:.0f} A) in place of 6 x ({c['pickup_old']:.0f} A)",
+         f"GEN-1 sustains about {GA['i_sustained']:.0f} A into a bolted fault, below the old pickup, so the breaker would have "
+         f"waited about {c['t_old']:.0f} s on its long-time curve. At 3 x it clears in about {c['t_new']:.2f} s.",
+         "E-601, E-604; 26 05 73.16"),
+        ("Mechanical room 103: a second 32 W strip (type C, LP-1-11)",
+         f"One strip gave {fc0:.0f} fc against the 20 fc target; two give {fc1:.0f} fc. The building uses {L['total_w']:,.0f} W of "
+         f"the {L['total_allow']:,.0f} W allowed.", "E-001, E-101, E-602, E-603"),
+        (f"PCB ballasts in the base bid: {JM.PCB_BASE} in place of {JE.PCB_BID}",
+         "The specification and the bid form now carry the count presumed on ED-101. Differences are still adjusted at unit "
+         "price 2.", "01 21 00, bid form"),
+        ("Concrete-encased electrode removed",
+         "E-103 shows none (the footing steel of the existing building is not accessible, 250.50 Exception); the "
+         "specification asked for a #4 connection.", "26 05 26"),
+        ("Transfer sequence: ATS-S transfers 15 s after the loss of power, 5 s after ATS-E",
+         "The specification said 10 s after ATS-E. E-605 stands.", "26 36 00"),
+        ("Drawing index, wording and code references",
+         "See the two lists below.", "E-001, E-501, E-601 to E-604"),
+    ]
+    refs = [
+        "The Type 1 SPD on the MSB is by choice: 230.67 covers dwellings and similar occupancies (E-601, E-602).",
+        "The disconnect in each EV pedestal is by choice: 625.43 asks for one above 60 A or 150 V to ground (E-501, E-604).",
+        "The maintenance switch on the MSB main is by choice: 240.87 starts at 1,200 A (26 24 13, 26 05 73.16).",
+        "The receptacle demand factor is 220.47 in the 2023 NEC, not 220.44 (every panel on E-602, not clouded one by one).",
+        "Spare spaces are counted as 25 % of the poles in use, not 25 % of the panel (E-602, 26 24 16).",
+        "The light levels on E-603 are the direct component only; reflected light is left out.",
+    ]
+    places = [
+        "FACP-1 and the remote annunciator RA-1 are in corridor 101, not room 102 (28 31 01.0, 26 32 13.13).",
+        "Mechanical room 103 has a toggle switch, not an occupancy sensor (26 09 23).",
+        "Cover over buried raceways is 24 in. under paving and the lot and 30 in. under drives, as noted on ES-101 (26 05 43). "
+        "Unit price 1 is still for a trench with 30 in. cover.",
+        "ATS-E is a 40 A switch; a 100 A frame is acceptable (26 36 00).",
+    ]
+    by_sheet = {}
+    for n, it in enumerate(items, 1):
+        for sh, _ in jl_diagrams.sheets_in(st):
+            sheets = it[2].split(";")[0].replace("E-601 to E-604", "E-601, E-602, E-603, E-604")
+            if sh in sheets.split(", "):
+                by_sheet.setdefault(sh, []).append(f"AD1-{n}")
+    srows = [(n, t.replace("\n", " ").title().replace("And", "and"), jl_cad.REVS[st][0], ", ".join(by_sheet[n]))
+             for n, t in jl_diagrams.sheets_in(st)]
+    pdf = JM.set_pdf(st)
+    sm0, sm = sms["100"], sms[st]
+    src = ("AutoCAD built and plotted these sheets like the milestone sets (see [the build log](../../dwg/autocad-build-log.md))."
+           if addendum_built() else
+           "**This PDF is not an AutoCAD plot.** The repository's Python code drew it from the DXFs in "
+           f"[dwg/{st}](../../dwg/{st}/). To replace it with DWGs and AutoCAD plots, run `build_jl.bat {st}` and then "
+           f"`jl_collect.py <run folder> {st}` ([acad/](../../acad/)).")
+    out = [head("Addendum No. 1 to the Contract E bid documents", None,
+                f"Dated {JM.STAGE_DATE[st]}. Changes the 100 % bid set of {JM.STAGE_DATE['100']}."),
+           "**To all bidders.** This addendum is part of the contract documents. Acknowledge it in the space for addenda on "
+           "the [bid form](../../bid/bid-form.md).",
+           "",
+           "A review of the bid set after it was issued found four errors that change the design (items 1 to 4), one room "
+           "below its light level target (item 5) and places where the drawings, the specifications and the bid form "
+           "disagreed (items 6 to 9). The 30, 60, 90 and 100 % sets stay as they were issued.",
+           "",
+           "## Changes", "",
+           table(["Item", "Change", "Why", "Where"], [(f"AD1-{n}", f"**{a}**", b, d) for n, (a, b, d) in enumerate(items, 1)]),
+           "",
+           "**Code references corrected (AD1-9).** The equipment stays; only the claim that a rule requires it changes.", ""]
+    out += [f"- {r}" for r in refs]
+    out += ["", "**Locations and wording corrected in the specifications.** The drawings were right.", ""]
+    out += [f"- {r}" for r in places]
+    out += ["",
+            "## Drawings reissued", "",
+            f"[{pdf}]({pdf}): {len(srows)} sheets at revision {jl_cad.REVS[st][0]}, with each change clouded and tagged with its "
+            f"item. {src}",
+            "",
+            table(["Sheet", "Title", "Revision", "Items"], srows, ["l", "l", "c", "l"]),
+            "",
+            "The other ten sheets stand as issued, with one correction made here: on ED-601 (condition S-9) and ED-101 "
+            "(keynote 5), read 'compact fluorescent' for 'incandescent' exit signs.",
+            "",
+            "## Specification sections changed", "",
+            "The [sections](../../specs/README.md) are shown as changed.", "",
+            table(["Section", "Change"], [(f"[{n}](../../specs/{jl_specs.fname(n)})", t) for n, t in jl_specs.REVISED.items()]),
+            "",
+            "## For information, not part of the addendum", "",
+            f"- The engineer's estimate goes from {money(sm0['total'])} to {money(sm['total'])} "
+            f"([estimate](../../bid/estimate-{JM.stem(st)}.md)). The prices of the larger tank and of TGC-1 are assumptions.",
+            f"- The [study package](../../calcs/{JM.stem(st)}-study-package.md) replaces the 100 % package.",
+            "- The rules in items 1 and 3 were read in published commentary, not in NFPA 110 or the NEC. Check them there before "
+            "relying on them.",
+            "- Items 1 and 4 rest on typical generator and breaker data. Confirm both with the manufacturer's tank data, "
+            "decrement curve and breaker curves (26 32 13.13, 26 05 73.16).",
+            ""]
+    write(f"milestones/{st}/{JM.stem(st)}.md", "\n".join(out))
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # README and resume entry
 # ---------------------------------------------------------------------------------------------------------------
 def readme_images():
@@ -823,10 +959,11 @@ def acad_done():
 
 
 def readme(sms, n_specs, co_total):
-    g, ls, ems = G90, M90["load"], M90["ems"]
+    g, ls, ems, st = GA, MA["load"], MA["ems"], JM.ADDENDUM
     built = acad_done()
-    af = M90["arcflash"]["MSB"]
-    sm = sms["100"]
+    af = MA["arcflash"]["MSB"]
+    sm, sm0 = sms[st], sms["100"]
+    L = JM.lighting(st)
     text = [f"# {P['name']}: job-level design (fictional)", "",
             "A self-directed portfolio project: the electrical design of a fictional state vehicle maintenance "
             "facility near Albany, New York, carried through 30, 60, 90 and 100 % submissions the way an "
@@ -838,13 +975,16 @@ def readme(sms, n_specs, co_total):
             "data are invented. The work is not for construction and has not been reviewed by a licensed engineer "
             "or an authority having jurisdiction.",
             "",
+            "The current design is the 100 % bid set as changed by **[Addendum No. 1](milestones/A1/addendum-01.md)**, which "
+            "corrects the errors found in the bid set after it was issued. The four milestone sets stay as issued.",
+            "",
             "## Results", "",
             table(["Item", "Result"], [
                 ("Service", f"{ls['rating']} A, 208Y/120 V, from a load study of {ls['kva']:.0f} kVA plus 25 % "
                             "spare (220.87, interval data)"),
                 ("Generator", f"{g['kw']} kW diesel, sized in five starting steps (worst dip "
                               f"{max(s[3] for s in g['steps']) * 100:.1f} %), {g['tank']} gal sub-base tank for "
-                              f"{g['hours']:.0f} h (NFPA 110 Class 48)"),
+                              f"{g['hours']:.0f} h (NFPA 110 Class 48 with the 133 % margin)"),
                 ("Emergency system", "Separate Article 700 and 702 transfer switches; fused emergency panel "
                                      "selectively coordinated on both sources (700.32)"),
                 ("Transfer-switch decision", "3-pole switches with a solid neutral, so the generator is not a "
@@ -853,12 +993,13 @@ def readme(sms, n_specs, co_total):
                 ("Fleet charging", f"8 ports now, 8 on an alternate; EMS limit {JM.EMS_AMPS:.0f} A recharges "
                                    f"the full fleet in {ems['hours']:.0f} h overnight"),
                 ("Arc flash", f"MSB load side {af['e_cal']:.1f} cal/cm2 at 24 in. ({af['case']} case), "
-                              f"{M90['arcflash_erms']['MSB']['e_cal']:.1f} cal/cm2 with ERMS on; panels under "
+                              f"{MA['arcflash_erms']['MSB']['e_cal']:.1f} cal/cm2 with ERMS on; panels under "
                               "1.2 cal/cm2 on utility or generator power (the generator case governs the standby "
                               "and emergency buses; to confirm with the vendor's decrement curve)"),
-                ("Lighting", f"{JM.lighting('90')['total_w']:,.0f} W against {JM.lighting('90')['total_allow']:,.0f} "
-                             "W allowed; 50 fc in the bays, 30 fc in the offices"),
-                ("Estimate (100 %)", f"{money(sm['total'])} base bid against the {money(P['budget_e'])} budget"),
+                ("Lighting", f"{L['total_w']:,.0f} W against {L['total_allow']:,.0f} "
+                             "W allowed; 50 fc in the bays, 29 fc in the offices"),
+                ("Estimate (Addendum No. 1)", f"{money(sm['total'])} base bid against the {money(P['budget_e'])} budget "
+                                              f"({money(sm0['total'])} at 100 %)"),
                 ("Bid package", f"{n_specs} specification sections, bid form with Alternates E-1 and E-2, two unit "
                                 "prices, a National Grid allowance"),
                 ("Review and construction", f"12-comment mock review closed; 4 submittal reviews, 3 RFIs, change "
@@ -868,7 +1009,8 @@ def readme(sms, n_specs, co_total):
             "## Folders", "",
             table(["Folder", "Contents"], [
                 ("[milestones/](milestones/)", "The 30, 60, 90 and 100 % sets as PDFs, each with a transmittal; "
-                                               "the 30 % survey report and National Grid service request"),
+                                               "the 30 % survey report and National Grid service request; "
+                                               "[Addendum No. 1](milestones/A1/addendum-01.md) with its reissued sheets"),
                 ("[dwg/](dwg/README.md)", ("Drawing files for each milestone, DXF from the generator and DWG "
                                            "(AutoCAD 2018) from the AutoCAD build, with the base-plan xref, the "
                                            "title block template, the plot style and the build log") if built else
@@ -878,9 +1020,9 @@ def readme(sms, n_specs, co_total):
                                    "the PDF sets"),
                 ("[audit-against-brief.md](audit-against-brief.md)", "Requirement-by-requirement check of both sets "
                                                                      "against the project description, with the two partial items"),
-                ("[calcs/](calcs/)", "Study packages for each milestone, time-current curves and the energy memo"),
+                ("[calcs/](calcs/)", "Study packages for each milestone and the addendum, time-current curves and the energy memo"),
                 ("[specs/](specs/)", "The 60 % outline and the 34 Contract E sections, numbered as in OGS MF24"),
-                ("[bid/](bid/)", "Bid form, alternates, unit prices and the estimate at each milestone"),
+                ("[bid/](bid/)", "Bid form, alternates, unit prices and the estimate at each milestone and for the addendum"),
                 ("[reviews/](reviews/)", "The mock 60 % review log"),
                 ("[construction/](construction/)", "Submittal reviews, RFI answers, change order, outage procedure, "
                                                    "testing and punch list"),
@@ -891,7 +1033,8 @@ def readme(sms, n_specs, co_total):
             "Nineteen 24 x 36 in. sheets numbered to the U.S. National CAD Standard: E-001, E-002, ES-101, ED-101, "
             "ED-601, E-101 to E-104, E-401, E-402, E-501, E-502, E-601 to E-605 and FA-101. Plans at 1/8 in. = "
             "1 ft-0 in., the site plan at 1 in. = 20 ft, enlarged plans at 1/4 in. = 1 ft-0 in. Revisions A (30 %), "
-            "B (60 %), C (90 %, with clouds RC-1 to RC-11) and 0 (100 %).",
+            "B (60 %), C (90 %, with clouds RC-1 to RC-11) and 0 (100 %). Addendum No. 1 reissues nine sheets at revision 1, "
+            "with clouds AD1-1 to AD1-9.",
             "",
             "![E-601 one-line diagram, 100% bid set](docs/images/E-601_One-Line_100pct.png)",
             "",
@@ -908,7 +1051,8 @@ def readme(sms, n_specs, co_total):
              "against the DXF, places a COUNT table beside each plan, saves the drawing as a 2018 DWG and plots it "
              "with the NYS-E-Monochrome.ctb plot style ([acad/](acad/)). The milestone PDFs are those plots, "
              "joined in sheet order; [dwg/autocad-build-log.md](dwg/autocad-build-log.md) lists the checks for "
-             "every sheet.") if built else
+             "every sheet." + ("" if addendum_built() else " The nine sheets of Addendum No. 1 have not been through "
+                               "AutoCAD yet: they are DXFs, and src/pdfout.py rendered their PDF.")) if built else
             ("- **AutoCAD Electrical 2027** builds the published sheets with the scripts in [acad/](acad/): audit, "
              "xref, annotation scale, 2018 DWG and a plot with the NYS-E-Monochrome.ctb plot style. That build has "
              "not run yet, so the PDFs here are rendered from the DXFs."),
@@ -930,11 +1074,11 @@ def readme(sms, n_specs, co_total):
             "## Rebuild", "",
             "```bash",
             "cd job-level/src",
-            "../../venv/bin/python jl_build.py --pdf --png     # DXF sheets, PDF sets and previews for all stages",
+            "../../venv/bin/python jl_build.py --pdf --png     # DXF sheets, PDF sets and previews for all stages and the addendum",
             "../../venv/bin/python jl_docs.py                  # study packages and time-current curves",
             "../../venv/bin/python jl_estimate.py              # estimates, bid form, energy memo",
             "../../venv/bin/python jl_specs.py                 # specifications",
-            "../../venv/bin/python jl_admin.py                 # survey, reviews, construction, transmittals",
+            "../../venv/bin/python jl_admin.py                 # survey, reviews, construction, transmittals, addendum",
             "```",
             "",
             f"The design follows {BRIEF_REV}.",
@@ -951,6 +1095,8 @@ def dwg_readme():
           "from it") if built else
          "One DXF per sheet at each milestone (AutoCAD 2018 DXF, model space in inches at full size), named by "
          "sheet number"),
+        ("[A1/](A1/)", "The nine sheets Addendum No. 1 reissues, with their X-BASE: DXF"
+                       + (" and DWG" if addendum_built() else " only, until AutoCAD builds them (`build_jl.bat A1`)")),
         ("X-BASE in each folder", "The base floor and site plan for that milestone. The plan sheets attach "
                                   "X-BASE.dwg as an xref at 0,0 by relative path, so it resolves wherever the "
                                   "folder is copied, and a change to the base shows on every plan. Room names are "
@@ -1002,7 +1148,7 @@ def dwg_readme():
 
 
 def resume_entry(sms, n_specs):
-    sm = sms["100"]
+    sm = sms[JM.ADDENDUM]
     m = sm["total"] / 1e6
     text = ["# Resume entry for the job-level version", "",
             "Use this in place of the seven-sheet entry once the job-level set is published. The brief's wording "
@@ -1034,7 +1180,7 @@ def resume_entry(sms, n_specs):
 
 
 def main():
-    sms = {st: JE.summary(st, JE.price(JE.takeoff(st))) for st in JM.STAGES}
+    sms = {st: JE.summary(st, JE.price(JE.takeoff(st))) for st in JM.ISSUES}
     survey_report()
     service_request()
     review_log()
@@ -1046,6 +1192,7 @@ def main():
     construction_readme(co)
     for st in JM.STAGES:
         transmittal(st, sms[st])
+    addendum(sms)
     import jl_specs
     n_specs = len(jl_specs.SECTIONS)
     readme_images()

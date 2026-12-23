@@ -20,7 +20,7 @@ The building is a single-story vehicle maintenance facility near Albany with a 4
 | Panels | LP-1 garage lighting 100 A; LP-2 office lighting and receptacles 100 A (Federal Pacific Stab-Lok); PP-1 garage power 225 A (Federal Pacific Stab-Lok); PP-2 fuel island and lot lighting 100 A; MP-1 RTU-1 and water heater 100 A |
 | Garage power | Receptacles at 18 in. above the floor; exhaust fans on manual switches |
 | Lighting | See the table below; some magnetic ballasts unlabeled (possible PCBs) |
-| Egress | Incandescent exit signs; no emergency lighting on the garage egress path or in the electrical room |
+| Egress | Compact fluorescent exit signs; no emergency lighting on the garage egress path or in the electrical room |
 | Fire alarm | 1990s conventional two-zone panel, horns only |
 | Fuel island | Dispensers fed from PP-2; the only emergency shutoff is a pushbutton inside room 108, 97 ft from D-1 and 101 ft from D-2, out of reach when the building is locked |
 | Grounding | No bonding jumper around the water meter; grounding electrode conductor corroded where it leaves the slab |
@@ -33,6 +33,8 @@ The building is a single-story vehicle maintenance facility near Albany with a 4
 | E3 | 2x2 2-lamp T8 U-tube troffer | 60 W | 11 | 101,104,105 |
 | E4 | 4 ft 2-lamp T8 strip | 59 W | 5 | 102,103 |
 | E5 | Exit sign, compact fluorescent | 10 W | 3 | throughout |
+
+The table groups the fluorescent units by size. Six of the fourteen E2 troffers and all five E4 strips are T12 units on magnetic ballasts without a 'No PCBs' label, 17 ballasts in all; ED-101 tags them E2M and E4M and lists them at 120 W and 86 W.
 
 ## Code-issue list
 
@@ -48,7 +50,7 @@ Each item the new work must correct, the code behind it and where the design cor
 | S-6 | Garage receptacles at 18 in. AFF, inside the zone Article 511 classifies without ventilation. | Table 511.3(C), 511.4 | E-102, E-402 (48 in., GFCI) |
 | S-7 | Exhaust fans on manual switches; ventilation not assured. | 511.3 (classification basis) | E-402 (EFC-1 interlock) |
 | S-8 | 400 W metal-halide and T8/T12 fluorescent lighting; unlabeled magnetic ballasts may hold PCBs. | 40 CFR 761; ECCCNYS | ED-101, E-101 |
-| S-9 | Incandescent exit signs; no emergency lighting on the garage egress path or in the electrical room. | BCNYS 1008.3, 1013; NEC 700 | E-101 (EP-1) |
+| S-9 | Compact fluorescent exit signs; no emergency lighting on the garage egress path or in the electrical room. | BCNYS 1008.3, 1013; NEC 700 | E-101 (EP-1) |
 | S-10 | 1990s conventional two-zone fire alarm, horns only. | NFPA 72 Ch. 18; ADA | FA-101 |
 | S-11 | Only fuel shutoff is a pushbutton in room 108, 101 ft from D-2 (100 ft maximum). | 514.11(A); FCNYS 2303.2 | ES-101, E-502 |
 | S-12 | No bonding jumper around the water meter. | 250.53(D)(1), 250.68(B) | E-103 |
